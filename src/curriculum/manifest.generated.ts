@@ -480,6 +480,78 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Why is the flux rule $\\mathcal{E} = -\\dd\\Phi/\\dd t$ best regarded as a consolidation of two laws rather than a fundamental law in its own right?"
   ]
  },
+ "em-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A rod 0.5 m long moves at 4 m/s across a 0.6 T field on rails connected through a total resistance of 0.2 Ω. What force is needed to keep it moving at constant speed?",
+   "The north pole of a magnet is pulled away from a coil. What pole does the induced current create on the face of the coil nearest the magnet?",
+   "Why does a generator require more mechanical torque when its electrical load increases?",
+   "Why can an eddy-current brake not hold a train stationary on a slope?",
+   "By roughly what factor does eddy-current loss fall if lamination thickness is halved, with the same flux density and frequency?"
+  ],
+  "story": "Spin a generator with nothing connected and it turns easily. Close the switch to a load and the shaft suddenly fights back. Drop a magnet down a copper pipe and it drifts down like a feather. Both are the same law, and that law is the reason energy cannot be created from nothing."
+ },
+ "em-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "How much energy is stored in a 50 mH inductor carrying 4 A?",
+   "How does a coil’s self-inductance change if its turns are doubled on the same core?",
+   "Two coils have $L_1 = 4$ mH and $L_2 = 9$ mH. What is the largest possible mutual inductance between them?",
+   "Why does a relay coil need a freewheeling diode when driven by a transistor?",
+   "Why do underground cables have much lower series inductance per kilometre than overhead lines?"
+  ],
+  "story": "A coil opposes changes in its own current, and it can push a current in another coil that it never touches. These two facts, wrapped into two numbers — self-inductance and mutual inductance — turn the field theory of Faraday into circuit elements you can buy, measure and design with."
+ },
+ "em-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "The voltage across a 1.0 nF capacitor rises at $10^6$ V/s. What displacement current flows between its plates, in milliamperes?",
+   "What inconsistency did the displacement current resolve?",
+   "Which of Maxwell’s equations says there are no magnetic charges?",
+   "A 400 kV overhead line is 500 km long. Can it be treated as a lumped circuit at 50 Hz?",
+   "What predicted that light is an electromagnetic wave?"
+  ],
+  "story": "Everything in the last two schools — Coulomb, Gauss, Ampère, Faraday — can be written as four short equations. Writing them down together in the 1860s, Maxwell found one of them inconsistent, fixed it with a single new term, and out of the corrected set fell a prediction: light is an electromagnetic wave."
+ },
  "org-01": {
   "stages": [
    "history",

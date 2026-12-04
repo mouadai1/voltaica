@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **19 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **23 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -40,7 +40,7 @@ Before any theory: why humanity wanted electricity at all, and how it was coaxed
 
 ### School I — Fundamental Physics
 
-*Charge, field, potential* · 10 lessons, 6 written · ~8 h
+*Charge, field, potential* · 10 lessons, 10 written · ~8 h
 
 Where electricity actually comes from. Matter and electrons, the nature of charge, the electric field as a physical object, potential and capacitance. Everything later in the curriculum is a consequence of this school.
 
@@ -52,10 +52,10 @@ Where electricity actually comes from. Matter and electrons, the nature of charg
 | 4 | ✅ | **Coulomb’s law** — The inverse-square force law that turned electricity from a curiosity into a mathematical science. | phys-02 | 55 |
 | 5 | ✅ | **The electric field** — Replacing action at a distance with a field that exists whether or not anything is there to feel it. | phys-04 | 50 |
 | 6 | ✅ | **Electrostatics: Gauss’s law and shielding** — Flux, symmetry and why the inside of a metal enclosure is electrically quiet. | phys-05 | 60 |
-| 7 | · | **Electric potential and voltage** — From energy per unit charge to the quantity your multimeter actually measures. | phys-05 | 55 |
-| 8 | · | **Capacitance and stored energy** — Geometry that stores charge, the dielectric that improves it, and where the energy physically sits. | phys-07, phys-03 | 55 |
-| 9 | · | **Current, drift velocity and resistance** — Why a signal travels near the speed of light while the electrons themselves crawl. | phys-03, phys-07 | 50 |
-| 10 | · | **Energy, power and the Joule effect** — Where electrical energy goes, why conductors heat, and the first design constraint an engineer meets. | phys-09 | 45 |
+| 7 | ✅ | **Electric potential and voltage** — From energy per unit charge to the quantity your multimeter actually measures. | phys-05 | 55 |
+| 8 | ✅ | **Capacitance and stored energy** — Geometry that stores charge, the dielectric that improves it, and where the energy physically sits. | phys-07, phys-03 | 55 |
+| 9 | ✅ | **Current, drift velocity and resistance** — Why a signal travels near the speed of light while the electrons themselves crawl. | phys-03, phys-07 | 50 |
+| 10 | ✅ | **Energy, power and the Joule effect** — Where electrical energy goes, why conductors heat, and the first design constraint an engineer meets. | phys-09 | 45 |
 
 **Mission — Characterise a capacitor from first principles** (600 XP). Given a parallel-plate geometry and a dielectric, predict capacitance, stored energy and breakdown voltage, then show how each scales with geometry.
 

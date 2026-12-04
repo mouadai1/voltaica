@@ -453,5 +453,101 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "A shielded enclosure must provide about 20 dB of attenuation up to 2 GHz. Using the $\\lambda/20$ rule, what is the largest acceptable slot length?"
   ],
   "story": "In 1836 Faraday built a cube of wood and wire twelve feet on a side, covered it in foil, charged it until sparks flew from its corners — and climbed inside with his most sensitive electroscope. It did not move."
+ },
+ "phys-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "An electron is accelerated from rest through $1.0\\ \\text{kV}$. What is its final speed, in units of $10^7$ m/s?",
+   "At the midpoint between charges $+q$ and $-q$, which statement is true?",
+   "Parallel plates 2.0 mm apart have 600 V across them. What is the field between them?",
+   "An oscilloscope shows ringing on a fast switching waveform that disappears when a short ground spring replaces the 15 cm ground lead. Why?",
+   "Why are bathrooms and swimming pools fitted with supplementary equipotential bonding?"
+  ],
+  "story": "Every circuit diagram you will ever read is labelled in volts. Yet a volt is not a force, not a charge and not a current. It is a price: the energy each coulomb pays or earns in getting from one place to another. Once you see it that way, the electric field becomes a landscape you can read like a contour map."
+ },
+ "phys-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "How much energy is stored in a $470\\ \\mu\\text{F}$ capacitor charged to $400\\ \\text{V}$?",
+   "A parallel-plate capacitor is charged and then disconnected from the supply. The plates are pulled further apart. What happens?",
+   "Why is breakdown strength more important than permittivity for a dielectric’s maximum energy density?",
+   "A designer places a \"10 µF, 25 V\" X7R ceramic capacitor on a 24 V rail and finds the ripple much larger than calculated. The most likely reason?",
+   "Franklin poured the water out of a charged Leyden jar into another vessel and found the new water uncharged, while the empty jar, refilled, still gave a full shock. What did this show?"
+  ],
+  "story": "In 1746 a Leiden professor’s assistant held a jar of water with a wire in it while the electrical machine turned. When he touched the wire with his other hand, the shock went through his arms and chest. \"I thought I was done for,\" his master wrote. Electricity could be stored — and stored electricity could hit hard."
+ },
+ "phys-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the DC resistance at 20 °C of 100 m of $2.5\\ \\text{mm}^2$ copper conductor ($\\rho = 1.72\\times10^{-8}\\ \\Omega\\,\\text{m}$)? Give it in ohms.",
+   "If electrons in a wire drift at a fraction of a millimetre per second, why does a lamp light almost instantly when switched on?",
+   "Why is the resistivity of an alloy such as constantan higher, and less temperature-dependent, than that of pure copper?",
+   "A copper cable has a tabulated resistance of $0.10\\ \\Omega$ at 20 °C. What is its approximate resistance at 90 °C ($\\alpha = 0.00393\\ \\text{K}^{-1}$)?",
+   "What did the Tolman–Stewart experiment (1916) establish?"
+  ],
+  "story": "Flip a switch and the lamp at the far end of the hall lights at once. The electrons that make it glow, though, set off from the switch at a pace that would lose a race with a snail. The current is fast; the carriers are slow. Working out why is the first real model of what happens inside a wire."
+ },
+ "phys-10": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A 2.0 kW kettle runs for 3 minutes. How much energy does it use, in kilojoules?",
+   "A cable carries 20 % more than its rated current. How much more heat does it produce?",
+   "Why does transmitting the same power at three times the voltage cut resistive losses to roughly a ninth?",
+   "During a short-circuit lasting 0.1 s, why can heat loss from a cable be ignored in sizing calculations?",
+   "A 1 kΩ, 0.25 W resistor sits across a 24 V supply. Is it within its rating?"
+  ],
+  "story": "A brewer’s son in Salford, measuring how hot a wire got in a jar of water, found that the heat went up with the square of the current. A few years later he was spinning paddles in water to show that work and heat were the same thing. Every fuse, every heater and every loss calculation since rests on what James Joule measured."
  }
 }

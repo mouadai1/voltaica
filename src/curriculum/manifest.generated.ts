@@ -385,6 +385,78 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "One sinusoid delivers power in pulses, a hundred times a second. Three sinusoids, a third of a cycle apart, deliver it as a perfectly steady stream — and, wound into a motor, they make a magnetic field that turns by itself. Nearly every watt you use travelled as three-phase."
  },
+ "em-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A 0.50 m wire carrying 20 A lies perpendicular to a 0.30 T field. What force acts on it?",
+   "How much work does a static magnetic field do on a moving charged particle?",
+   "An electron and a proton enter the same uniform magnetic field with the same speed, perpendicular to it. Which statement is true?",
+   "Why are Hall sensors made from semiconductors rather than copper?",
+   "Two neutral wires carrying currents in the same direction attract each other. What produces this force?"
+  ],
+  "story": "There is a force in nature that ignores a charge at rest and seizes it the moment it moves — always sideways, never along its path. It cannot speed a particle up or slow it down; it can only bend it. Out of that strange rule come every motor, every loudspeaker and the aurora."
+ },
+ "em-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the magnetic flux density 0.10 m from a long straight conductor carrying 500 A, in microtesla?",
+   "What does the field inside a long solenoid depend on?",
+   "Two parallel conductors carry currents in opposite directions. What is the force between them?",
+   "A Rogowski coil is wrapped round a conductor carrying 1 kA, with a second conductor carrying 2 kA running just outside the coil. What does the coil respond to?",
+   "Why does the field of a twisted pair of conductors carrying equal and opposite currents fall off much faster with distance than that of a single conductor?"
+  ],
+  "story": "In the autumn of 1820 a news report reached Paris that a current could turn a compass needle. Within a week, Ampère had begun the experiments that would show currents attracting and repelling each other, and within six years he had written the laws that let you calculate the field of any arrangement of wires."
+ },
+ "em-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the reluctance of a 0.50 mm air gap with a cross-section of 2.0 cm², in units of $10^6$ A/Wb?",
+   "Why do power inductors usually have an air gap in their core?",
+   "How does inductance scale with the number of turns on a given magnetic circuit?",
+   "Where is most of the magnetic energy stored in a gapped inductor?",
+   "Why can flux not be confined to a core as perfectly as current is confined to a wire?"
+  ],
+  "story": "A coil in air makes a feeble field. Wrap it round a ring of iron and the same current drives a thousand times more flux — until a thin slice of air in the path takes most of it back. Designing transformers, inductors and machines is, more than anything, the art of managing that slice of air."
+ },
  "em-04": {
   "stages": [
    "history",

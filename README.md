@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 45 fully written · 11 schools · 9 instruments · 4 playable trials · works offline · progression that is earned, not clicked
+120 mapped lessons · 45 fully written · 11 schools · 9 instruments · 5 playable trials · works offline · progression that is earned, not clicked
 
 </div>
 
@@ -86,6 +86,7 @@ A trial is not a quiz. There is no multiple choice and nothing to recognise: you
 |---|---|---|
 | **The Workbench of 1800** | 0 · Origins | Six objectives in the order history met them — detect charge, store it, make it last, do chemistry with it, link it to magnetism, run it backwards. Choose apparatus from a period inventory; wrong choices are explained, usually with the name of someone who tried exactly that. |
 | **The Capacitor Bench** | I · Physics | Three design briefs — choose a dielectric and geometry to meet capacitance, voltage, energy and temperature requirements, with real breakdown margins and bias derating. |
+| **Power-Factor Contracts** | II · Circuits | Three sites to compensate: bank size, fixed or automatic switching, step size and detuning. Passing needs the power factor by day, no leading at night, the transformer within rating and no resonance near a drive harmonic. |
 | **The Circuit Forge** | II · Circuits | Four contracts, each a specification rather than a question. Pick real E12 components and meet the target within tolerance, inside every part's rating, across the supply range you are given. A design that hits the number and cooks a resistor is rejected. |
 | **Fault Hunt** | VII · Power systems | A radial feeder with a fault and a limited number of probes. Commit to a diagnosis — what and where. The skill being tested is choosing the measurement that separates the hypotheses, not taking measurements. |
 

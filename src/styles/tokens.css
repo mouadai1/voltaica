@@ -1,0 +1,62 @@
+/* ───────────────────────────────────────────────────────────────
+   Voltaica design tokens
+   A dark instrumentation palette: deep navy substrate, charcoal
+   panels, electric blue signal, cyan highlight. Accents are used
+   as *signal*, never as decoration.
+   ─────────────────────────────────────────────────────────────── */
+:root {
+  /* substrate */
+  --bg-void: #050810;
+  --bg-deep: #070b15;
+  --bg-panel: #0c1220;
+  --bg-panel-2: #111929;
+  --bg-raised: #16203400;
+  --bg-input: #0a1020;
+
+  /* strokes */
+  --line: #1c2740;
+  --line-soft: #151e31;
+  --line-strong: #27354f;
+
+  /* ink */
+  --ink: #e8eefb;
+  --ink-2: #aebad2;
+  --ink-3: #7b8aa6;
+  --ink-4: #566279;
+
+  /* signal */
+  --arc: #38bdf8;          /* electric blue — primary */
+  --arc-dim: #1d7fae;
+  --arc-glow: #38bdf833;
+  --cyan: #22d3ee;
+  --plasma: #818cf8;       /* secondary / magnetics */
+  --ember: #fbbf24;        /* caution, energy, history */
+  --flux: #34d399;         /* correct, mastered */
+  --fault: #f87171;        /* fault, incorrect, limits */
+
+  /* type */
+  --font-ui: 'Inter var', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Spectral', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* geometry */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --shadow: 0 1px 2px #0008, 0 8px 28px -12px #000c;
+  --shadow-lg: 0 2px 4px #0008, 0 24px 64px -24px #000f;
+
+  /* layout */
+  --rail: 272px;
+  --topbar: 58px;
+  --measure: 70ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

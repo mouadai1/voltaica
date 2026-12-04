@@ -1,0 +1,42 @@
+import { Suspense, lazy, useEffect } from 'react'
+import type { SimId } from '../../curriculum/types'
+import { useProgress } from '../../engine/store'
+import { useSim } from '../../engine/progress'
+
+const REGISTRY: Record<SimId, React.LazyExoticComponent<React.ComponentType>> = {
+  'ohm-lab': lazy(() => import('./OhmLab').then(m => ({ default: m.OhmLab }))),
+  'rc-transient': lazy(() => import('./RcTransient').then(m => ({ default: m.RcTransient }))),
+  'induction-lab': lazy(() => import('./InductionLab').then(m => ({ default: m.InductionLab }))),
+  'coulomb-field': lazy(() => import('./CoulombField').then(m => ({ default: m.CoulombField }))),
+  'voltaic-pile': lazy(() => import('./VoltaicPile').then(m => ({ default: m.VoltaicPile }))),
+}
+
+export function SimFrame({
+  sim, title, caption, task,
+}: { sim: SimId; title: string; caption?: string; task?: string }) {
+  const { apply } = useProgress()
+  const Sim = REGISTRY[sim]
+
+  useEffect(() => { apply(useSim(sim)) }, [sim]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <section className="simframe">
+      <header className="simframe-head">
+        <span className="eyebrow" style={{ color: 'var(--cyan)' }}>Instrument</span>
+        <h4>{title}</h4>
+        {caption && <p className="small muted">{caption}</p>}
+      </header>
+      <div className="simframe-body">
+        <Suspense fallback={<div className="sim-loading muted small">loading instrument…</div>}>
+          {Sim ? <Sim /> : <div className="muted small">Instrument “{sim}” is not registered.</div>}
+        </Suspense>
+      </div>
+      {task && (
+        <footer className="simframe-task">
+          <span className="eyebrow" style={{ color: 'var(--ember)' }}>Try this</span>
+          <p className="small">{task}</p>
+        </footer>
+      )}
+    </section>
+  )
+}

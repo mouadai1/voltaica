@@ -139,6 +139,7 @@ In terms of power: the load absorbs $Q_L$ vars; the capacitor supplies $Q_C$; th
 **Ventilation and temperature.** Capacitor life falls rapidly with temperature; banks need ventilation and are usually derated for high ambient temperatures.
 
 **Wait before reconnecting.** Steps must discharge (typically to under 10 % of rated voltage) before being switched in again, or the inrush is far worse.` },
+        { kind: 'trial', trial: 'pf-contracts', note: 'Three sites to compensate. Each check you meet in this lesson — the tangent formula, the night-time load, the transformer rating, the resonant order — is one line of the acceptance list.' },
       ],
     },
     {

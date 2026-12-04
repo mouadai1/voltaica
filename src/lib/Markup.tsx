@@ -18,8 +18,9 @@ function inline(text: string, keyBase: string): ReactNode[] {
     if (!p) return null
     if (p.startsWith('$$') && p.endsWith('$$')) return <Tex key={key} tex={p.slice(2, -2)} block />
     if (p.startsWith('$') && p.endsWith('$') && p.length > 2) return <Tex key={key} tex={p.slice(1, -1)} />
-    if (p.startsWith('**') && p.endsWith('**')) return <strong key={key}>{p.slice(2, -2)}</strong>
-    if (p.startsWith('*') && p.endsWith('*') && p.length > 2) return <em key={key}>{p.slice(1, -1)}</em>
+    // Emphasis may contain mathematics or links: parse its body again.
+    if (p.startsWith('**') && p.endsWith('**')) return <strong key={key}>{inline(p.slice(2, -2), key)}</strong>
+    if (p.startsWith('*') && p.endsWith('*') && p.length > 2) return <em key={key}>{inline(p.slice(1, -1), key)}</em>
     if (p.startsWith('`') && p.endsWith('`')) return <code key={key} className="code-inline">{p.slice(1, -1)}</code>
     if (p.startsWith('[[') && p.endsWith(']]')) {
       const body = p.slice(2, -2)

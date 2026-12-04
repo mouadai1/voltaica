@@ -15,6 +15,7 @@ const REGISTRY: Record<TrialId, React.LazyExoticComponent<React.ComponentType<Pr
   'circuit-forge': lazy(() => import('./CircuitForge').then(m => ({ default: m.CircuitForge }))),
   'fault-hunt': lazy(() => import('./FaultHunt').then(m => ({ default: m.FaultHunt }))),
   'capacitor-bench': lazy(() => import('./CapacitorBench').then(m => ({ default: m.CapacitorBench }))),
+  'pf-contracts': lazy(() => import('./PfContracts').then(m => ({ default: m.PfContracts }))),
 }
 
 export function TrialFrame({ id, note, compact }: { id: TrialId; note?: string; compact?: boolean }) {

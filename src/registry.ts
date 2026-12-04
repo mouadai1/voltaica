@@ -13,7 +13,7 @@ export const FIGURE_IDS = [
   'atom-shells', 'band-diagram', 'gauss-surfaces', 'thomson-tube', 'homopolar-motor',
 ] as const
 
-export const TRIAL_IDS = ['workbench-1800', 'circuit-forge', 'fault-hunt', 'capacitor-bench'] as const
+export const TRIAL_IDS = ['workbench-1800', 'circuit-forge', 'fault-hunt', 'capacitor-bench', 'pf-contracts'] as const
 
 export type SimId = typeof SIM_IDS[number]
 export type FigureId = typeof FIGURE_IDS[number]

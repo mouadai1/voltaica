@@ -106,7 +106,7 @@ const FIGURES: Record<FigureId, () => ReactNode> = {
         <text x="0" y="40" className="fig-t" textAnchor="middle">needle sets itself across the wire</text>
       </g>
       <text x="200" y="176" className="fig-t fig-dim" textAnchor="middle">
-        looking for an attraction along the line between them finds nothing \u2014 which is why it took twenty years
+        looking for an attraction along the line between them finds nothing — which is why it took twenty years
       </text>
     </svg>
   ),
@@ -140,7 +140,7 @@ const FIGURES: Record<FigureId, () => ReactNode> = {
       <text x="92" y="92" className="fig-t" fill="#aebad2">axle</text>
       <text x="262" y="118" className="fig-t" fill="#aebad2">rim brush</text>
       <path d="M 148 54 a 70 70 0 0 1 36 -14" fill="none" stroke="#7b8aa6" strokeWidth="1.4" markerEnd="url(#fd)" />
-      <text x="124" y="48" className="fig-t fig-dim">\u03c9</text>
+      <text x="124" y="48" className="fig-t fig-dim">ω</text>
     </svg>
   ),
 

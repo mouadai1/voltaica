@@ -55,6 +55,18 @@ export const TRIALS: TrialDef[] = [
     skills: ['Ohm’s law', 'series and parallel', 'power rating', 'design margin'],
   },
   {
+    id: 'pf-contracts',
+    title: 'Power-Factor Contracts',
+    tagline: 'Specify a capacitor bank that survives the real site',
+    school: 'circuits',
+    requires: ['circ-15'],
+    stages: 3,
+    xpPerStage: 120,
+    brief:
+      'Three sites, each with a day and a night load, a transformer, a short-circuit level and sometimes a hall full of drives. Choose the bank size, fixed or automatic switching, the step size and whether to detune. The tariff, the transformer and the harmonics all get a vote: a bank that hits the power factor and resonates at the 7th does not pass.',
+    skills: ['Q = P(tanφ1 − tanφ2)', 'over-compensation', 'harmonic resonance', 'step sizing'],
+  },
+  {
     id: 'fault-hunt',
     title: 'Fault Hunt',
     tagline: 'Diagnose a feeder with a limited number of probes',

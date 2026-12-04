@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Readout, Slider } from '../ui/Control'
+import { Readout, Segmented, Slider } from '../ui/Control'
 
 /* Coulomb's law and the field it produces.
    The canvas is 40 cm wide, charges are in nanocoulombs, and every
@@ -20,10 +20,21 @@ export function CoulombField() {
     { x: 170, y: 140, q: 12 }, { x: 350, y: 140, q: -12 },
   ])
   const [showLines, setShowLines] = useState(true)
+  const [view, setView] = useState<'field' | 'potential'>('field')
+  const [hover, setHover] = useState<{ x: number; y: number } | null>(null)
   const cv = useRef<HTMLCanvasElement>(null)
   const drag = useRef<number | null>(null)
 
   const cs: Chg[] = [{ ...charges[0], q: q1 }, { ...charges[1], q: q2 }]
+
+  const potential = useCallback((px: number, py: number, list: Chg[]) => {
+    let v = 0
+    for (const c of list) {
+      const r = Math.max(0.004, Math.hypot(px - c.x, py - c.y) * CM_PER_PX / 100)
+      v += K * (c.q * 1e-9) / r
+    }
+    return v
+  }, [])
 
   const field = useCallback((px: number, py: number, list: Chg[]) => {
     let ex = 0, ey = 0
@@ -50,9 +61,42 @@ export function CoulombField() {
     const H = 280
     ctx.clearRect(0, 0, 520, H)
 
+    if (view === 'potential') {
+      // Potential terrain at half resolution, on a signed log scale so both
+      // the steep wells near the charges and the gentle far field are legible.
+      // Where the banded level changes between neighbouring pixels, an
+      // equipotential line is drawn.
+      const GW = 260, GH = 140
+      const off = document.createElement('canvas'); off.width = GW; off.height = GH
+      const octx = off.getContext('2d')!
+      const img = octx.createImageData(GW, GH)
+      const VREF = 60, VMAX = 8000
+      const norm = (v: number) => Math.sign(v) * Math.log10(1 + Math.abs(v) / VREF) / Math.log10(1 + VMAX / VREF)
+      const level = new Int16Array(GW * GH)
+      const vals = new Float32Array(GW * GH)
+      for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+        const n = Math.max(-1, Math.min(1, norm(potential(gx * 2 + 1, gy * 2 + 1, cs))))
+        vals[gy * GW + gx] = n
+        level[gy * GW + gx] = Math.floor(n * 12)
+      }
+      for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+        const i = gy * GW + gx, n = vals[i], k = i * 4
+        const a = Math.abs(n)
+        let r = 8 + a * 20, g = 12 + a * 14, b = 26 + a * 22
+        if (n > 0) { r = 18 + a * 210; g = 22 + a * 70; b = 40 + a * 60 }
+        if (n < 0) { r = 20 + a * 60; g = 30 + a * 110; b = 50 + a * 200 }
+        const edge = (gx > 0 && level[i - 1] !== level[i]) || (gy > 0 && level[i - GW] !== level[i])
+        if (edge) { r = Math.min(255, r + 70); g = Math.min(255, g + 70); b = Math.min(255, b + 70) }
+        img.data[k] = r; img.data[k + 1] = g; img.data[k + 2] = b; img.data[k + 3] = 255
+      }
+      octx.putImageData(img, 0, 0)
+      ctx.imageSmoothingEnabled = true
+      ctx.drawImage(off, 0, 0, 520, 280)
+    }
+
     // field arrows on a staggered lattice
     const step = 26
-    for (let gy = step / 2; gy < H; gy += step) {
+    if (view === 'field') for (let gy = step / 2; gy < H; gy += step) {
       for (let gx = step / 2 + ((Math.round(gy / step) % 2) * step) / 2; gx < 520; gx += step) {
         const { ex, ey, mag } = field(gx, gy, cs)
         if (mag < 1) continue
@@ -79,7 +123,7 @@ export function CoulombField() {
     }
 
     // field lines traced outward from each positive charge
-    if (showLines) {
+    if (showLines && view === 'field') {
       ctx.lineWidth = 1.2
       for (const c of cs) {
         if (c.q === 0) continue
@@ -117,7 +161,7 @@ export function CoulombField() {
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
       ctx.fillText(c.q >= 0 ? '+' : '−', c.x, c.y + 0.5)
     }
-  }, [cs, field, showLines])
+  }, [cs, field, potential, showLines, view])
 
   const pointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const el = cv.current!; const r = el.getBoundingClientRect()
@@ -145,9 +189,13 @@ export function CoulombField() {
       <div className="sim-stage sim-stage-tall">
         <canvas ref={cv} className="sim-canvas sim-grab" style={{ height: 280 }}
           onPointerDown={e => { (e.target as Element).setPointerCapture?.(e.pointerId); pointer(e) }}
-          onPointerMove={e => { if (drag.current !== null) pointer(e) }}
+          onPointerMove={e => {
+            if (drag.current !== null) { pointer(e); return }
+            const r = cv.current!.getBoundingClientRect()
+            setHover({ x: ((e.clientX - r.left) / r.width) * 520, y: ((e.clientY - r.top) / r.height) * 280 })
+          }}
           onPointerUp={() => { drag.current = null }}
-          onPointerLeave={() => { drag.current = null }} />
+          onPointerLeave={() => { drag.current = null; setHover(null) }} />
         <p className="tiny dim" style={{ margin: '.4rem 0 0' }}>
           Drag either charge. The frame is 40 cm across.
         </p>
@@ -156,12 +204,20 @@ export function CoulombField() {
       <div className="sim-panel">
         <Slider tex="q_1" value={q1} min={-30} max={30} step={1} unit=" nC" onChange={setQ1} format={v => v.toFixed(0)} />
         <Slider tex="q_2" value={q2} min={-30} max={30} step={1} unit=" nC" onChange={setQ2} format={v => v.toFixed(0)} />
-        <label className="row gap-2 small muted" style={{ cursor: 'pointer' }}>
+        <Segmented<'field' | 'potential'> value={view} onChange={setView}
+          options={[{ id: 'field', label: 'Field' }, { id: 'potential', label: 'Potential' }]} />
+        {view === 'field' && (
+          <label className="row gap-2 small muted" style={{ cursor: 'pointer' }}>
           <input type="checkbox" checked={showLines} onChange={e => setShowLines(e.target.checked)} />
           trace field lines
         </label>
+        )}
         <div className="readouts">
           <Readout tex="r" value={rcm.toFixed(1)} unit=" cm" tone="var(--ink-2)" />
+          {hover && (() => {
+            const v = potential(hover.x, hover.y, cs)
+            return <Readout label="V at cursor" value={Math.abs(v) >= 1000 ? (v / 1000).toFixed(2) : v.toFixed(0)} unit={Math.abs(v) >= 1000 ? ' kV' : ' V'} tone={v >= 0 ? 'var(--fault)' : 'var(--arc)'} />
+          })()}
           <Readout tex="|F|" value={F >= 1e-3 ? (F * 1e3).toFixed(2) : (F * 1e6).toFixed(1)}
             unit={F >= 1e-3 ? ' mN' : ' µN'} tone={attract ? 'var(--flux)' : 'var(--fault)'} />
         </div>

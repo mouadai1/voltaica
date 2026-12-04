@@ -1,6 +1,6 @@
 import { Suspense, lazy } from 'react'
 import { Link } from 'react-router-dom'
-import type { TrialId } from '../../curriculum/types'
+import type { TrialId } from '../../registry'
 import { LESSON_BY_ID } from '../../curriculum'
 import { TRIAL_BY_ID } from '../../trials'
 import { useProgress } from '../../engine/store'
@@ -14,6 +14,7 @@ const REGISTRY: Record<TrialId, React.LazyExoticComponent<React.ComponentType<Pr
   'workbench-1800': lazy(() => import('./Workbench1800').then(m => ({ default: m.Workbench1800 }))),
   'circuit-forge': lazy(() => import('./CircuitForge').then(m => ({ default: m.CircuitForge }))),
   'fault-hunt': lazy(() => import('./FaultHunt').then(m => ({ default: m.FaultHunt }))),
+  'capacitor-bench': lazy(() => import('./CapacitorBench').then(m => ({ default: m.CapacitorBench }))),
 }
 
 export function TrialFrame({ id, note, compact }: { id: TrialId; note?: string; compact?: boolean }) {

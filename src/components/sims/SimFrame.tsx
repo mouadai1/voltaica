@@ -9,6 +9,8 @@ const REGISTRY: Record<SimId, React.LazyExoticComponent<React.ComponentType>> = 
   'induction-lab': lazy(() => import('./InductionLab').then(m => ({ default: m.InductionLab }))),
   'coulomb-field': lazy(() => import('./CoulombField').then(m => ({ default: m.CoulombField }))),
   'voltaic-pile': lazy(() => import('./VoltaicPile').then(m => ({ default: m.VoltaicPile }))),
+  'capacitor-lab': lazy(() => import('./CapacitorLab').then(m => ({ default: m.CapacitorLab }))),
+  'drift-lab': lazy(() => import('./DriftLab').then(m => ({ default: m.DriftLab }))),
 }
 
 export function SimFrame({

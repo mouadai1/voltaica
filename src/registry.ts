@@ -4,14 +4,16 @@
 
 export const SIM_IDS = [
   'ohm-lab', 'rc-transient', 'induction-lab', 'coulomb-field', 'voltaic-pile',
+  'capacitor-lab', 'drift-lab',
 ] as const
 
 export const FIGURE_IDS = [
   'torsion-balance', 'drift-velocity', 'faraday-ring', 'ohmic-vs-nonohmic',
   'oersted-needle', 'faraday-disc',
+  'atom-shells', 'band-diagram', 'gauss-surfaces', 'thomson-tube', 'homopolar-motor',
 ] as const
 
-export const TRIAL_IDS = ['workbench-1800', 'circuit-forge', 'fault-hunt'] as const
+export const TRIAL_IDS = ['workbench-1800', 'circuit-forge', 'fault-hunt', 'capacitor-bench'] as const
 
 export type SimId = typeof SIM_IDS[number]
 export type FigureId = typeof FIGURE_IDS[number]

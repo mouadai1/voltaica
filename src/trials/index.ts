@@ -31,6 +31,18 @@ export const TRIALS: TrialDef[] = [
     skills: ['historical reasoning', 'apparatus', 'what each instrument can and cannot do'],
   },
   {
+    id: 'capacitor-bench',
+    title: 'The Capacitor Bench',
+    tagline: 'Specify a capacitor from the dielectric up',
+    school: 'physics',
+    requires: ['phys-08'],
+    stages: 3,
+    xpPerStage: 100,
+    brief:
+      'Three contracts written the way real ones are: a value, a working voltage, a safety factor on the dielectric field, and a size limit. You choose the material, the layer thickness and the area. The model knows what datasheets bury in a footnote — that some ceramics lose most of their capacitance at their rated voltage.',
+    skills: ['capacitance', 'dielectric strength', 'energy density', 'DC-bias derating'],
+  },
+  {
     id: 'circuit-forge',
     title: 'The Circuit Forge',
     tagline: 'Design to a specification, not to an answer',

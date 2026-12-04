@@ -359,6 +359,30 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "You can rub it, store it, spark it and measure its force. But can you make it, or destroy it? Can you have half as much as the smallest amount anyone has ever seen? Three questions that took two centuries and one oil droplet to answer."
  },
+ "phys-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "According to band theory, why does a completely filled band carry no current even though it contains many electrons?",
+   "Why can SiC power devices operate at higher junction temperatures than silicon ones?",
+   "Using only the Boltzmann factor $e^{-E_g/2kT}$, by what factor does the intrinsic carrier density of silicon ($E_g = 1.12$ eV) rise between 300 K and 350 K? Take $k = 8.617\\times10^{-5}$ eV/K.",
+   "A motor's insulation resistance measures 2 GΩ at 20 °C one year and 400 MΩ at 40 °C the next. Assuming resistance halves every 10 °C, what does this indicate?",
+   "Which statement about dielectrics is correct?"
+  ],
+  "story": "Copper and glass both contain about 10²⁴ electrons per cubic centimetre. One carries a kiloampere; the other holds off a hundred kilovolts. The difference is not how many electrons there are, but how much it costs to set one free."
+ },
  "phys-04": {
   "stages": [
    "history",
@@ -381,5 +405,53 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Why is the inverse-square exponent tested far more precisely by experiments on hollow charged conductors than by direct measurements of force between spheres?",
    "A point charge is brought near a large earthed metal plate. Coulomb's law applied to \"the charge and the plate\" gives no force, because the plate carries no net charge. In reality the charge is attracted. What has gone wrong?"
   ]
+ },
+ "phys-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the magnitude of the electric field 30 cm from a point charge of $5.0\\ \\text{nC}$ in air?",
+   "Why must electric field lines meet the surface of a conductor in electrostatic equilibrium at right angles?",
+   "Two charges, $+4q$ and $+q$, are fixed a distance $d$ apart. Where between them is the field zero?",
+   "How does the field of a long, straight line of charge vary with distance $r$ from it?",
+   "Why do sparks and corona discharge tend to start at sharp points and edges of high-voltage conductors?"
+  ],
+  "story": "Coulomb’s law says one charge pushes another across empty space, instantly, with nothing in between. Faraday, who never trusted mathematics he could not picture, refused to believe it. He filled the empty space with lines — and the lines turned out to be real."
+ },
+ "phys-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A long straight wire carries a uniform charge of $2.0\\ \\mu\\text{C/m}$. What is the field magnitude 5.0 cm from it, in kV/m?",
+   "A point charge sits inside a closed surface but not at its centre. Moving the charge to a different point inside the surface changes:",
+   "A thin aluminium enclosure is installed around equipment near a busbar carrying 2000 A at 50 Hz. Which interference does it block effectively?",
+   "Why is the field inside an empty cavity in a conductor zero, even if the conductor is charged?",
+   "A shielded enclosure must provide about 20 dB of attenuation up to 2 GHz. Using the $\\lambda/20$ rule, what is the largest acceptable slot length?"
+  ],
+  "story": "In 1836 Faraday built a cube of wood and wire twelve feet on a side, covered it in foil, charged it until sparks flew from its corners — and climbed inside with his most sensitive electroscope. It did not move."
  }
 }

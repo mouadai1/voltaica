@@ -1,13 +1,14 @@
 import { Suspense, lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Shell } from './components/layout/Shell'
-import { Dashboard } from './pages/Dashboard'
+import { Journey } from './pages/Journey'
 
-/* The dashboard is the landing page and ships in the main chunk; every
+/* The Journey is the landing page and ships in the main chunk; every
    other page is its own chunk, fetched the first time it is visited. */
 const page = <T extends Record<string, React.ComponentType>>(load: () => Promise<T>, name: keyof T) =>
   lazy(() => load().then(m => ({ default: m[name] as React.ComponentType })))
 
+const Dashboard = page(() => import('./pages/Dashboard'), 'Dashboard')
 const KnowledgeTree = page(() => import('./pages/KnowledgeTree'), 'KnowledgeTree')
 const SchoolPage = page(() => import('./pages/SchoolPage'), 'SchoolPage')
 const LessonPage = page(() => import('./pages/LessonPage'), 'LessonPage')
@@ -23,7 +24,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Shell />}>
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/" element={<Journey />} />
+        <Route path="/dashboard" element={<Suspense fallback={<Loading />}><Dashboard /></Suspense>} />
         <Route path="/tree" element={<Suspense fallback={<Loading />}><KnowledgeTree /></Suspense>} />
         <Route path="/history" element={<Suspense fallback={<Loading />}><Timeline /></Suspense>} />
         <Route path="/mathematics" element={<Suspense fallback={<Loading />}><MathsTrack /></Suspense>} />

@@ -45,6 +45,8 @@ export interface Store {
   sims: string[]
   streak: { lastDay?: string; days: number }
   log: { t: number; xp: number; why: string }[]
+  /** Story rewards already paid, so replaying a scene cannot farm XP. */
+  story?: string[]
 }
 
 export const EMPTY: Store = {
@@ -234,6 +236,11 @@ function settle(s: Store, l: Lesson): Store {
   if (isMastered(s, l.id)) return s
   if (!evaluateMastery(s, l)) return s
   return withLesson(l.id, st => ({ ...st, masteredAt: Date.now() }))(s)
+}
+
+export function storyReward(key: string, xp: number, why: string): Patch {
+  return s => (s.story ?? []).includes(key) ? s
+    : award(xp, why)({ ...s, story: [...(s.story ?? []), key] })
 }
 
 export function resetAll(): Patch { return () => EMPTY }

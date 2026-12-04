@@ -1,0 +1,465 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import type { Lesson, Question } from '../curriculum/types'
+import { STAGE_META } from '../curriculum/types'
+import { BlockView } from '../components/lesson/Blocks'
+import { Markup } from '../lib/Markup'
+import { useProgress } from '../engine/store'
+import { PASS_MARK, markStage, recordQuiz, storyReward } from '../engine/progress'
+import type { Beat, Line } from '../story/types'
+import { roman } from '../story/adapter'
+import { CHAPTERS, CHAPTER_BY_ID, buildChapter, nextChapter } from '../story'
+import { SLOTS, type Save, fresh, loadDisk, test, writeSlot } from '../story/save'
+
+type Screen = 'title' | 'path' | 'play'
+const SESSION = 'voltaica.journey.screen'
+
+const fill = (t: string, s: Save) => t.replaceAll('{name}', s.name)
+
+/* ── the speaker sigil: the instructor has no face, only a mark ── */
+function Sigil() {
+  return (
+    <svg viewBox="0 0 32 32" className="jr-sigil" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="1.2" opacity=".5" />
+      <path d="M17.5 5 L11 17 H16 L14.5 27 L21 14.5 H16 Z" fill="currentColor" />
+    </svg>
+  )
+}
+
+function Said({ line, save }: { line: Line; save: Save }) {
+  const text = fill(line.text, save)
+  if (line.who === 'narrator') return <div className="jr-narr"><Markup text={text} /></div>
+  if (line.who === 'you') return <div className="jr-you"><span className="jr-you-tag">{save.name}</span><Markup text={text} /></div>
+  return (
+    <div className="jr-mentor">
+      <Sigil />
+      <div className="grow"><span className="jr-who">The Instructor</span><Markup text={text} /></div>
+    </div>
+  )
+}
+
+/* ── one beat, rendered as part of the transcript ── */
+function BeatView({ beat, i, save, lesson }: { beat: Beat; i: number; save: Save; lesson?: Lesson }) {
+  switch (beat.kind) {
+    case 'line':
+      return test(beat.when, save) ? <Said line={beat} save={save} /> : null
+    case 'scene':
+      return (
+        <div className="jr-scene">
+          {beat.act && <span className="jr-scene-act">{beat.act}</span>}
+          <h2>{beat.title}</h2>
+          {beat.sub && <span className="jr-scene-sub">{beat.sub}</span>}
+          <span className="jr-scene-rule" />
+        </div>
+      )
+    case 'stage': {
+      const m = STAGE_META[beat.stage]
+      return (
+        <div className="jr-stage" style={{ ['--tone' as string]: m.tone }}>
+          <span className="jr-stage-num">{roman(beat.index)}</span>
+          <div>
+            <span className="jr-stage-label">{m.label}</span>
+            <span className="jr-stage-q">{beat.title ?? m.question}</span>
+          </div>
+        </div>
+      )
+    }
+    case 'block':
+      return <div className="jr-block"><BlockView block={beat.block} /></div>
+    case 'talk': {
+      const k = save.picks[i]
+      if (k === undefined) return beat.prompt ? <div className="jr-narr"><Markup text={beat.prompt} /></div> : null
+      const o = beat.options[k]
+      return (
+        <>
+          {beat.prompt && <div className="jr-narr"><Markup text={beat.prompt} /></div>}
+          <Said line={{ who: 'you', text: o.text }} save={save} />
+          {(o.reply ?? []).filter(l => test(l.when, save)).map((l, j) => <Said key={j} line={l} save={save} />)}
+        </>
+      )
+    }
+    case 'name':
+      return save.picks[i] !== undefined ? <Said line={{ who: 'you', text: `“${save.name}.”` }} save={save} /> : null
+    case 'breakthrough':
+      return (
+        <div className="jr-break">
+          <span className="jr-break-glyph">✦</span>
+          <h3>Breakthrough</h3>
+          <p className="small muted">You have walked all ten stages of <strong>{lesson?.title}</strong>. The instructor will now test what you hold. Pass {Math.round(PASS_MARK * 100)} % to break through and open the road ahead. Your first answer is the one that counts.</p>
+        </div>
+      )
+    case 'question':
+      return <QuestionView beat={beat} i={i} save={save} />
+  }
+}
+
+/* ── a breakthrough question: answered once, explained always ── */
+function QuestionView({ beat, i, save, onAnswer }: { beat: Extract<Beat, { kind: 'question' }>; i: number; save: Save; onAnswer?: (ok: boolean, v: string) => void }) {
+  const q: Question = beat.q
+  const a = save.answers[i]
+  const [val, setVal] = useState('')
+  const answered = !!a
+  return (
+    <div className={`jr-q ${answered ? (a.ok ? 'jr-q-ok' : 'jr-q-no') : ''}`}>
+      <span className="jr-q-n mono">Question {beat.n + 1} of {beat.of}</span>
+      <Markup text={q.prompt} />
+      {q.type === 'mcq' ? (
+        <div className="jr-q-choices">
+          {(q.choices ?? []).map((c, k) => {
+            const chosen = a?.value === String(k)
+            const cls = !answered ? '' : c.correct ? 'is-right' : chosen ? 'is-wrong' : 'is-dim'
+            return (
+              <button key={k} className={`jr-opt ${cls}`} disabled={answered} onClick={() => onAnswer?.(!!c.correct, String(k))}>
+                <span className="jr-opt-k mono">{k + 1}</span><Markup text={c.text} />
+                {answered && (chosen || c.correct) && <span className="jr-opt-why tiny"><Markup text={c.why} /></span>}
+              </button>
+            )
+          })}
+        </div>
+      ) : (
+        <form className="row gap-2 wrap" onSubmit={e => {
+          e.preventDefault()
+          const v = parseFloat(val.replace(',', '.'))
+          if (!isFinite(v)) return
+          const tol = q.tolerance ?? 0.02
+          const ok = Math.abs(v - (q.answer ?? 0)) <= Math.abs(q.answer ?? 0) * tol + 1e-12
+          onAnswer?.(ok, String(v))
+        }}>
+          <input className="jr-input mono" inputMode="decimal" disabled={answered} value={answered ? a.value : val}
+            onChange={e => setVal(e.target.value)} placeholder="your value" aria-label="answer" />
+          <span className="muted mono">{q.unit}</span>
+          {!answered && <button className="btn btn-primary btn-sm" type="submit">Answer</button>}
+          {answered && <span className="small" style={{ color: a.ok ? 'var(--flux)' : 'var(--fault)' }}>
+            {a.ok ? 'Correct.' : `Not quite — the answer is ${q.answer} ${q.unit ?? ''}.`}</span>}
+        </form>
+      )}
+      {answered && (
+        <div className="jr-mentor jr-q-sol">
+          <Sigil />
+          <div className="grow"><span className="jr-who">The Instructor</span><Markup text={q.solution} /></div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ── the page ── */
+export function Journey() {
+  const { apply } = useProgress()
+  const [disk, setDisk] = useState(loadDisk)
+  const [slot, setSlot] = useState<number>(() => disk.last)
+  const [save, setSave] = useState<Save | null>(() => (disk.last >= 0 ? disk.slots[disk.last] : null))
+  const [screen, setScreen] = useState<Screen>(() => (sessionStorage.getItem(SESSION) as Screen) || 'title')
+  const [beats, setBeats] = useState<Beat[] | null>(null)
+  const [lesson, setLesson] = useState<Lesson | undefined>()
+  const [nameDraft, setNameDraft] = useState('')
+  const bottom = useRef<HTMLDivElement>(null)
+
+  useEffect(() => { sessionStorage.setItem(SESSION, screen) }, [screen])
+
+  const persist = useCallback((s: Save) => {
+    const n = { ...s, updatedAt: Date.now() }
+    setSave(n)
+    if (slot >= 0) { writeSlot(slot, n); setDisk(loadDisk()) }
+  }, [slot])
+
+  // Load the chapter's beats whenever the chapter changes.
+  useEffect(() => {
+    if (!save || screen !== 'play') return
+    let live = true
+    setBeats(null)
+    buildChapter(save.chapter).then(r => { if (live) { setBeats(r.beats); setLesson(r.lesson) } })
+    return () => { live = false }
+  }, [save?.chapter, screen]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Skip lines whose condition is false, and marks nothing else.
+  useEffect(() => {
+    if (!save || !beats) return
+    const b = beats[save.beat]
+    if (b && b.kind === 'line' && !test(b.when, save)) persist({ ...save, beat: save.beat + 1 })
+  }, [save, beats, persist])
+
+  useEffect(() => { bottom.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [save?.beat, save?.answers, save?.picks])
+
+  const current = beats && save ? beats[save.beat] : undefined
+  const finished = !!beats && !!save && save.beat >= beats.length
+
+  // Reading a stage counts as reading the lesson section.
+  const advance = useCallback((patch: Partial<Save> = {}) => {
+    if (!save || !beats) return
+    const nextIdx = save.beat + 1
+    const nb = beats[nextIdx]
+    if (lesson && (!nb || nb.kind === 'stage' || nb.kind === 'breakthrough')) {
+      for (let k = save.beat; k >= 0; k--) {
+        const b = beats[k]
+        if (b.kind === 'stage') { apply(markStage(lesson, b.stage)); break }
+        if (b.kind === 'breakthrough') break
+      }
+    }
+    persist({ ...save, ...patch, beat: nextIdx })
+  }, [save, beats, lesson, apply, persist])
+
+  const pickTalk = (k: number) => {
+    if (!save || !current || current.kind !== 'talk') return
+    const o = current.options[k]
+    advance({
+      picks: { ...save.picks, [save.beat]: k },
+      trust: save.trust + (o.trust ?? 0),
+      flags: o.set ? [...new Set([...save.flags, o.set])] : save.flags,
+    })
+  }
+
+  const answer = (ok: boolean, value: string) => {
+    if (!save || !current || current.kind !== 'question') return
+    persist({ ...save, answers: { ...save.answers, [save.beat]: { ok, value } } })
+  }
+
+  // Score the breakthrough once its last question is answered.
+  const score = useMemo(() => {
+    if (!beats || !save) return null
+    const qs = beats.map((b, i) => ({ b, i })).filter(x => x.b.kind === 'question')
+    if (!qs.length) return null
+    const done = qs.every(x => save.answers[x.i])
+    if (!done) return null
+    const ok = qs.filter(x => save.answers[x.i].ok)
+    return { frac: ok.length / qs.length, ok: ok.length, of: qs.length, qs }
+  }, [beats, save])
+
+  const recorded = useRef<string>('')
+  useEffect(() => {
+    if (!score || !lesson || !save) return
+    const key = `${save.startedAt}-${lesson.id}-${JSON.stringify(save.answers)}`
+    if (recorded.current === key) return
+    recorded.current = key
+    const ids = (ok: boolean) => score.qs.filter(x => save.answers[x.i].ok === ok).map(x => (x.b as Extract<Beat, { kind: 'question' }>).q.id)
+    apply(recordQuiz(lesson, score.frac, ids(true), ids(false)))
+    if (score.frac >= PASS_MARK && !save.passed.includes(lesson.id)) persist({ ...save, passed: [...save.passed, lesson.id] })
+  }, [score, lesson, save, apply, persist])
+
+  const retryBreakthrough = () => {
+    if (!save || !beats) return
+    const at = beats.findIndex(b => b.kind === 'breakthrough')
+    const answers = { ...save.answers }
+    beats.forEach((b, i) => { if (b.kind === 'question') delete answers[i] })
+    persist({ ...save, answers, beat: at })
+  }
+
+  const gateHeld = !!score && score.frac < PASS_MARK && !!current && current.kind === 'question' && !!save?.answers[save.beat] && beats!.slice(save!.beat + 1).every(b => b.kind !== 'question')
+
+  const finishChapter = () => {
+    if (!save) return
+    const nx = nextChapter(save.chapter)
+    if (save.chapter === 'prologue') apply(storyReward('prologue', 40, 'Accepted the instructor’s bargain'))
+    const done = [...new Set([...save.done, save.chapter])]
+    if (nx) persist({ ...save, done, chapter: nx.id, beat: 0, picks: {}, answers: {} })
+    else { persist({ ...save, done }); setScreen('path') }
+  }
+
+  const startChapter = (id: string) => {
+    if (!save) return
+    persist({ ...save, chapter: id, beat: 0, picks: {}, answers: {} })
+    setScreen('play')
+  }
+
+  const newJourney = (i: number) => {
+    const s = fresh('Apprentice', 'prologue')
+    writeSlot(i, s); setDisk(loadDisk()); setSlot(i); setSave(s); setScreen('play')
+  }
+  const loadSlot = (i: number) => {
+    const s = disk.slots[i]; if (!s) return
+    writeSlot(i, s); setDisk(loadDisk()); setSlot(i); setSave(s); setScreen('play')
+  }
+  const [armed, setArmed] = useState(-1)
+  const eraseSlot = (i: number) => {
+    if (armed !== i) { setArmed(i); return }
+    setArmed(-1)
+    writeSlot(i, null); setDisk(loadDisk())
+    if (slot === i) { setSlot(-1); setSave(null) }
+  }
+
+  // Keyboard: space/enter to continue, 1–9 to choose.
+  useEffect(() => {
+    if (screen !== 'play') return
+    const h = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return
+      if (!current) return
+      if ((e.key === ' ' || e.key === 'Enter') && ['line', 'scene', 'stage', 'block', 'breakthrough'].includes(current.kind)) { e.preventDefault(); advance() }
+      const n = parseInt(e.key, 10)
+      if (n >= 1 && n <= 9 && current.kind === 'talk' && current.options[n - 1]) pickTalk(n - 1)
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  })
+
+  /* ── title screen ── */
+  if (screen === 'title' || !save) {
+    return (
+      <div className="journey jr-title">
+        <div className="jr-title-inner">
+          <span className="jr-scene-act">A journey in eleven schools</span>
+          <h1 className="jr-logo">Voltaica</h1>
+          <p className="muted">From a stone that picks up straw to diagnosing faults in a grid of machines. Narrated by someone who claims to have been there for all of it.</p>
+          <div className="jr-slots">
+            {disk.slots.map((s, i) => (
+              <div key={i} className={`jr-slot ${disk.last === i ? 'is-last' : ''}`}>
+                {s ? (
+                  <>
+                    <div className="grow">
+                      <strong>{s.name}</strong>
+                      <span className="tiny dim" style={{ display: 'block' }}>
+                        {CHAPTER_BY_ID[s.chapter]?.title ?? s.chapter} · {s.done.length} chapter{s.done.length === 1 ? '' : 's'} complete · {new Date(s.updatedAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <button className="btn btn-primary btn-sm" onClick={() => loadSlot(i)}>{disk.last === i ? 'Continue' : 'Load'}</button>
+                    <button className="btn btn-ghost btn-sm" onClick={() => eraseSlot(i)} aria-label={`Erase slot ${i + 1}`}>{armed === i ? 'Click again to erase' : 'Erase'}</button>
+                  </>
+                ) : (
+                  <>
+                    <span className="grow muted small">Empty slot {i + 1}</span>
+                    <button className="btn btn-sm" onClick={() => newJourney(i)}>Begin a new journey</button>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="tiny dim">Progress saves itself after every step. {SLOTS} journeys can be kept at once; mastery and XP are shared with the <Link to="/dashboard">dashboard</Link>.</p>
+        </div>
+      </div>
+    )
+  }
+
+  /* ── the path: every chapter, in order ── */
+  if (screen === 'path') {
+    let lastAct = ''
+    return (
+      <div className="journey jr-path">
+        <div className="row gap-2 wrap" style={{ marginBottom: '1rem' }}>
+          <h1 className="grow" style={{ margin: 0 }}>The path</h1>
+          <button className="btn btn-primary btn-sm" onClick={() => setScreen('play')}>Return to the story</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => setScreen('title')}>Journeys</button>
+        </div>
+        <ol className="jr-chapters">
+          {CHAPTERS.map((c, i) => {
+            const done = save.done.includes(c.id)
+            const open = i === 0 || done || save.done.includes(CHAPTERS[i - 1].id) || save.chapter === c.id
+            const head = c.act !== lastAct ? (lastAct = c.act) : null
+            return (
+              <li key={c.id}>
+                {head && <span className="jr-path-act">{head}</span>}
+                <div className={`jr-ch ${done ? 'is-done' : ''} ${save.chapter === c.id ? 'is-here' : ''} ${open ? '' : 'is-locked'}`}>
+                  <span className="mono tiny dim">{String(i).padStart(2, '0')}</span>
+                  <span className="grow">{c.title}{save.passed.includes(c.id) && <span className="jr-pass"> ✦ broken through</span>}</span>
+                  {c.lesson && <Link className="btn btn-ghost btn-sm" to={`/lesson/${c.lesson}`}>Codex</Link>}
+                  <button className="btn btn-sm" disabled={!open} onClick={() => startChapter(c.id)}>{save.chapter === c.id ? 'Resume' : done ? 'Replay' : open ? 'Enter' : 'Sealed'}</button>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+        <p className="tiny dim">More chapters open as the Codex is written. Every chapter follows the same ten stages as its lesson.</p>
+      </div>
+    )
+  }
+
+  /* ── the story ── */
+  const ref = CHAPTER_BY_ID[save.chapter]
+  const stageNow = beats ? [...beats.slice(0, save.beat + 1)].reverse().find(b => b.kind === 'stage') as Extract<Beat, { kind: 'stage' }> | undefined : undefined
+  const passedHere = lesson ? save.passed.includes(lesson.id) : true
+  return (
+    <div className="journey jr-play">
+      <header className="jr-hud">
+        <div className="grow">
+          <span className="jr-hud-act">{ref?.act}</span>
+          <strong className="jr-hud-title">{ref?.title}</strong>
+        </div>
+        {lesson && (
+          <div className="jr-pips" aria-label="Stages">
+            {(lesson.sections ?? []).map((s, k) => (
+              <span key={s.stage} title={STAGE_META[s.stage].label}
+                className={`jr-pip ${stageNow && k < stageNow.index ? 'is-done' : stageNow && k === stageNow.index ? 'is-now' : ''}`} />
+            ))}
+          </div>
+        )}
+        <span className="jr-regard" title="The instructor’s regard">{'●'.repeat(Math.max(0, Math.min(5, save.trust)))}{'○'.repeat(Math.max(0, 5 - Math.max(0, Math.min(5, save.trust))))}</span>
+        {lesson && <Link className="btn btn-ghost btn-sm" to={`/lesson/${lesson.id}`}>Codex</Link>}
+        <button className="btn btn-ghost btn-sm" onClick={() => setScreen('path')}>Path</button>
+      </header>
+
+      <div className="jr-stream">
+        {!beats ? <div className="jr-narr muted">The pages turn…</div> : (
+          beats.slice(0, Math.min(save.beat + 1, beats.length)).map((b, i) => (
+            <div key={`${save.chapter}-${i}`} className="jr-beat">
+              {b.kind === 'question' && i === save.beat
+                ? <QuestionView beat={b} i={i} save={save} onAnswer={answer} />
+                : <BeatView beat={b} i={i} save={save} lesson={lesson} />}
+            </div>
+          ))
+        )}
+
+        {/* the active control */}
+        {beats && current && (
+          <div className="jr-act">
+            {current.kind === 'talk' && (
+              <div className="jr-options">
+                {current.options.map((o, k) => (
+                  <button key={k} className="jr-opt" onClick={() => pickTalk(k)}>
+                    <span className="jr-opt-k mono">{k + 1}</span><Markup text={fill(o.text, save)} />
+                  </button>
+                ))}
+              </div>
+            )}
+            {current.kind === 'name' && (
+              <form className="row gap-2 wrap" onSubmit={e => {
+                e.preventDefault()
+                const n = nameDraft.trim().slice(0, 32) || 'Apprentice'
+                advance({ name: n, picks: { ...save.picks, [save.beat]: 0 } })
+              }}>
+                <input className="jr-input" autoFocus value={nameDraft} onChange={e => setNameDraft(e.target.value)} placeholder="your name" aria-label="Your name" maxLength={32} />
+                <button className="btn btn-primary btn-sm" type="submit">Answer</button>
+              </form>
+            )}
+            {current.kind === 'question' && save.answers[save.beat] && !gateHeld && (
+              <button className="btn btn-primary jr-next" onClick={() => advance()}>Continue ▸</button>
+            )}
+            {gateHeld && (
+              <div className="jr-break jr-break-fail">
+                <h3>The threshold holds</h3>
+                <p className="small muted">{score!.ok} of {score!.of}. The instructor waits. Read the Codex if you need it, then try the breakthrough again.</p>
+                <div className="row gap-2 wrap">
+                  <button className="btn btn-primary btn-sm" onClick={retryBreakthrough}>Attempt the breakthrough again</button>
+                  {lesson && <Link className="btn btn-sm" to={`/lesson/${lesson.id}`}>Open the Codex</Link>}
+                </div>
+              </div>
+            )}
+            {['line', 'scene', 'stage', 'block', 'breakthrough'].includes(current.kind) && (
+              <button className="btn btn-primary jr-next" onClick={() => advance()}>
+                {current.kind === 'breakthrough' ? 'Begin the breakthrough ▸' : 'Continue ▸'}
+              </button>
+            )}
+          </div>
+        )}
+
+        {finished && (
+          <div className="jr-end">
+            {lesson && score && score.frac >= PASS_MARK && (
+              <div className="jr-break jr-break-ok">
+                <span className="jr-break-glyph">✦</span>
+                <h3>Breakthrough</h3>
+                <p className="small muted">{score.ok} of {score.of}. <strong>{lesson.title}</strong> is mastered once every stage has been read — which you just did.</p>
+              </div>
+            )}
+            {passedHere || !lesson ? (
+              <button className="btn btn-primary jr-next" onClick={finishChapter}>
+                {nextChapter(save.chapter) ? `Onward: ${nextChapter(save.chapter)!.title} ▸` : 'Return to the path'}
+              </button>
+            ) : (
+              <button className="btn btn-primary" onClick={retryBreakthrough}>Attempt the breakthrough again</button>
+            )}
+          </div>
+        )}
+        <div ref={bottom} />
+      </div>
+    </div>
+  )
+}

@@ -53,7 +53,8 @@ export function Shell() {
         </div>
 
         <nav className="nav">
-          <NavLink to="/" end className="nav-item"><Glyph name="gauge" /> Dashboard</NavLink>
+          <NavLink to="/" end className="nav-item"><Glyph name="spark" /> The Journey</NavLink>
+          <NavLink to="/dashboard" className="nav-item"><Glyph name="gauge" /> Dashboard</NavLink>
           <NavLink to="/tree" className="nav-item"><Glyph name="tree" /> Knowledge tree</NavLink>
           <NavLink to="/history" className="nav-item"><Glyph name="clock" /> Historical journey</NavLink>
           <NavLink to="/mathematics" className="nav-item"><Glyph name="sigma" /> Mathematics track</NavLink>

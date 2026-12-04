@@ -16,6 +16,10 @@ A single-page web application that functions as a personal university for electr
 
 The journey starts where the subject started — an observation about rubbed amber, then Volta's pile, Ørsted's deflected needle, Faraday's ring — and ends at smart grids, digital twins and diagnosis of compound faults in converter-dominated microgrids.
 
+## The Journey
+
+The front door is a story. An unnamed instructor finds you in a control room the night the grid goes dark and offers a bargain: relearn how the light was made, from the first spark to the grid you were running. Every written lesson is a chapter, walking the same ten stages in the same order, spoken as dialogue you advance through, with the lesson's equations, worked examples, instruments and trials appearing in the scene where they belong. Small choices change how the instructor regards you and what he lets slip about himself. Each chapter ends in a **breakthrough**: the lesson's own check, posed in person; pass it and the road ahead opens, fail it and the threshold holds until you try again. Three save slots, autosaved at every step; mastery and XP are shared with the rest of the academy, and the full lesson is always one click away as the **Codex**.
+
 ## Written so far
 
 - **School 0 · Origins** — all ten lessons: why the world needed electricity, amber and lodestone, friction machines, the Leyden jar, Galvani and Volta's pile, Ørsted and Ampère's coil, Faraday's ring and disc, the motor as the generator reversed, the laws that made it a science, and ten classic experiments to build.

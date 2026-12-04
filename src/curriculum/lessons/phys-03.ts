@@ -170,7 +170,7 @@ Two consequences dominate practice.
 
 **Permittivity is not a constant.** It varies with frequency (polarisation mechanisms drop out as frequency rises), with temperature, and in ferroelectric ceramics strongly with applied voltage — an X7R capacitor can lose most of its capacitance at its rated DC voltage.
 
-**Superconductors are something else again.** Below a critical temperature some materials lose all DC resistance; the mechanism is collective pairing of electrons and lies outside this picture. See [[adv-09|superconductivity]].` },
+**Superconductors are something else again.** Below a critical temperature some materials lose all DC resistance; the mechanism is collective pairing of electrons and lies outside this picture.` },
       ],
     },
   ],

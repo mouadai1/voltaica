@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **23 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **26 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -61,16 +61,16 @@ Where electricity actually comes from. Matter and electrons, the nature of charg
 
 ### School II — Circuit Theory
 
-*The engineer’s algebra* · 16 lessons, 2 written · ~15 h
+*The engineer’s algebra* · 16 lessons, 5 written · ~15 h
 
 Field theory compressed into a usable language. Ohm and Kirchhoff, systematic nodal and mesh analysis, equivalent sources, transients in RC, RL and RLC networks, then the whole of AC analysis through phasors and three-phase power.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
 | 1 | ✅ | **Ohm’s law** — The proportionality between voltage and current, its microscopic origin, and the materials that disobey it. | phys-09, phys-10 | 55 |
-| 2 | · | **Kirchhoff’s laws** — Charge conservation at a node and energy conservation around a loop — the two statements every circuit obeys. | circ-01 | 50 |
-| 3 | · | **Series and parallel networks** — Reduction, dividers, and the reflex of recognising topology before reaching for algebra. | circ-02 | 45 |
-| 4 | · | **Nodal analysis** — A mechanical procedure that solves any network, and the matrix form every simulator uses internally. | circ-03 | 60 |
+| 2 | ✅ | **Kirchhoff’s laws** — Charge conservation at a node and energy conservation around a loop — the two statements every circuit obeys. | circ-01 | 50 |
+| 3 | ✅ | **Series and parallel networks** — Reduction, dividers, and the reflex of recognising topology before reaching for algebra. | circ-02 | 45 |
+| 4 | ✅ | **Nodal analysis** — A mechanical procedure that solves any network, and the matrix form every simulator uses internally. | circ-03 | 60 |
 | 5 | · | **Mesh analysis** — The dual method, and how to choose between the two by counting unknowns. | circ-03 | 50 |
 | 6 | · | **Superposition and linearity** — What linearity buys you, and the moment it stops being true. | circ-04 | 40 |
 | 7 | · | **Thévenin and Norton equivalents** — Collapsing any network seen from two terminals into a source and one impedance. | circ-06 | 55 |

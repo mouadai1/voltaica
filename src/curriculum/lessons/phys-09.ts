@@ -158,7 +158,7 @@ The lattice part grows roughly linearly with temperature above about a hundred k
 
 **At small scales, size matters.** Below the mean free path, surface and grain-boundary scattering raise resistivity; at still smaller scales, conduction becomes quantised.
 
-**Superconductivity** \u2014 zero DC resistance below a critical temperature \u2014 is outside the model entirely. See [[adv-09|superconductivity]].` },
+**Superconductivity** \u2014 zero DC resistance below a critical temperature \u2014 is outside the model entirely: it needs the quantum theory of paired electrons (Bardeen, Cooper and Schrieffer, 1957), and appears in practice in MRI magnets, fault-current limiters and a few cable demonstrators.` },
       ],
     },
   ],

@@ -140,7 +140,7 @@ For a very short event, such as a short circuit lasting a fraction of a second, 
       blocks: [
         { kind: 'prose', text: `**AC losses exceed $I^2R_{\\text{DC}}$.** Skin and proximity effects raise the effective resistance; eddy currents in nearby metal and hysteresis in magnetic cores add losses not captured by the conductor's resistance at all.
 
-**$P = VI$ is instantaneous.** With alternating voltage and current out of phase, the average power is less than the product of their RMS values. Real, reactive and apparent power are developed in [[circ-12|AC power]].
+**$P = VI$ is instantaneous.** With alternating voltage and current out of phase, the average power is less than the product of their RMS values. Real, reactive and apparent power are developed in [[circ-14|AC power]].
 
 **Temperature is not uniform.** The heat balance gives an average temperature; hot spots exist where cooling is poor. Ratings and models include allowances for them.
 

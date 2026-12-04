@@ -26,6 +26,78 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Transmitting the same power at ten times the voltage reduces the current by a factor of ten. The $I^2R$ loss in the line changes by what factor, and what limits how far this strategy can be pushed?"
   ]
  },
+ "circ-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A 24 V source drives a single loop containing three resistors. The voltages across two of them are 5 V and 8 V. What is the voltage across the third?",
+   "Kirchhoff’s current law is a statement of which conservation principle?",
+   "A network has 5 nodes and 8 branches. How many independent KVL equations does it give?",
+   "You solve a circuit and find a branch current of −2.5 A. What does this mean?",
+   "A busbar differential relay sums the currents in all feeders connected to a busbar. Under normal load, the sum is near zero. What does a large non-zero sum indicate?"
+  ],
+  "story": "Ohm’s law tells you about one resistor. Real equipment is a web of them, with several sources pushing at once. In 1845 a twenty-one-year-old student at Königsberg wrote down two sentences that solve every such web ever built."
+ },
+ "circ-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the equivalent resistance of $6\\ \\Omega$ in parallel with $3\\ \\Omega$, in series with $4\\ \\Omega$?",
+   "A 10 Ω resistor is connected in parallel with a 10 kΩ resistor. The combination is closest to:",
+   "A divider of two 10 kΩ resistors halves 10 V to 5 V. A voltmeter with 10 kΩ input resistance is connected across the output. What does it read?",
+   "When is a Wheatstone bridge balanced, with zero voltage between its two midpoints?",
+   "Two identical cables are paralleled to carry 400 A, but one run is 10 % longer than the other. How do they share the current?"
+  ],
+  "story": "Kirchhoff’s laws will solve anything, slowly. An experienced engineer looks at a network and sees, before writing a single equation, which parts are in series, which in parallel, and what the answer roughly must be. That reflex is learned here."
+ },
+ "circ-04": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A 3 A current source feeds a node connected to ground through $6\\ \\Omega$ and $3\\ \\Omega$ in parallel. What is the node voltage?",
+   "A circuit has 6 nodes. How many unknowns does nodal analysis need, if there are no voltage sources?",
+   "In a conductance matrix, what does the off-diagonal entry $G_{23} = -0.5$ S tell you?",
+   "How do you handle an ideal voltage source connected between two non-reference nodes?",
+   "A simulator reports a singular matrix for a circuit containing a capacitor in series between two parts of a network, with no resistor to ground on one side. What is the problem?"
+  ],
+  "story": "A national grid has thousands of buses. A chip has millions of transistors. Nobody reduces those by inspection. What is needed is a procedure so mechanical that a machine can follow it — and so reliable that the machine is never wrong about the topology."
+ },
  "circ-09": {
   "stages": [
    "history",

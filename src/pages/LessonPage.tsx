@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { Lesson } from '../curriculum/types'
 import { Link, useParams } from 'react-router-dom'
 import {
-  LESSON_BY_ID, MATHS, SCHOOL_BY_ID, STAGE_META, dependentsOf, lessonsOf, prereqChain,
+  LESSON_BY_ID, MATHS, SCHOOL_BY_ID, STAGE_META, dependentsOf, lessonsOf, loadLesson, prereqChain,
 } from '../curriculum'
 import { BlockView } from '../components/lesson/Blocks'
 import { Quiz } from '../components/lesson/Quiz'
@@ -12,29 +13,45 @@ import { Glyph } from '../components/ui/Glyph'
 
 export function LessonPage() {
   const { id = '' } = useParams()
-  const lesson = LESSON_BY_ID[id]
+  const meta = LESSON_BY_ID[id]
   const { store, apply } = useProgress()
   const refs = useRef<(HTMLElement | null)[]>([])
+  const [full, setFull] = useState<Lesson | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+
+  // The header renders from metadata at once; the body is a separate chunk.
+  useEffect(() => {
+    setFull(null); setFailed(false)
+    if (!meta) return
+    let live = true
+    loadLesson(id)
+      .then(l => { if (live) setFull(l) })
+      .catch(() => { if (live) setFailed(true) })
+    return () => { live = false }
+  }, [id, attempt]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const maths = useMemo(() => MATHS.filter(m => meta?.maths?.includes(m.id)), [meta])
 
   // A stage counts as read once it has been on screen; this is what the
   // dashboard uses to say "intuition read, mathematics skipped".
   useEffect(() => {
-    if (!lesson?.sections?.length) return
+    if (!full?.sections?.length) return
     const io = new IntersectionObserver(entries => {
       for (const e of entries) {
         if (!e.isIntersecting) continue
         const idx = Number((e.target as HTMLElement).dataset.idx)
-        const stage = lesson.sections![idx]?.stage
-        if (stage) apply(markStage(lesson, stage))
+        const stage = full.sections![idx]?.stage
+        if (stage) apply(markStage(full, stage))
       }
     }, { threshold: 0.35 })
     refs.current.forEach(el => el && io.observe(el))
     return () => io.disconnect()
-  }, [lesson?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [full]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { window.scrollTo(0, 0) }, [id])
 
-  if (!lesson) return (
+  if (!meta) return (
     <div className="panel" style={{ padding: '2rem' }}>
       <h1>Unknown lesson</h1>
       <p className="muted">No lesson has the id <code className="code-inline">{id}</code>.</p>
@@ -42,6 +59,8 @@ export function LessonPage() {
     </div>
   )
 
+  const lesson: Lesson = full ?? meta
+  const loading = meta.status === 'complete' && !full && !failed
   const sc = SCHOOL_BY_ID[lesson.school]
   const st = lessonState(store, lesson.id)
   const blocked = blockedBy(store, lesson)
@@ -49,7 +68,6 @@ export function LessonPage() {
   const coverage = stageCoverage(store, lesson)
   const siblings = lessonsOf(lesson.school)
   const idx = siblings.findIndex(l => l.id === lesson.id)
-  const maths = useMemo(() => MATHS.filter(m => lesson.maths?.includes(m.id)), [lesson])
   const unlocks = dependentsOf(lesson.id)
 
   return (
@@ -127,6 +145,22 @@ export function LessonPage() {
         </section>
       )}
 
+      {loading && (
+        <div className="lesson-loading" aria-busy="true">
+          {Array.from({ length: 4 }).map((_, i) => <div key={i} className="skel" style={{ width: `${92 - i * 9}%` }} />)}
+        </div>
+      )}
+
+      {failed && (
+        <div className="notice notice-lock">
+          <div className="grow small">
+            <strong>This lesson could not be loaded.</strong> If you are offline and have not opened it before,
+            it has not been saved to this device yet.
+          </div>
+          <button className="btn btn-sm" onClick={() => setAttempt(a => a + 1)}>Try again</button>
+        </div>
+      )}
+
       {!!lesson.sections?.length && (
         <>
           <div className="stage-strip" aria-label="Pedagogy stages covered">
@@ -167,8 +201,8 @@ export function LessonPage() {
         </>
       )}
 
-      <Quiz lesson={lesson} />
-      <Problems lesson={lesson} />
+      {full && <Quiz lesson={full} />}
+      {full && <Problems lesson={full} />}
 
       {!!unlocks.length && (
         <section className="unlocks">

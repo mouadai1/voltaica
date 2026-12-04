@@ -6,5 +6,19 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { outDir: 'dist', sourcemap: false, chunkSizeWarningLimit: 1200 },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        // Libraries change rarely; splitting them out means a content
+        // deploy does not force every visitor to re-download React and KaTeX.
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          katex: ['katex'],
+        },
+      },
+    },
+  },
 })

@@ -66,21 +66,33 @@ export function Celebrate() {
 }
 
 /** Adds `is-in` to every `.reveal` element as it enters the viewport.
- *  Re-runs on navigation. Elements already on screen are revealed at once. */
+ *  Watches the DOM as well as the route, because lesson bodies and lazy
+ *  pages arrive after navigation — without that, late content would
+ *  stay at opacity 0. */
 export function useReveal(dep: unknown) {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll('.reveal'))
-    if (!els.length) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      els.forEach(e => e.classList.add('is-in'))
-      return
-    }
-    const io = new IntersectionObserver(entries => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const io = reduced ? null : new IntersectionObserver(entries => {
       for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) }
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io!.unobserve(e.target) }
       }
     }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
-    els.forEach(e => io.observe(e))
-    return () => io.disconnect()
+
+    const adopt = (root: ParentNode) => {
+      root.querySelectorAll('.reveal:not(.is-in)').forEach(el => {
+        if (reduced) el.classList.add('is-in')
+        else io!.observe(el)
+      })
+    }
+    adopt(document)
+    const mo = new MutationObserver(muts => {
+      for (const m of muts) m.addedNodes.forEach(n => {
+        if (!(n instanceof Element)) return
+        if (n.matches('.reveal:not(.is-in)')) { reduced ? n.classList.add('is-in') : io!.observe(n) }
+        adopt(n)
+      })
+    })
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => { io?.disconnect(); mo.disconnect() }
   }, [dep])
 }

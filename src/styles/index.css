@@ -970,3 +970,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .trial-card:hover { border-color: var(--sc); color: var(--ink-2); }
 .trial-card strong { color: var(--ink); font-size: .96rem; margin-top: .15rem; }
+
+/* lesson body loading */
+.lesson-loading { margin: 2rem 0; display: flex; flex-direction: column; gap: .8rem; }
+@keyframes skel-pulse { 0%,100% { opacity: .45 } 50% { opacity: .9 } }
+.skel {
+  height: 14px; border-radius: 6px;
+  background: linear-gradient(90deg, #111a2c, #18253d, #111a2c);
+  animation: skel-pulse 1.4s ease-in-out infinite;
+}
+.page-loading { padding: 3rem 0; }

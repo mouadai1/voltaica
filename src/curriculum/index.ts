@@ -1,7 +1,7 @@
 import type { Lesson, SchoolId } from './types'
-import type { WrittenLesson } from './lessons'
 import { CATALOG } from './catalog'
-import { WRITTEN } from './lessons'
+import { MANIFEST } from './manifest.generated'
+import { loadWritten } from './lessons'
 
 export * from './types'
 export { SCHOOLS, SCHOOL_BY_ID } from './schools'
@@ -10,28 +10,37 @@ export { TIMELINE } from './timeline'
 export { MATHS } from './maths'
 export { PROJECTS } from './projects'
 
-/** Written content merged over the structural map. A lesson file only
- *  needs to supply the fields it overrides; everything else is inherited
- *  from the catalog entry, so the two can be maintained independently. */
-function merge(): Lesson[] {
-  const written = new Map<string, WrittenLesson>(WRITTEN.map(l => [l.id, l]))
-  const unknown = [...written.keys()].filter(id => !CATALOG.some(c => c.id === id))
-  if (unknown.length && import.meta.env.DEV) {
-    console.warn('[curriculum] written lessons with no catalog entry:', unknown)
-  }
-  return CATALOG.map(stub => {
-    const w = written.get(stub.id)
-    if (!w) return stub
-    const sections = w.sections ?? stub.sections
-    const status: Lesson['status'] =
-      sections && sections.length ? (w.status ?? 'complete') : 'draft'
-    return { ...stub, ...w, status } as Lesson
-  })
-}
+/* The catalogue is the map; the manifest says which places on it have
+   been written, with enough detail (stage list, question count, prompts)
+   for unlocking, progress and the dashboard to work without any lesson
+   body being loaded. Bodies are fetched on demand by loadLesson(). */
 
-export const LESSONS: Lesson[] = merge()
+export const LESSONS: Lesson[] = CATALOG.map(stub => {
+  const m = MANIFEST[stub.id]
+  if (!m) return stub
+  return { ...stub, ...m, status: m.stages.length ? 'complete' : 'draft' } as Lesson
+})
+
 export const LESSON_BY_ID: Record<string, Lesson> =
   Object.fromEntries(LESSONS.map(l => [l.id, l]))
+
+const cache = new Map<string, Promise<Lesson>>()
+
+/** The full lesson — metadata merged with its sections, quiz and problems. */
+export function loadLesson(id: string): Promise<Lesson> {
+  const hit = cache.get(id)
+  if (hit) return hit
+  const meta = LESSON_BY_ID[id]
+  const p = (async () => {
+    if (!meta) throw new Error(`Unknown lesson "${id}"`)
+    if (meta.status !== 'complete') return meta
+    const body = await loadWritten(id)
+    return { ...meta, ...body, status: meta.status } as Lesson
+  })()
+  cache.set(id, p)
+  p.catch(() => cache.delete(id))   // let a failed network fetch be retried
+  return p
+}
 
 export function lessonsOf(school: SchoolId): Lesson[] {
   return LESSONS.filter(l => l.school === school).sort((a, b) => a.order - b.order)
@@ -75,7 +84,7 @@ export function searchLessons(q: string): Lesson[] {
   }
   return LESSONS.map(l => ({ l, s: score(l) }))
     .filter(x => x.s > 0)
-    .sort((a, b) => b.s - a.s || a.l.title.localeCompare(b.l.title))
+    .sort((a, b) => b.s - a.s || (a.l.status === 'complete' ? -1 : 1) - (b.l.status === 'complete' ? -1 : 1) || a.l.title.localeCompare(b.l.title))
     .map(x => x.l)
     .slice(0, 24)
 }

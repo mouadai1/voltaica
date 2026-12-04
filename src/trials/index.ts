@@ -1,4 +1,5 @@
-import type { SchoolId, TrialId } from '../curriculum/types'
+import type { SchoolId } from '../curriculum/types'
+import type { TrialId } from '../registry'
 
 /** A trial is a playable challenge that can only be passed by applying
  *  what the lessons taught. It is gated on mastery, pays XP per stage,

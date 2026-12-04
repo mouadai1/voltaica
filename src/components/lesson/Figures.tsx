@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
+import type { FigureId } from '../../registry'
 
 /** Technical illustrations drawn as SVG so they stay crisp, themeable
  *  and version-controllable. Register a new one here and reference it
  *  from a lesson with { kind: 'figure', figure: '<name>' }. */
-const FIGURES: Record<string, () => ReactNode> = {
+const FIGURES: Record<FigureId, () => ReactNode> = {
 
   'torsion-balance': () => (
     <svg viewBox="0 0 400 210" className="fig-svg" role="img"
@@ -165,7 +166,7 @@ const FIGURES: Record<string, () => ReactNode> = {
   ),
 }
 
-export function Figure({ name, caption }: { name: string; caption: string }) {
+export function Figure({ name, caption }: { name: FigureId; caption: string }) {
   const draw = FIGURES[name]
   return (
     <figure className="fig">

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import katex from 'katex'
+import { KATEX_MACROS } from './katexMacros'
 
 /** KaTeX wrapper. Rendering errors are shown inline rather than
  *  swallowed, so a typo in a formula is visible during authoring. */
@@ -11,12 +12,7 @@ export function Tex({ tex, block = false }: { tex: string; block?: boolean }) {
         throwOnError: false,
         strict: false,
         trust: false,
-        macros: {
-          '\\dd': '\\mathrm{d}',
-          '\\e': '\\mathrm{e}',
-          '\\j': '\\mathrm{j}',
-          '\\unit': '\\,\\mathrm{#1}',
-        },
+        macros: { ...KATEX_MACROS },
       })
     } catch (err) {
       return `<span style="color:var(--fault)">[tex error: ${String(err)}]</span>`

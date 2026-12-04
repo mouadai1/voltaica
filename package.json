@@ -5,11 +5,14 @@
   "type": "module",
   "description": "Voltaica \u2014 an interactive electrical engineering academy, from static electricity to smart grids.",
   "scripts": {
+    "content": "node scripts/run-content.mjs",
+    "predev": "npm run content",
     "dev": "vite",
+    "prebuild": "npm run content",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "docs": "esbuild scripts/gen-curriculum.ts --bundle --platform=node --format=esm --outfile=.docs-gen.mjs --log-level=error && node .docs-gen.mjs && rm .docs-gen.mjs"
+    "docs": "npm run content"
   },
   "dependencies": {
     "katex": "^0.16.11",

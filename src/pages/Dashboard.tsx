@@ -89,10 +89,10 @@ export function Dashboard() {
             <p className="small muted" style={{ marginBottom: '.7rem' }}>
               Three questions drawn from what you have unlocked. The set changes each day.
             </p>
-            {daily.map(({ lesson, qIndex }, i) => (
+            {daily.map(({ lesson, prompt }, i) => (
               <Link key={i} to={`/lesson/${lesson.id}#check`} className="daily-row">
                 <span className="mono tiny dim">{i + 1}</span>
-                <Markup className="grow daily-q" text={lesson.quiz?.[qIndex]?.prompt ?? lesson.title} />
+                <Markup className="grow daily-q" text={prompt} />
                 <span className="tiny" style={{ color: SCHOOL_BY_ID[lesson.school].colour }}>{lesson.title}</span>
               </Link>
             ))}

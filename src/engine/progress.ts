@@ -96,18 +96,19 @@ export function blockedBy(s: Store, l: Lesson): string[] {
   return l.prereqs.filter(p => !satisfied(s, p))
 }
 
+/** Fraction of the lesson's sections whose stage has been read. Uses the
+ *  manifest's stage list, so it works without the lesson body loaded. */
 export function stageCoverage(s: Store, l: Lesson): number {
-  const total = l.sections?.length ?? 0
-  if (!total) return 0
+  const stages = l.stages ?? l.sections?.map(x => x.stage) ?? []
+  if (!stages.length) return 0
   const seen = new Set(lessonState(s, l.id).stages)
-  const covered = (l.sections ?? []).filter(sec => seen.has(sec.stage)).length
-  return covered / total
+  return stages.filter(st => seen.has(st)).length / stages.length
 }
 
 /** Mastery is read-everything plus pass-the-check. */
 export function evaluateMastery(s: Store, l: Lesson): boolean {
   const st = lessonState(s, l.id)
-  if (!l.quiz?.length) return false
+  if (!(l.quizCount ?? l.quiz?.length)) return false
   const coverage = stageCoverage(s, l)
   return coverage >= 0.999 && (st.quizBest ?? 0) >= PASS_MARK
 }

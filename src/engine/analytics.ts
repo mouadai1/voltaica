@@ -80,14 +80,18 @@ export function weakTags(s: Store, limit = 6): { tag: string; wrong: number }[] 
 
 /** Deterministic daily set, drawn from what the learner has unlocked. */
 export function dailyChallenge(s: Store) {
-  const pool = LESSONS.filter(l => l.quiz?.length && isUnlocked(s, l))
+  const pool = LESSONS.filter(l => l.prompts?.length && isUnlocked(s, l))
   if (!pool.length) return []
   const day = Math.floor(Date.now() / 864e5)
-  const picked: { lesson: Lesson; qIndex: number }[] = []
-  for (let k = 0; k < 3; k++) {
+  const picked: { lesson: Lesson; qIndex: number; prompt: string }[] = []
+  const used = new Set<string>()
+  for (let k = 0; picked.length < 3 && k < 12; k++) {
     const l = pool[(day * 7 + k * 13) % pool.length]
-    const qIndex = (day + k) % (l.quiz!.length)
-    picked.push({ lesson: l, qIndex })
+    const qIndex = (day + k) % l.prompts!.length
+    const key = `${l.id}:${qIndex}`
+    if (used.has(key)) continue
+    used.add(key)
+    picked.push({ lesson: l, qIndex, prompt: l.prompts![qIndex] })
   }
   return picked
 }

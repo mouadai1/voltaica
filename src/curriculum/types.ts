@@ -1,3 +1,6 @@
+import type { FigureId, SimId, TrialId } from '../registry'
+export type { FigureId, SimId, TrialId }
+
 /* ───────────────────────────────────────────────────────────────
    The content model.
 
@@ -39,16 +42,6 @@ export const STAGE_META: Record<Stage, { label: string; question: string; tone: 
   limitations:  { label: 'The limitations',    question: 'What can go wrong, and what constrains us?', tone: 'var(--fault)' },
 }
 
-/** Identifier of a trial (a playable challenge) in components/trials. */
-export type TrialId = 'circuit-forge' | 'fault-hunt' | 'workbench-1800'
-
-/** Identifier of a simulation component registered in components/sims. */
-export type SimId =
-  | 'ohm-lab'
-  | 'voltaic-pile'
-  | 'rc-transient'
-  | 'induction-lab'
-  | 'coulomb-field'
 
 export type Tone = 'intuition' | 'limit' | 'history' | 'warning' | 'rigour' | 'units'
 
@@ -73,7 +66,7 @@ export type Block =
   /** A small data table (component ratings, material properties…). */
   | { kind: 'table'; caption?: string; head: string[]; rows: string[][] }
   /** A labelled figure drawn in SVG by a registered figure component. */
-  | { kind: 'figure'; figure: string; caption: string }
+  | { kind: 'figure'; figure: FigureId; caption: string }
   /** In-world narration: the voice that carries the campaign between lessons. */
   | { kind: 'story'; text: string; voice?: string }
   /** A playable challenge that uses what the lesson just taught. */
@@ -131,6 +124,13 @@ export interface Lesson {
   era?: string
   /** One or two lines of in-world framing shown before the lesson opens. */
   story?: string
+  /* ── From the build-time manifest, available without loading the body ── */
+  /** The pedagogy stage of each section, in order. */
+  stages?: Stage[]
+  quizCount?: number
+  problemCount?: number
+  /** Quiz prompts only, for the daily challenge on the dashboard. */
+  prompts?: string[]
 }
 
 export type SchoolId =
@@ -170,4 +170,19 @@ export interface TimelineEntry {
   what: string
   consequence: string
   lesson?: string
+}
+
+/** What the build-time manifest records for each written lesson, so the
+ *  catalogue, unlock logic and dashboard work without loading any body. */
+export interface ManifestEntry {
+  stages: Stage[]
+  quizCount: number
+  problemCount: number
+  prompts: string[]
+  story?: string
+  title?: string
+  summary?: string
+  minutes?: number
+  tags?: string[]
+  era?: string
 }

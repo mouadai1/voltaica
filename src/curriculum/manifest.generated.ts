@@ -552,6 +552,54 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "Everything in the last two schools — Coulomb, Gauss, Ampère, Faraday — can be written as four short equations. Writing them down together in the 1860s, Maxwell found one of them inconsistent, fixed it with a single new term, and out of the corrected set fell a prediction: light is an electromagnetic wave."
  },
+ "em-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the free-space wavelength at 2.4 GHz, in centimetres?",
+   "In a DC circuit of a battery and a resistor, where does the energy flow from battery to resistor?",
+   "A voltage surge reaches the open end of a line. What is the voltage at the open end?",
+   "A plane wave has an RMS electric field of 61.4 V/m. What is its power density?",
+   "How does a travelling-wave fault locator determine the distance to a fault on a 200 km line?"
+  ],
+  "story": "In a darkened Karlsruhe lecture room in 1887, a spark jumped across a tiny gap in a loop of wire that was connected to nothing — driven by another spark a few metres away. Hertz had made Maxwell’s waves, and the same physics, it turned out, carries every watt from the power station to your kettle."
+ },
+ "em-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Classical eddy loss is 0.40 W/kg at 50 Hz in a given lamination. What is it at 60 Hz at the same peak flux density?",
+   "What does the area enclosed by a material’s B–H loop represent?",
+   "Which property distinguishes a material suitable for permanent magnets from one suited to transformer cores?",
+   "Why are ferrites used for high-frequency transformers instead of silicon steel?",
+   "Why does a transformer often draw a very large current for a few cycles when first energised?"
+  ],
+  "story": "Every transformer on the grid hums and warms itself around the clock, even when nothing is connected to it. Billions of them, together, waste a measurable fraction of the world’s electricity just magnetising and demagnetising their own iron. The reason lies in tiny regions inside the steel that flip, grudgingly, fifty times a second."
+ },
  "org-01": {
   "stages": [
    "history",

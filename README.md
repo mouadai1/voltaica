@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 37 fully written · 11 schools · 9 instruments · 4 playable trials · works offline · progression that is earned, not clicked
+120 mapped lessons · 45 fully written · 11 schools · 9 instruments · 4 playable trials · works offline · progression that is earned, not clicked
 
 </div>
 
@@ -21,7 +21,7 @@ The journey starts where the subject started — an observation about rubbed amb
 - **School 0 · Origins** — all ten lessons: why the world needed electricity, amber and lodestone, friction machines, the Leyden jar, Galvani and Volta's pile, Ørsted and Ampère's coil, Faraday's ring and disc, the motor as the generator reversed, the laws that made it a science, and ten classic experiments to build.
 - **School I · Physics of electricity** — all ten lessons: the electron, charge, bands and dielectrics, Coulomb, the field, Gauss and shielding, potential, capacitance, drift and resistance, Joule heating.
 - **School II · Circuits** — all sixteen lessons: Ohm, Kirchhoff, series–parallel, nodal and mesh analysis, superposition, Thévenin–Norton, maximum power transfer, RC/RL transients, RLC resonance, the sinusoid, phasors, impedance, P–Q–S, power-factor compensation and three-phase systems.
-- **School III · Electromagnetism** — Faraday's law of induction.
+- **School III · Electromagnetism** — all nine lessons: the Lorentz force, Ampère's law, magnetic circuits, Faraday's law, Lenz's law and load, self and mutual inductance, Maxwell's equations, electromagnetic waves and surges, magnetic materials and core loss.
 
 The other lessons are mapped, with their prerequisites, and appear as planned nodes on the knowledge tree.
 

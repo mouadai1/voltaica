@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **43 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **45 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -88,7 +88,7 @@ Field theory compressed into a usable language. Ohm and Kirchhoff, systematic no
 
 ### School III — Electromagnetism
 
-*Fields in motion* · 9 lessons, 7 written · ~9 h
+*Fields in motion* · 9 lessons, 9 written · ~9 h
 
 The unification. Magnetic fields and flux, Ampère and Faraday, Lenz’s sign, magnetic materials and the magnetic circuit, and finally Maxwell’s four equations and the waves they predict.
 
@@ -101,8 +101,8 @@ The unification. Magnetic fields and flux, Ampère and Faraday, Lenz’s sign, m
 | 5 | ✅ | **Lenz’s law and the origin of load** — The sign that enforces energy conservation, and why a loaded generator fights the turbine driving it. | em-04 | 45 |
 | 6 | ✅ | **Self and mutual inductance** — Inductance as a circuit element derived from field behaviour, plus coupling, leakage and the coupling coefficient. | em-04 | 60 |
 | 7 | ✅ | **Maxwell’s equations** — Four equations that contain everything above, read one term at a time with the physics of each stated. | em-02, em-04, phys-06 | 90 |
-| 8 | · | **Electromagnetic waves** — The wave equation from the curl equations, impedance of free space, and energy transport by the Poynting vector. | em-07 | 70 |
-| 9 | · | **Magnetic materials, hysteresis and core loss** — Domains, saturation, the B–H loop, and the two loss mechanisms that set the size of every transformer. | em-03 | 60 |
+| 8 | ✅ | **Electromagnetic waves** — The wave equation from the curl equations, impedance of free space, and energy transport by the Poynting vector. | em-07 | 70 |
+| 9 | ✅ | **Magnetic materials, hysteresis and core loss** — Domains, saturation, the B–H loop, and the two loss mechanisms that set the size of every transformer. | em-03 | 60 |
 
 **Mission — Design a magnetic circuit** (1000 XP). Size a core and winding to produce a specified flux density without saturating, accounting for the air gap and leakage.
 

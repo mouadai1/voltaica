@@ -26,11 +26,10 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+      # Pages must be enabled once, by hand, under
+      # Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+      # The default workflow token is not permitted to create the site.
       - uses: actions/configure-pages@v5
-        with:
-          # Turns Pages on from the workflow itself, so no manual
-          # Settings -> Pages step is needed on a fresh repository.
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

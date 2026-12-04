@@ -1040,7 +1040,7 @@ a.campaign-card:hover { border-color: var(--arc); transform: translateY(-1px); }
 .jr-slot.is-last { border-color: var(--arc-dim); box-shadow: 0 0 0 1px rgba(56,189,248,.15) inset; }
 
 .jr-hud {
-  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
+  position: sticky; top: var(--topbar); z-index: 5; display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
   padding: .65rem .2rem; margin-bottom: .8rem; background: linear-gradient(#070c17 75%, transparent); backdrop-filter: blur(4px);
 }
 .jr-hud-act { display: block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3, #6b7a96); }

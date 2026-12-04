@@ -263,6 +263,54 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "A wire spins round a magnet in a dish of mercury. It does no useful work, it lifts nothing, and it is the first time in history that electricity produced continuous motion."
  },
+ "org-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Of Ohm's law, Kirchhoff's current law, Kirchhoff's voltage law and Joule's law, which one is **not** a consequence of a conservation principle?",
+   "A current of $2.5\\ \\text{A}$ flows through a $12\\ \\Omega$ heating element for $15$ minutes. How much heat is developed, in kilojoules?",
+   "In 1856 Weber and Kohlrausch measured the ratio between the electrostatic and the electromagnetic units of charge. Why was the result so significant?",
+   "Why did the telegraph industry, more than academic science, drive the standardisation of the unit of resistance?",
+   "Since the 2019 redefinition of the SI, how are electrical units realised in a national standards laboratory?"
+  ],
+  "story": "By 1840 the phenomena are known. What is missing is agreement: two laboratories measuring the same wire get numbers that cannot be compared, because nobody has agreed what a unit of resistance is."
+ },
+ "org-10": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "In the homopolar motor, which part of the circuit is responsible for producing the torque?",
+   "You set your multimeter to the 10 A range and connect its probes directly across a fresh AA cell to \"see how much current it gives\". What actually happens?",
+   "A six-cell coin pile reads $4.2\\ \\text{V}$ open circuit and $3.3\\ \\text{V}$ with a $1\\ \\text{k}\\Omega$ resistor connected. What is the pile’s internal resistance, in ohms?",
+   "In experiment 8, a student connects an LED to the coil instead of a multimeter and pushes the magnet in vigorously. The LED never lights. What is the most likely reason?",
+   "In the commutated coil motor, the enamel is removed from one lead only on one side, so the lead conducts for only half of each revolution. What happens if you strip that lead all the way round instead?"
+  ],
+  "story": "Everything in this chapter was first done with apparatus a careful amateur could build. Before moving on, build it again — with a multimeter, and a notebook, and the discipline of changing one thing at a time."
+ },
  "phys-04": {
   "stages": [
    "history",

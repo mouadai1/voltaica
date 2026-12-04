@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **12 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **14 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -21,7 +21,7 @@
 
 ### School 0 — Origins and First Experiments
 
-*How it all began* · 10 lessons, 8 written · ~8 h
+*How it all began* · 10 lessons, 10 written · ~8 h
 
 Before any theory: why humanity wanted electricity at all, and how it was coaxed into existence one experiment at a time. Amber and lodestone, friction machines, the Leyden jar, Galvani’s frog and Volta’s pile, Ørsted’s deflected needle and the first electromagnet, Faraday’s ring and disc — and the motor, which is the generator run backwards. Ends with the classic experiments rebuilt on a kitchen table.
 
@@ -35,8 +35,8 @@ Before any theory: why humanity wanted electricity at all, and how it was coaxed
 | 6 | ✅ | **The coil: Ørsted, Ampère and the first electromagnet** — A compass needle twitches beside a wire, and within five years there is an electromagnet lifting its own weight in iron. | org-05 | 50 |
 | 7 | ✅ | **Faraday’s ring and disc: motion into electricity** — Four months in 1831 in which induction was found, the generator was built, and electricity stopped being a chemical product. | org-06 | 50 |
 | 8 | ✅ | **The motor: the generator run backwards** — Faraday’s rotation of 1821, Barlow’s wheel, Jacobi’s boat — and the deep symmetry that lets one machine do both jobs. | org-07 | 50 |
-| 9 | · | **The laws that turned it into a science** — Ohm, Joule, Lenz, Kirchhoff and Maxwell: what each one added, and why a field without equations cannot be engineered. | org-08 | 45 |
-| 10 | · | **Build it yourself: ten classic experiments** — The primitive experiments rebuilt from household materials — electroscope, lemon pile, Sturgeon’s electromagnet, a coil-and-magnet generator, a two-minute motor — with what to measure in each. | org-09 | 90 |
+| 9 | ✅ | **The laws that turned it into a science** — Ohm, Joule, Lenz, Kirchhoff and Maxwell: what each one added, and why a field without equations cannot be engineered. | org-08 | 45 |
+| 10 | ✅ | **Build it yourself: ten classic experiments** — The primitive experiments rebuilt from household materials — electroscope, lemon pile, Sturgeon’s electromagnet, a coil-and-magnet generator, a two-minute motor — with what to measure in each. | org-09 | 90 |
 
 ### School I — Fundamental Physics
 

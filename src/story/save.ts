@@ -1,6 +1,9 @@
 /* Save slots for the Journey, kept apart from lesson progress so a player
    can start over without losing mastery, and keep three journeys at once. */
 
+import type { World } from '../world/types'
+import { newWorld } from '../world/engine'
+
 export interface Answer { ok: boolean; value: string }
 
 export interface Save {
@@ -15,6 +18,10 @@ export interface Save {
   answers: Record<number, Answer>
   /** Breakthroughs passed, by chapter id. */
   passed: string[]
+  /** Where the player is: the valley, or the Hall. */
+  mode: 'world' | 'system'
+  /** The valley of Kaelmar, saved with the playthrough. */
+  world: World
   startedAt: number
   updatedAt: number
 }
@@ -31,6 +38,7 @@ export function loadDisk(): Disk {
       const d = JSON.parse(raw) as Disk
       if (d.version === 1 && Array.isArray(d.slots)) {
         while (d.slots.length < SLOTS) d.slots.push(null)
+        d.slots = d.slots.map(x => x && !x.world ? { ...x, world: newWorld(), mode: 'world' } : x)
         return d
       }
     }
@@ -48,7 +56,7 @@ export function writeSlot(i: number, s: Save | null) {
 
 export function fresh(name: string, chapter: string): Save {
   const now = Date.now()
-  return { name, chapter, beat: 0, trust: 0, flags: [], done: [], picks: {}, answers: {}, passed: [], startedAt: now, updatedAt: now }
+  return { name, chapter, beat: 0, trust: 0, flags: [], done: [], picks: {}, answers: {}, passed: [], mode: 'world', world: newWorld(), startedAt: now, updatedAt: now }
 }
 
 export function test(cond: string | undefined, s: Save): boolean {

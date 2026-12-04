@@ -10,6 +10,7 @@ import type { Beat, Line } from '../story/types'
 import { roman } from '../story/adapter'
 import { CHAPTERS, CHAPTER_BY_ID, buildChapter, nextChapter } from '../story'
 import { SLOTS, type Save, fresh, loadDisk, test, writeSlot } from '../story/save'
+import { WorldView } from '../components/world/WorldView'
 
 type Screen = 'title' | 'path' | 'play'
 const SESSION = 'voltaica.journey.screen'
@@ -251,13 +252,13 @@ export function Journey() {
     const nx = nextChapter(save.chapter)
     if (save.chapter === 'prologue') apply(storyReward('prologue', 40, 'Accepted the instructor’s bargain'))
     const done = [...new Set([...save.done, save.chapter])]
-    if (nx) persist({ ...save, done, chapter: nx.id, beat: 0, picks: {}, answers: {} })
+    if (nx) persist({ ...save, done, chapter: nx.id, beat: 0, picks: {}, answers: {}, mode: 'world' })
     else { persist({ ...save, done }); setScreen('path') }
   }
 
   const startChapter = (id: string) => {
     if (!save) return
-    persist({ ...save, chapter: id, beat: 0, picks: {}, answers: {} })
+    persist({ ...save, chapter: id, beat: 0, picks: {}, answers: {}, mode: 'system' })
     setScreen('play')
   }
 
@@ -362,7 +363,22 @@ export function Journey() {
     )
   }
 
-  /* ── the story ── */
+  /* ── the valley ── */
+  if (save.mode !== 'system') {
+    return (
+      <div className="journey jr-world">
+        <WorldView world={save.world} name={save.name} chapter={save.chapter}
+          onChange={w => persist({ ...save, world: w })}
+          onCross={() => persist({ ...save, mode: 'system' })} />
+        <div className="row gap-2 wrap" style={{ marginTop: '1rem' }}>
+          <button className="btn btn-ghost btn-sm" onClick={() => setScreen('path')}>The path</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => setScreen('title')}>Journeys</button>
+        </div>
+      </div>
+    )
+  }
+
+  /* ── the Hall (the story) ── */
   const ref = CHAPTER_BY_ID[save.chapter]
   const stageNow = beats ? [...beats.slice(0, save.beat + 1)].reverse().find(b => b.kind === 'stage') as Extract<Beat, { kind: 'stage' }> | undefined : undefined
   const passedHere = lesson ? save.passed.includes(lesson.id) : true
@@ -384,6 +400,7 @@ export function Journey() {
         <span className="jr-regard" title="The instructor’s regard">{'●'.repeat(Math.max(0, Math.min(5, save.trust)))}{'○'.repeat(Math.max(0, 5 - Math.max(0, Math.min(5, save.trust))))}</span>
         {lesson && <Link className="btn btn-ghost btn-sm" to={`/lesson/${lesson.id}`}>Codex</Link>}
         <button className="btn btn-ghost btn-sm" onClick={() => setScreen('path')}>Path</button>
+        <button className="btn btn-sm" onClick={() => persist({ ...save, mode: 'world' })} title="Return to the valley; your place in the lesson is kept">Wake</button>
       </header>
 
       <div className="jr-stream">
@@ -451,7 +468,7 @@ export function Journey() {
             )}
             {passedHere || !lesson ? (
               <button className="btn btn-primary jr-next" onClick={finishChapter}>
-                {nextChapter(save.chapter) ? `Onward: ${nextChapter(save.chapter)!.title} ▸` : 'Return to the path'}
+                {nextChapter(save.chapter) ? `Wake in the valley ▸` : 'Return to the path'}
               </button>
             ) : (
               <button className="btn btn-primary" onClick={retryBreakthrough}>Attempt the breakthrough again</button>

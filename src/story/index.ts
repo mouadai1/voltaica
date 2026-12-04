@@ -21,7 +21,7 @@ const written = [...LESSONS]
   .sort((a, b) => SCHOOLS.findIndex(s => s.id === a.school) - SCHOOLS.findIndex(s => s.id === b.school) || a.order - b.order)
 
 export const CHAPTERS: ChapterRef[] = [
-  { id: 'prologue', title: 'The night the grid went dark', act: 'Prologue' },
+  { id: 'prologue', title: 'The Hall of Currents', act: 'Prologue' },
   ...written.map((l, i) => {
     const s = SCHOOLS.find(x => x.id === l.school)!
     return {

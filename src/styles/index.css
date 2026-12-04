@@ -1014,3 +1014,5 @@ a.campaign-card:hover { border-color: var(--arc); transform: translateY(-1px); }
 .campaign-card strong { color: var(--ink); font-size: .95rem; }
 .campaign-card.is-locked { border-color: var(--line); opacity: .85; }
 .campaign-trial { border-color: color-mix(in srgb, var(--ember) 55%, transparent); }
+.phasor-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: .6rem; }
+@media (max-width: 620px) { .phasor-grid { grid-template-columns: minmax(0, 1fr); } }

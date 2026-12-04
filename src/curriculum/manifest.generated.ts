@@ -217,6 +217,54 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "An ADC input must settle to within $\\frac{1}{2}$ LSB of 12-bit full scale. Roughly how many time constants must elapse?"
   ]
  },
+ "circ-10": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the resonant frequency of an LC circuit with $L = 1.0$ mH and $C = 1.0\\ \\mu$F, in kHz?",
+   "In a series RLC circuit, increasing R while keeping L and C fixed:",
+   "A series RLC circuit with Q = 40 is driven at its resonant frequency by a 5 V sinusoid. Approximately what voltage appears across the capacitor?",
+   "What damping ratio gives the fastest step response with no overshoot?",
+   "Why can a power-factor correction capacitor bank fail in a factory full of variable-speed drives?"
+  ],
+  "story": "A capacitor stores energy in its field; an inductor stores it in its magnetism. Put them together and the energy sloshes between the two, back and forth, like water in a tilted basin — until resistance drains it away. Every radio, every filter and some of the worst accidents in power systems are this one behaviour."
+ },
+ "circ-11": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the peak voltage of a 400 V RMS sinusoidal supply?",
+   "In a pure inductor driven by a sinusoidal voltage, the current:",
+   "Why are power grids sinusoidal rather than, say, square-wave AC?",
+   "What happens to the reactance of a capacitor if the frequency doubles?",
+   "An average-responding meter (calibrated for sinusoids) measures a square-wave voltage of amplitude ±10 V. What does it display, and what is the true RMS?"
+  ],
+  "story": "Every socket in the world delivers a voltage that swings smoothly up and down, fifty or sixty times a second, tracing a sine wave. That shape was not chosen for elegance. It is the only shape that survives a journey through inductors and capacitors unchanged."
+ },
  "em-04": {
   "stages": [
    "history",

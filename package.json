@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Voltaica \u2014 an interactive electrical engineering academy, from static electricity to smart grids.",
+  "description": "Voltaica — an interactive electrical engineering academy, from static electricity to smart grids.",
   "scripts": {
     "content": "node scripts/run-content.mjs",
     "predev": "npm run content",
@@ -22,11 +22,12 @@
   },
   "devDependencies": {
     "@types/katex": "^0.16.7",
+    "@types/node": "^20.19.43",
     "@types/react": "^18.3.11",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.2",
+    "esbuild": "^0.21.5",
     "typescript": "^5.6.2",
-    "vite": "^5.4.8",
-    "esbuild": "^0.21.5"
+    "vite": "^5.4.8"
   }
 }

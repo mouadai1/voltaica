@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { serviceWorker } from './scripts/sw-plugin'
 
 // base: './' keeps asset URLs relative so the same build works on
 // GitHub Pages under /<repo>/, on a custom domain, and from file://
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react(), serviceWorker()],
   build: {
     outDir: 'dist',
     sourcemap: false,

@@ -6,6 +6,7 @@ import { schoolStats } from '../../engine/analytics'
 import { Palette } from './Palette'
 import { Bolt, Glyph } from '../ui/Glyph'
 import { Celebrate, useReveal } from '../ui/Celebrate'
+import { UpdatePrompt } from '../ui/UpdatePrompt'
 
 export function Shell() {
   const { store } = useProgress()
@@ -112,6 +113,7 @@ export function Shell() {
       </div>
 
       <Celebrate />
+      <UpdatePrompt />
       {open && <div className="scrim" onClick={() => setOpen(false)} />}
       {palette && <Palette onClose={() => setPalette(false)} />}
     </div>

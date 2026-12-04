@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 11 schools · 5 instruments · 3 playable trials · full prerequisite graph · progression that is earned, not clicked
+120 mapped lessons · 23 fully written · 11 schools · 7 instruments · 4 playable trials · works offline · progression that is earned, not clicked
 
 </div>
 
@@ -15,6 +15,15 @@
 A single-page web application that functions as a personal university for electrical engineering. It is not a collection of articles. It is a structured curriculum with a dependency graph, an evidence-based progression system, interactive instruments built from the actual physics, and a teaching method applied consistently to every concept.
 
 The journey starts where the subject started — an observation about rubbed amber, then Volta's pile, Ørsted's deflected needle, Faraday's ring — and ends at smart grids, digital twins and diagnosis of compound faults in converter-dominated microgrids.
+
+## Written so far
+
+- **School 0 · Origins** — all ten lessons: why the world needed electricity, amber and lodestone, friction machines, the Leyden jar, Galvani and Volta's pile, Ørsted and Ampère's coil, Faraday's ring and disc, the motor as the generator reversed, the laws that made it a science, and ten classic experiments to build.
+- **School I · Physics of electricity** — all ten lessons: the electron, charge, bands and dielectrics, Coulomb, the field, Gauss and shielding, potential, capacitance, drift and resistance, Joule heating.
+- **School II · Circuits** — Ohm's law and first-order transients.
+- **School III · Electromagnetism** — Faraday's law of induction.
+
+The other lessons are mapped, with their prerequisites, and appear as planned nodes on the knowledge tree.
 
 ## The teaching method
 
@@ -59,11 +68,13 @@ Simulations are computed from first principles, not animated illustrations. Wher
 
 | Instrument | What it computes |
 |---|---|
-| **Coulomb field lab** | Field and force from `F = kq₁q₂/r²` on draggable charges, with traced field lines |
+| **Coulomb field lab** | Field and force from `F = kq₁q₂/r²` on draggable charges, with traced field lines, and a potential view with a live voltage readout |
 | **Voltaic pile** | Cell EMF from electrode potentials, internal resistance, terminal voltage collapse under load |
 | **Ohm's law bench** | Carrier drift animated at a rate set by the current; live I–V characteristic |
 | **First-order transient bench** | RC and RL side by side, with a measurement cursor and the time constant marked |
 | **Induction lab** | Flux from an on-axis dipole model; EMF from its numerical derivative — a still magnet gives exactly zero |
+| **Capacitor bench** | Parallel plates with real dielectrics — breakdown strength, energy density, and the DC-bias collapse of X7R ceramic |
+| **Inside a copper wire** | Electrons scattering at the Fermi speed with a field-driven drift; mean free time, mobility and resistivity from the Drude model as temperature changes |
 
 ## Trials
 
@@ -72,6 +83,7 @@ A trial is not a quiz. There is no multiple choice and nothing to recognise: you
 | Trial | School | What you actually do |
 |---|---|---|
 | **The Workbench of 1800** | 0 · Origins | Six objectives in the order history met them — detect charge, store it, make it last, do chemistry with it, link it to magnetism, run it backwards. Choose apparatus from a period inventory; wrong choices are explained, usually with the name of someone who tried exactly that. |
+| **The Capacitor Bench** | I · Physics | Three design briefs — choose a dielectric and geometry to meet capacitance, voltage, energy and temperature requirements, with real breakdown margins and bias derating. |
 | **The Circuit Forge** | II · Circuits | Four contracts, each a specification rather than a question. Pick real E12 components and meet the target within tolerance, inside every part's rating, across the supply range you are given. A design that hits the number and cooks a resistor is rejected. |
 | **Fault Hunt** | VII · Power systems | A radial feeder with a fault and a limited number of probes. Commit to a diagnosis — what and where. The skill being tested is choosing the measurement that separates the hypotheses, not taking measurements. |
 
@@ -86,6 +98,7 @@ The curriculum is framed as an expedition rather than a syllabus, without becomi
 - **Page transitions and scroll reveals**, so moving through the curriculum feels like moving rather than loading.
 - **XP toasts** when work is recorded, and a held **rank-up moment** when a threshold is crossed.
 - **Trials embedded at the point of need**, at the end of the lesson whose material they test.
+- **A next-step card** at the end of every lesson: what remains to master it, any trial it has just opened, and the next written lesson on the road — with what still blocks it.
 
 ## Progression
 
@@ -116,11 +129,11 @@ The repository ships with `.github/workflows/deploy.yml`. Push to `main`, then i
 
 ## Adding content
 
-The curriculum map and the written content are deliberately separate, so a lesson can be written without touching the structure. See [`docs/AUTHORING.md`](docs/AUTHORING.md) for the full guide — in short, add one file under `src/curriculum/lessons/`, register it in that folder's `index.ts`, and it goes live in the place the catalogue already holds for it.
+The curriculum map and the written content are deliberately separate, so a lesson can be written without touching the structure. See [`docs/AUTHORING.md`](docs/AUTHORING.md) for the full guide — in short, add one file under `src/curriculum/lessons/` and run `npm run content`: the validator checks it (stages, LaTeX, cross-references, quiz integrity) and it goes live in the place the catalogue already holds for it.
 
 ## Architecture
 
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Briefly: React 18 + TypeScript (strict) + Vite, KaTeX for mathematics, hand-written CSS with design tokens, no UI framework, no state library. Simulations are lazy-loaded so the initial page does not carry them.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Briefly: React 18 + TypeScript (strict) + Vite, KaTeX for mathematics, hand-written CSS with design tokens, no UI framework, no state library. Every page, simulation, trial and lesson body is lazy-loaded; an installable PWA with a build-generated service worker makes the whole academy available offline.
 
 ## Accuracy
 

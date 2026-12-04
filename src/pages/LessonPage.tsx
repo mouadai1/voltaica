@@ -7,6 +7,7 @@ import {
 import { BlockView } from '../components/lesson/Blocks'
 import { Quiz } from '../components/lesson/Quiz'
 import { Problems } from '../components/lesson/Problems'
+import { CampaignNext } from '../components/lesson/CampaignNext'
 import { useProgress } from '../engine/store'
 import { blockedBy, isMastered, lessonState, markStage, stageCoverage } from '../engine/progress'
 import { Glyph } from '../components/ui/Glyph'
@@ -204,6 +205,8 @@ export function LessonPage() {
       {full && <Quiz lesson={full} />}
       {full && <Problems lesson={full} />}
 
+      {full && <CampaignNext lesson={full} store={store} />}
+
       {!!unlocks.length && (
         <section className="unlocks">
           <span className="eyebrow">Mastering this opens</span>
@@ -226,7 +229,7 @@ export function LessonPage() {
           <Link className="btn" to={`/lesson/${siblings[idx - 1].id}`}>← {siblings[idx - 1].title}</Link>
         ) : <span />}
         {idx < siblings.length - 1 && (
-          <Link className="btn btn-primary" to={`/lesson/${siblings[idx + 1].id}`}>
+          <Link className="btn" to={`/lesson/${siblings[idx + 1].id}`}>
             {siblings[idx + 1].title} →
           </Link>
         )}

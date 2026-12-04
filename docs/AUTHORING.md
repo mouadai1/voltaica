@@ -4,9 +4,11 @@ The curriculum map already holds a place, prerequisites, weight and era for all 
 
 ## The three steps
 
-1. Create `src/curriculum/lessons/<id>.ts`, using the id exactly as it appears in `catalog.ts`.
-2. Register it in `src/curriculum/lessons/index.ts`.
+1. Create `src/curriculum/lessons/<id>.ts`, using the id exactly as it appears in `catalog.ts`, and export one `WrittenLesson` from it.
+2. Run `npm run content`. The validator checks the lesson (see *Validation* below) and regenerates the build manifest and `docs/CURRICULUM.md`.
 3. Run `npm run dev`. The lesson is live, its status flips from *planned* to *complete*, and it begins gating whatever depends on it.
+
+There is no registration step. Lesson files are discovered with `import.meta.glob` and each becomes its own lazily loaded chunk; the manifest carries what the rest of the app needs to know about a lesson (its stages, how many questions it has, its story) without loading its body.
 
 ## Skeleton
 
@@ -15,6 +17,7 @@ import type { WrittenLesson } from './index'
 
 export const phys05: WrittenLesson = {
   id: 'phys-05',
+  story: `One or two sentences of narrative, shown as the lesson's opening scene.`,   // optional
   sections: [ /* ten stages, in order */ ],
   quiz: [ /* five questions */ ],
   problems: [ /* three, at levels 1, 2 and 3 */ ],
@@ -107,7 +110,7 @@ A worked problem with a reveal button, so the reader can attempt it first.
   task: 'A specific thing to do, with a prediction to make before looking.' }
 ```
 
-Registered instruments: `coulomb-field`, `voltaic-pile`, `ohm-lab`, `rc-transient`, `induction-lab`. The `task` should ask the reader to predict before observing — that is what makes a simulation teach rather than entertain.
+Instrument ids are typed: the list lives in `src/registry.ts` (`SIM_IDS`), so an unknown id fails the typecheck. At the time of writing: `ohm-lab`, `rc-transient`, `induction-lab`, `coulomb-field`, `voltaic-pile`, `capacitor-lab`, `drift-lab`. Check the instrument's actual slider ranges before writing a task that relies on them. The `task` should ask the reader to predict before observing — that is what makes a simulation teach rather than entertain.
 
 ### callout
 
@@ -122,7 +125,16 @@ Use `rigour` when simplifying, and `limit` when stating where something stops be
 { kind: 'figure', figure: 'drift-velocity', caption: '…' }
 ```
 
-Figures are SVG components registered in `src/components/lesson/Figures.tsx`.
+Figures are SVG components in `src/components/lesson/Figures.tsx`, keyed by the ids in `FIGURE_IDS` in `src/registry.ts`. The figure map is typed `Record<FigureId, …>`, so adding an id without drawing it fails the typecheck.
+
+### story and trial
+
+```ts
+{ kind: 'story', text: `Narrative interlude, in the voice of the campaign.`, voice: 'optional speaker' }
+{ kind: 'trial', trial: 'capacitor-bench', note: 'What the player is about to be asked to do.' }
+```
+
+A `trial` block embeds a playable challenge from `src/trials/` (ids in `TRIAL_IDS`). Trials are gated on mastery of the lessons listed in their `requires`, so place the block in the lesson that completes that set — usually in its `engineering` stage.
 
 ## Quiz
 
@@ -162,12 +174,27 @@ Solutions are worked in full, with reasoning, not just a final number. A level-3
 - **Cross-reference.** Use `[[lesson-id|text]]` generously; the dependency graph is most of the value of the platform.
 - **No filler.** If a sentence does not add information, cut it.
 
+## Validation
+
+`npm run content` (also run automatically before `dev` and `build`, and first in CI) loads every lesson and fails on:
+
+- a missing stage, or stages out of order;
+- LaTeX that KaTeX cannot render, in any field, including inline `$…$` inside prose;
+- an unmatched `$`;
+- a `[[cross-reference]]` to a lesson id that does not exist;
+- an `equation` with an empty `meaning`, or a `derivation` step with an empty `why`;
+- an MCQ without exactly one correct choice, or a distractor without its `why`;
+- a numeric question without a finite answer;
+- a cycle in the prerequisite graph.
+
+It cannot check that physics is right. That is the author's job: recompute every number, and prefer understating to overstating.
+
 ## After writing
 
 ```bash
-npm run typecheck   # the content model catches structural mistakes
-npm run docs        # regenerate docs/CURRICULUM.md
-npm run dev         # read it on screen, check the maths renders
+npm run content     # validate, regenerate the manifest and docs/CURRICULUM.md
+npm run typecheck   # unknown sim, figure or trial ids fail here
+npm run dev         # read it on screen; try every sim task as written
 ```
 
 Then confirm the lesson reads correctly as a gate: anything listing it as a prerequisite should now be locked until it is mastered.

@@ -27,6 +27,7 @@ jobs:
       # Validates every lesson (stages, checks, cross-references, LaTeX)
       # and regenerates the manifest. Any error fails the deploy.
       - run: npm run content
+      - run: npm run world
       - run: npm run typecheck
       - run: npm run build
       # Pages must be enabled once, by hand, under

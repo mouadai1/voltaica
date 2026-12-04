@@ -1,21 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import type { ItemId, Out, RegionId, SkillId, StatId, World } from '../../world/types'
 import { ITEMS, REGIONS, REGION_ORDER } from '../../world/data'
 import { NIGHT, act, actionsFor, season, skillLevel, travelHours } from '../../world/engine'
+import {
+  EXPERIMENTS, JAR, RECIPES, SOURCE, buildJars, canCraft, canTry, craft, foilFor, jarNeeds, jarPhysics, tryExperiment,
+  type JarPlan, type Recipe,
+} from '../../world/crafting'
 import { useProgress } from '../../engine/store'
+import { storyReward } from '../../engine/progress'
 import { rankFor } from '../../curriculum/ranks'
 import { CHAPTER_BY_ID } from '../../story'
+import { Markup } from '../../lib/Markup'
 
 const STAGES = ['Initial', 'Middle', 'Late', 'Peak']
 const STAT_INFO: Record<StatId, string> = {
   body: 'Stamina, carrying, dangerous places',
   hands: 'Quality of what you make',
-  mind: 'Depth of what the Instructor reveals',
+  mind: 'Grows when your predictions hold and your insights land',
   eye: 'Reading results, spotting dangers',
   voice: 'Teaching, trading, leading',
 }
+type Tab = 'status' | 'skills' | 'pack' | 'workshop' | 'design' | 'journal'
+const TABS: { id: Tab; label: string; key?: string }[] = [
+  { id: 'status', label: 'Status', key: 'C' }, { id: 'skills', label: 'Skills' }, { id: 'pack', label: 'Pack' },
+  { id: 'workshop', label: 'Workshop', key: 'W' }, { id: 'design', label: 'Design bench' }, { id: 'journal', label: 'Journal', key: 'J' },
+]
 
 /** The sky band: a gradient that follows the hour. */
 function sky(hour: number) {
@@ -27,43 +38,95 @@ function sky(hour: number) {
 
 function Bar({ v, tone, label }: { v: number; tone: string; label: string }) {
   return (
-    <div className="wv-bar" title={`${label} ${Math.round(v)}`}>
+    <div className={`wv-bar ${v < 25 ? 'is-low' : ''}`} title={`${label} ${Math.round(v)}`}>
       <span className="wv-bar-l">{label}</span>
       <span className="wv-bar-track"><span className="wv-bar-fill" style={{ width: `${v}%`, background: tone }} /></span>
     </div>
   )
 }
 
-export function WorldView({ world, name, chapter, onChange, onCross }: {
-  world: World; name: string; chapter: string
-  onChange: (w: World) => void; onCross: () => void
+function Sigil() {
+  return (
+    <svg viewBox="0 0 32 32" className="wv-sigil" aria-hidden="true">
+      <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="1.2" opacity=".5" />
+      <path d="M17.5 5 L11 17 H16 L14.5 27 L21 14.5 H16 Z" fill="currentColor" />
+    </svg>
+  )
+}
+
+interface Toast { id: number; kind: Out['kind'] | 'xp'; text: string }
+
+export function WorldView({ world, name, chapter, known, onChange, onCross, nav }: {
+  world: World; name: string; chapter: string; known: string[]
+  onChange: (w: World) => void; onCross: () => void; nav?: ReactNode
 }) {
-  const [menu, setMenu] = useState<null | 'status' | 'skills' | 'pack'>(null)
+  const [menu, setMenu] = useState<Tab | null>(null)
   const [crossing, setCrossing] = useState(false)
+  const [toasts, setToasts] = useState<Toast[]>([])
   const bottom = useRef<HTMLDivElement>(null)
-  const { store } = useProgress()
+  const toastId = useRef(0)
+  const { store, apply } = useProgress()
   const region = REGIONS[world.region]
   const actions = actionsFor(world)
 
   useEffect(() => { bottom.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [world.tick])
 
+  const toast = (items: { kind: Toast['kind']; text: string }[]) => {
+    const add = items.map(x => ({ ...x, id: ++toastId.current }))
+    if (!add.length) return
+    setToasts(t => [...t, ...add].slice(-4))
+    window.setTimeout(() => setToasts(t => t.filter(x => !add.some(a => a.id === x.id))), 3800)
+  }
+  const surface = (out: Out[]) => toast(out.filter(o => o.kind === 'skill' || (o.kind === 'event' && o.text.length < 90)))
+  const reward = (key: string, xp: number, why: string) => {
+    if ((store.story ?? []).includes(key)) return
+    apply(storyReward(key, xp, why))
+    toast([{ kind: 'xp', text: `+${xp} XP · ${why}` }])
+  }
+
   const run = (id: Parameters<typeof act>[1], target?: RegionId) => {
-    const { w } = act(world, id, target)
+    const { w, out } = act(world, id, target)
     if (id === 'sleep-stone') {
       onChange(w); setCrossing(true)
       window.setTimeout(() => { setCrossing(false); onCross() }, 1900)
       return
     }
+    surface(out)
     onChange(w)
   }
 
-  // Keyboard: 1–9 for actions, C for the character menu.
+  const doCraft = (r: Recipe) => {
+    const { w, out } = craft(world, r.id, known)
+    surface(out)
+    if (w !== world && r.know) reward(`craft:${r.id}`, 20, `Made ${r.name.toLowerCase()} from the Hall’s key`)
+    onChange(w)
+  }
+
+  const doTry = (id: string) => {
+    const res = tryExperiment(world, id, known)
+    surface(res.out)
+    const e = EXPERIMENTS.find(x => x.id === id)!
+    if (res.understood) reward(`exp:${id}`, e.xp, `Insight — ${e.insight}`)
+    onChange(res.w)
+    setMenu(null)
+  }
+
+  // Keyboard: 1–9 actions, C character, W workshop, J journal, Esc closes.
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
       if (t && ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)) return
-      if (e.key === 'c' || e.key === 'C') { setMenu(m => (m ? null : 'status')); return }
-      if (e.key === 'Escape') setMenu(null)
+      if (crossing) return
+      const k = e.key.toLowerCase()
+      if (k === 'c') { setMenu(m => (m === 'status' ? null : 'status')); return }
+      if (k === 'w') { setMenu(m => (m === 'workshop' ? null : 'workshop')); return }
+      if (k === 'j') { setMenu(m => (m === 'journal' ? null : 'journal')); return }
+      if (e.key === 'Escape') { setMenu(null); return }
+      if (menu && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        const i = TABS.findIndex(x => x.id === menu)
+        setMenu(TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length].id)
+        return
+      }
       const n = parseInt(e.key, 10)
       if (!menu && n >= 1 && n <= actions.length) run(actions[n - 1].id)
     }
@@ -75,6 +138,8 @@ export function WorldView({ world, name, chapter, onChange, onCross }: {
   const stage = STAGES[Math.min(3, Math.floor(progress * 4))]
   const night = world.hour >= NIGHT
   const recent = world.log.slice(-12)
+  const ready = RECIPES.filter(r => canCraft(world, r, known).ok).length
+  const nextUnlocks = RECIPES.filter(r => r.know === chapter)
 
   return (
     <div className={`wv ${night ? 'is-night' : ''}`}>
@@ -85,32 +150,37 @@ export function WorldView({ world, name, chapter, onChange, onCross }: {
       <header className="wv-hud">
         <div className="grow">
           <span className="wv-when mono">Day {world.day} · {season(world.day)} · {String(Math.floor(world.hour)).padStart(2, '0')}:00</span>
-          <strong className="wv-where">{region.name}</strong>
+          <strong key={world.region} className="wv-where">{region.name}</strong>
         </div>
         <div className="wv-bars">
           <Bar v={world.health} tone="#f87171" label="Health" />
           <Bar v={world.stamina} tone="#fbbf24" label="Stamina" />
           <Bar v={world.food} tone="#34d399" label="Food" />
         </div>
-        <button className="btn btn-sm" onClick={() => setMenu('status')} title="Character (C)">{name === 'Apprentice' ? 'Character' : name} · {rank.title}</button>
+        <nav className="wv-nav" aria-label="Valley">
+          <button className="btn btn-sm" onClick={() => setMenu('status')} title="Character (C)">{name === 'Apprentice' ? 'Character' : name} · {rank.title}</button>
+          <button className="btn btn-sm" onClick={() => setMenu('workshop')} title="Workshop (W)">Workshop{ready > 0 && <span className="wv-dot">{ready}</span>}</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => setMenu('journal')} title="Journal (J)">Journal</button>
+          {nav}
+        </nav>
       </header>
 
       <div className="wv-grid">
         <section className="wv-scene">
-          <p className="wv-blurb">{region.blurb}</p>
+          <p key={world.region} className="wv-blurb">{region.blurb}</p>
           {!recent.length && (
             <div className="wv-out wv-narr">You come down from the hill with the stone’s hum still in your bones. The village is waking. Somewhere in your head, the stranger’s voice: <em>look at your village as if you had never seen it.</em></div>
           )}
           {recent.map((o, i) => (
-            <div key={world.tick - recent.length + i} className="wv-turn">
-              {o.map((x, j) => <div key={j} className={`wv-out wv-${x.kind}`}>{x.text}</div>)}
+            <div key={world.tick - recent.length + i} className={`wv-turn ${i === recent.length - 1 ? 'is-new' : ''}`}>
+              {o.map((x, j) => <div key={j} className={`wv-out wv-${x.kind}`}><Markup text={x.text} /></div>)}
             </div>
           ))}
           <div ref={bottom} />
         </section>
 
         <aside className="wv-side">
-          <div className="wv-card">
+          <div className="wv-card wv-actions-card">
             <span className="eyebrow">Actions</span>
             <div className="wv-actions">
               {actions.map((a, i) => (
@@ -137,13 +207,20 @@ export function WorldView({ world, name, chapter, onChange, onCross }: {
             </div>
           </div>
 
-          <div className="wv-card">
+          <div className="wv-card wv-hall-card">
             <span className="eyebrow">In the Hall next</span>
             <p className="small" style={{ margin: '.3rem 0 0' }}>{CHAPTER_BY_ID[chapter]?.title ?? chapter}</p>
+            {nextUnlocks.length > 0 && <p className="tiny" style={{ margin: '.3rem 0 0', color: '#a5f3fc' }}>Will reveal: {nextUnlocks.map(r => r.name).join(', ')}</p>}
             <p className="tiny dim" style={{ margin: '.2rem 0 0' }}>Sleep by the stone in the village to continue.</p>
           </div>
         </aside>
       </div>
+
+      {createPortal(
+        <div className="wv-toasts" aria-live="polite">
+          {toasts.map(t => <div key={t.id} className={`wv-toast wv-toast-${t.kind}`}>{t.text}</div>)}
+        </div>, document.body
+      )}
 
       {crossing && createPortal(
         <div className="wv-cross" aria-hidden="true">
@@ -158,62 +235,287 @@ export function WorldView({ world, name, chapter, onChange, onCross }: {
       {menu && createPortal(
         <div className="wv-menu-wrap" onClick={() => setMenu(null)}>
           <div className="wv-menu" onClick={e => e.stopPropagation()} role="dialog" aria-label="Character">
-            <div className="row gap-2 wrap" style={{ marginBottom: '.8rem' }}>
-              {(['status', 'skills', 'pack'] as const).map(t => (
-                <button key={t} className={`btn btn-sm ${menu === t ? 'btn-primary' : ''}`} onClick={() => setMenu(t)}>
-                  {t === 'status' ? 'Status' : t === 'skills' ? 'Skills' : 'Pack'}
+            <div className="wv-tabs" role="tablist">
+              {TABS.map(t => (
+                <button key={t.id} role="tab" aria-selected={menu === t.id} className={`wv-tab ${menu === t.id ? 'is-on' : ''}`} onClick={() => setMenu(t.id)}>
+                  {t.label}{t.key && <span className="wv-key">{t.key}</span>}
                 </button>
               ))}
-              <Link className="btn btn-sm" to="/tree">Knowledge</Link>
               <span className="grow" />
-              <button className="btn btn-ghost btn-sm" onClick={() => setMenu(null)}>Close</button>
+              <button className="btn btn-ghost btn-sm" onClick={() => setMenu(null)} aria-label="Close">Esc ✕</button>
             </div>
 
-            {menu === 'status' && (
-              <div className="wv-status">
-                <div className="wv-realm">
-                  <span className="eyebrow">Realm</span>
-                  <h3 style={{ margin: '.2rem 0' }}>{rank.title} · {stage}</h3>
-                  <span className="wv-bar-track" style={{ display: 'block' }}><span className="wv-bar-fill" style={{ width: `${progress * 100}%`, background: 'var(--cyan)' }} /></span>
-                  <span className="tiny dim">{store.xp} XP{next ? ` · ${next.xp - store.xp} to ${next.title}` : ''}</span>
+            <div key={menu} className="wv-pane">
+              {menu === 'status' && (
+                <div className="wv-status">
+                  <div className="wv-realm">
+                    <span className="eyebrow">Realm</span>
+                    <h3 style={{ margin: '.2rem 0' }}>{rank.title} · {stage}</h3>
+                    <span className="wv-bar-track" style={{ display: 'block' }}><span className="wv-bar-fill" style={{ width: `${progress * 100}%`, background: 'var(--cyan)' }} /></span>
+                    <span className="tiny dim">{store.xp} XP{next ? ` · ${next.xp - store.xp} to ${next.title}` : ''} · {known.filter(k => k !== 'prologue').length} chapters learned in the Hall</span>
+                  </div>
+                  <table className="tbl" style={{ marginTop: '.8rem' }}>
+                    <tbody>
+                      {(Object.keys(world.stats) as StatId[]).map(s => (
+                        <tr key={s}><td style={{ textTransform: 'capitalize' }}>{s}</td><td className="mono">{world.stats[s]}</td><td className="tiny dim">{STAT_INFO[s]}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="row gap-2 wrap" style={{ marginTop: '.8rem' }}>
+                    <Link className="btn btn-sm" to="/tree">Knowledge tree</Link>
+                    <Link className="btn btn-ghost btn-sm" to="/dashboard">Dashboard</Link>
+                  </div>
                 </div>
-                <table className="tbl" style={{ marginTop: '.8rem' }}>
+              )}
+
+              {menu === 'skills' && (
+                <table className="tbl">
                   <tbody>
-                    {(Object.keys(world.stats) as StatId[]).map(s => (
-                      <tr key={s}><td style={{ textTransform: 'capitalize' }}>{s}</td><td className="mono">{world.stats[s]}</td><td className="tiny dim">{STAT_INFO[s]}</td></tr>
-                    ))}
+                    {(Object.keys(world.skills) as SkillId[]).map(s => {
+                      const lv = skillLevel(world.skills[s])
+                      return <tr key={s}><td style={{ textTransform: 'capitalize' }}>{s}</td><td className="mono">{lv}</td>
+                        <td style={{ width: '50%' }}><span className="wv-bar-track" style={{ display: 'block' }}><span className="wv-bar-fill" style={{ width: `${lv * 10}%`, background: 'var(--ember)' }} /></span></td></tr>
+                    })}
                   </tbody>
                 </table>
-              </div>
-            )}
+              )}
 
-            {menu === 'skills' && (
-              <table className="tbl">
-                <tbody>
-                  {(Object.keys(world.skills) as SkillId[]).map(s => {
-                    const lv = skillLevel(world.skills[s])
-                    return <tr key={s}><td style={{ textTransform: 'capitalize' }}>{s}</td><td className="mono">{lv}</td>
-                      <td style={{ width: '50%' }}><span className="wv-bar-track" style={{ display: 'block' }}><span className="wv-bar-fill" style={{ width: `${lv * 10}%`, background: 'var(--ember)' }} /></span></td></tr>
-                  })}
-                </tbody>
-              </table>
-            )}
+              {menu === 'pack' && (
+                <div className="wv-pack">
+                  {(Object.keys(world.inv) as ItemId[]).filter(k => (world.inv[k] ?? 0) > 0).map(k => (
+                    <div key={k} className={`wv-item wv-item-${ITEMS[k].kind}`} title={ITEMS[k].note}>
+                      <strong>{ITEMS[k].name}</strong><span className="mono">×{world.inv[k]}</span>
+                      <span className="tiny dim">{ITEMS[k].note}</span>
+                    </div>
+                  ))}
+                  {!Object.values(world.inv).some(n => (n ?? 0) > 0) && <p className="muted small">Your pack is empty.</p>}
+                </div>
+              )}
 
-            {menu === 'pack' && (
-              <div className="wv-pack">
-                {(Object.keys(world.inv) as ItemId[]).filter(k => (world.inv[k] ?? 0) > 0).map(k => (
-                  <div key={k} className="wv-item" title={ITEMS[k].note}>
-                    <strong>{ITEMS[k].name}</strong><span className="mono">×{world.inv[k]}</span>
-                    <span className="tiny dim">{ITEMS[k].note}</span>
-                  </div>
-                ))}
-                {!Object.values(world.inv).some(n => (n ?? 0) > 0) && <p className="muted small">Your pack is empty.</p>}
-              </div>
-            )}
+              {menu === 'workshop' && <Workshop world={world} known={known} onCraft={doCraft} onTry={doTry} onDesign={() => setMenu('design')} />}
+              {menu === 'design' && <DesignBench world={world} known={known} onBuilt={(w, _out, good, outcome) => {
+                if (good) reward('jar-plan', 50, 'Predicted the jar before building it')
+                if (outcome === 'sound') reward('jar-built', 60, 'Built and fired a working Leyden jar')
+                onChange(w)
+              }} />}
+              {menu === 'journal' && <Journal world={world} />}
+            </div>
           </div>
         </div>, document.body
       )}
     </div>
+  )
+}
+
+/* ── the workshop ───────────────────────────────────────────────── */
+
+function Needs({ world, r }: { world: World; r: Recipe }) {
+  return (
+    <span className="wv-needs">
+      {(Object.entries(r.needs) as [ItemId, number][]).map(([k, n]) => {
+        const have = world.inv[k] ?? 0
+        return <span key={k} className={`wv-chip ${have >= n ? 'ok' : 'no'}`} title={SOURCE[k] ? `Found: ${SOURCE[k]}` : ITEMS[k].note}>{ITEMS[k].name} {Math.min(have, n)}/{n}</span>
+      })}
+      {(r.tools ?? []).map(t => <span key={t} className={`wv-chip tool ${(world.inv[t] ?? 0) ? 'ok' : 'no'}`}>uses {ITEMS[t].name.toLowerCase()}</span>)}
+      {r.at && <span className={`wv-chip tool ${world.flags.includes(`built:${r.at}`) ? 'ok' : 'no'}`}>at the {r.at}</span>}
+    </span>
+  )
+}
+
+function Workshop({ world, known, onCraft, onTry, onDesign }: {
+  world: World; known: string[]; onCraft: (r: Recipe) => void; onTry: (id: string) => void; onDesign: () => void
+}) {
+  const rows = RECIPES.map(r => ({ r, s: canCraft(world, r, known) }))
+  const order = (x: typeof rows[number]) => (x.s.ok ? 0 : x.s.sealed ? 2 : 1)
+  rows.sort((a, b) => order(a) - order(b))
+  const jarOpen = known.includes('org-04')
+  return (
+    <div className="wv-shop">
+      <span className="eyebrow">Make</span>
+      <div className="wv-recipes">
+        {rows.map(({ r, s }) => {
+          if (!s.ok && s.sealed) {
+            return (
+              <div key={r.id} className="wv-recipe is-sealed">
+                <div className="row gap-2"><strong className="grow">{r.name}</strong><span className="tiny dim">sealed</span></div>
+                <span className="tiny dim">The Hall will teach this in “{CHAPTER_BY_ID[s.sealed]?.title ?? s.sealed}”.</span>
+              </div>
+            )
+          }
+          return (
+            <div key={r.id} className={`wv-recipe ${s.ok ? 'is-ready' : ''}`}>
+              <div className="row gap-2">
+                <strong className="grow">{r.name}</strong>
+                <span className="tiny dim">{r.hours} h · {r.skill}{r.min ? ` ${r.min}+` : ''}</span>
+                <button className="btn btn-sm btn-primary" disabled={!s.ok} onClick={() => onCraft(r)}>{r.builds ? 'Build' : 'Make'}</button>
+              </div>
+              <Needs world={world} r={r} />
+              {r.key && <div className="wv-key-quote"><Sigil /><span>{r.key}</span></div>}
+              {!s.ok && <span className="tiny" style={{ color: '#fca5a5' }}>Still needed: {s.missing.join(', ')}</span>}
+            </div>
+          )
+        })}
+      </div>
+
+      <span className="eyebrow" style={{ marginTop: '1rem' }}>Design</span>
+      <div className={`wv-recipe ${jarOpen ? '' : 'is-sealed'}`}>
+        <div className="row gap-2">
+          <strong className="grow">Leyden jar</strong>
+          {jarOpen ? <button className="btn btn-sm" onClick={onDesign}>Open the bench ▸</button> : <span className="tiny dim">sealed</span>}
+        </div>
+        <span className="tiny dim">{jarOpen ? 'Choose the foil area, the glass thickness, and how many jars. The numbers decide whether it sparks, cracks, or knocks you down.' : `The Hall will teach this in “${CHAPTER_BY_ID['org-04']?.title ?? 'org-04'}”.`}</span>
+      </div>
+
+      <span className="eyebrow" style={{ marginTop: '1rem' }}>Try</span>
+      <div className="wv-recipes">
+        {EXPERIMENTS.map(e => {
+          const can = canTry(world, e)
+          const done = world.flags.includes(`insight:${e.id}`)
+          return (
+            <div key={e.id} className={`wv-recipe ${can ? 'is-ready' : ''}`}>
+              <div className="row gap-2">
+                <strong className="grow">{e.name}{done && <span className="wv-insight-mark"> ✦</span>}</strong>
+                <button className="btn btn-sm" disabled={!can} onClick={() => onTry(e.id)}>Try</button>
+              </div>
+              <span className="tiny dim">Needs {e.needs.map(k => ITEMS[k].name.toLowerCase()).join(', ')}, in the village.{!known.includes(e.lesson) && ' You will see the effect; the Hall explains it.'}</span>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ── the design bench: numbers before materials ─────────────────── */
+
+const fmt = (x: number, d = 3) => (Math.abs(x) >= 100 ? x.toFixed(0) : Math.abs(x) >= 1 ? x.toFixed(2) : x.toPrecision(d))
+
+function DesignBench({ world, known, onBuilt }: {
+  world: World; known: string[]
+  onBuilt: (w: World, out: Out[], predictedWell: boolean, outcome: string) => void
+}) {
+  const [plan, setPlan] = useState<JarPlan>({ area: 0.05, thick: 3, n: 1 })
+  const [pc, setPc] = useState('')
+  const [pw, setPw] = useState('')
+  const [last, setLast] = useState<Out[] | null>(null)
+  const ph = useMemo(() => jarPhysics(plan), [plan])
+  const theory = known.includes('phys-08')
+  const needs = jarNeeds(plan)
+  const enough = (Object.entries(needs) as [ItemId, number][]).every(([k, n]) => (world.inv[k] ?? 0) >= n) && (world.inv.globe ?? 0) > 0
+  const pcN = parseFloat(pc), pwN = parseFloat(pw)
+  const planned = Number.isFinite(pcN) && Number.isFinite(pwN) && pcN > 0 && pwN > 0
+
+  if (!known.includes('org-04')) return <p className="muted small">The bench is empty. The Hall has not yet told you what a Leyden jar is.</p>
+
+  const build = () => {
+    const res = buildJars(world, plan, planned ? { C: pcN, energy: pwN } : null)
+    setLast(res.out)
+    onBuilt(res.w, res.out, res.predictedWell, res.outcome)
+  }
+
+  return (
+    <div className="wv-bench">
+      <div className="wv-bench-head">
+        <JarSketch plan={plan} hot={ph.field > JAR.breakdown} />
+        <div className="grow">
+          <h3 style={{ margin: 0 }}>Leyden jar</h3>
+          <p className="tiny dim" style={{ margin: '.3rem 0' }}>
+            Glass εᵣ ≈ {JAR.epsr} · your glass fails near {JAR.breakdown / 1e6} kV/mm · the globe charges to about {JAR.volts / 1000} kV · one foil sheet covers {JAR.foilArea * 1e4} cm²
+          </p>
+          {theory
+            ? <div className="wv-formula"><Markup text={'$C = \\dfrac{\\varepsilon_0 \\varepsilon_r A}{d}$, $\\quad E = \\dfrac{V}{d}$, $\\quad W = \\tfrac12 C V^2$'} /></div>
+            : <p className="tiny" style={{ color: '#fcd34d' }}>You have not yet learned how to compute this (the Hall teaches it in “{CHAPTER_BY_ID['phys-08']?.title ?? 'phys-08'}”). You can still build — blind.</p>}
+        </div>
+      </div>
+
+      <div className="wv-sliders">
+        <label>Foil area per side <span className="mono">{(plan.area * 1e4).toFixed(0)} cm²</span>
+          <input type="range" min={100} max={1500} step={50} value={plan.area * 1e4} onChange={e => setPlan({ ...plan, area: +e.target.value / 1e4 })} />
+        </label>
+        <label>Glass thickness <span className="mono">{plan.thick.toFixed(1)} mm</span>
+          <input type="range" min={1} max={6} step={0.5} value={plan.thick} onChange={e => setPlan({ ...plan, thick: +e.target.value })} />
+        </label>
+        <label>Jars in parallel <span className="mono">{plan.n}</span>
+          <input type="range" min={1} max={12} step={1} value={plan.n} onChange={e => setPlan({ ...plan, n: +e.target.value })} />
+        </label>
+      </div>
+
+      <div className="wv-calc">
+        <div>
+          <span className="eyebrow">Your plan</span>
+          <p className="tiny dim" style={{ margin: '.2rem 0 .5rem' }}>Work it out before you spend the glass. Predictions within 10 % strengthen Mind.</p>
+          <div className="row gap-2 wrap">
+            <label className="wv-in">C total <input inputMode="decimal" value={pc} onChange={e => setPc(e.target.value)} placeholder="?" /> nF</label>
+            <label className="wv-in">Energy at {JAR.volts / 1000} kV <input inputMode="decimal" value={pw} onChange={e => setPw(e.target.value)} placeholder="?" /> J</label>
+          </div>
+        </div>
+        <div>
+          <span className="eyebrow">{theory ? 'The bench’s numbers' : 'What you can see'}</span>
+          <table className="tbl wv-calc-tbl"><tbody>
+            <tr><td>Field in the glass</td><td className="mono">{theory ? `${fmt(ph.field / 1e6)} MV/m` : '?'}</td>
+              <td>{theory && <span className={`wv-chip ${ph.field > JAR.breakdown ? 'no' : ph.field > 0.85 * JAR.breakdown ? 'warn' : 'ok'}`}>{ph.field > JAR.breakdown ? 'punctures' : ph.field > 0.85 * JAR.breakdown ? 'marginal' : 'holds'}</span>}</td></tr>
+            <tr><td>Capacitance</td><td className="mono">{theory && planned ? `${fmt(ph.C * 1e9)} nF` : '?'}</td><td className="tiny dim">{theory && !planned ? 'write your plan first' : ''}</td></tr>
+            <tr><td>Stored energy</td><td className="mono">{theory && planned ? `${fmt(ph.energy)} J` : '?'}</td>
+              <td>{theory && planned && <span className={`wv-chip ${ph.energy > 5 ? 'no' : ph.energy < 0.05 ? 'warn' : 'ok'}`}>{ph.energy > 5 ? 'dangerous' : ph.energy < 0.05 ? 'feeble' : 'good'}</span>}</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <div className="row gap-2 wrap" style={{ alignItems: 'center' }}>
+        <span className="wv-needs">
+          {(Object.entries(needs) as [ItemId, number][]).map(([k, n]) => <span key={k} className={`wv-chip ${(world.inv[k] ?? 0) >= n ? 'ok' : 'no'}`}>{ITEMS[k].name} {Math.min(world.inv[k] ?? 0, n)}/{n}</span>)}
+          <span className={`wv-chip tool ${(world.inv.globe ?? 0) ? 'ok' : 'no'}`}>charge with the sulphur globe</span>
+        </span>
+        <span className="grow" />
+        <button className="btn btn-primary" disabled={!enough || world.region !== 'village'} onClick={build}>{planned ? 'Build and charge' : 'Build without a plan'}</button>
+      </div>
+      <p className="tiny dim">Foil needed: {foilFor(plan)} sheets (inside and outside of every jar). Thinner glass stores more, until it fails. More jars store more, until it hurts.</p>
+
+      {last && (
+        <div className="wv-turn is-new" style={{ marginTop: '.6rem' }}>
+          {last.map((x, j) => <div key={j} className={`wv-out wv-${x.kind}`}>{x.text}</div>)}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** A cut-away jar that changes with the plan: foil height, wall thickness, jar count. */
+function JarSketch({ plan, hot }: { plan: JarPlan; hot: boolean }) {
+  const foilH = 20 + (plan.area / 0.15) * 60
+  const wall = 1 + plan.thick * 1.3
+  return (
+    <svg viewBox="0 0 120 120" className={`wv-jar ${hot ? 'is-hot' : ''}`} aria-hidden="true">
+      <rect x="30" y="18" width="60" height="92" rx="8" className="wv-jar-glass" strokeWidth={wall} />
+      <rect x={30 - wall / 2 - 2} y={110 - foilH} width="3" height={foilH} className="wv-jar-foil" />
+      <rect x={90 + wall / 2 - 1} y={110 - foilH} width="3" height={foilH} className="wv-jar-foil" />
+      <rect x={30 + wall / 2 + 1} y={110 - foilH} width="3" height={foilH - 4} className="wv-jar-foil" />
+      <rect x={90 - wall / 2 - 4} y={110 - foilH} width="3" height={foilH - 4} className="wv-jar-foil" />
+      <line x1="60" y1="4" x2="60" y2="96" className="wv-jar-rod" />
+      <circle cx="60" cy="6" r="5" className="wv-jar-knob" />
+      {hot && <path d="M88 60 l6 -6 -4 8 6 -4" className="wv-jar-spark" />}
+      <text x="112" y="116" textAnchor="end" className="wv-jar-n">×{plan.n}</text>
+    </svg>
+  )
+}
+
+/* ── the journal ────────────────────────────────────────────────── */
+
+function Journal({ world }: { world: World }) {
+  const j = [...(world.journal ?? [])].reverse()
+  if (!j.length) return <p className="muted small">Empty pages. What you build and test will be written here — with the numbers.</p>
+  return (
+    <ol className="wv-journal">
+      {j.map((e, i) => (
+        <li key={i} className={`wv-entry wv-entry-${e.kind}`}>
+          <span className="tiny dim mono">Day {e.day} · {e.kind}</span>
+          <strong>{e.title}</strong>
+          <span className="small">{e.text}</span>
+          {e.numbers && <span className="mono tiny wv-nums">{e.numbers}</span>}
+          {e.lesson && <Link className="tiny" to={`/lesson/${e.lesson}`}>Codex: {CHAPTER_BY_ID[e.lesson]?.title ?? e.lesson} ▸</Link>}
+        </li>
+      ))}
+    </ol>
   )
 }
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import type { Lesson, Question } from '../curriculum/types'
 import { STAGE_META } from '../curriculum/types'
@@ -11,6 +12,7 @@ import { roman } from '../story/adapter'
 import { CHAPTERS, CHAPTER_BY_ID, buildChapter, nextChapter } from '../story'
 import { SLOTS, type Save, fresh, loadDisk, test, writeSlot } from '../story/save'
 import { WorldView } from '../components/world/WorldView'
+import { wake } from '../world/engine'
 
 type Screen = 'title' | 'path' | 'play'
 const SESSION = 'voltaica.journey.screen'
@@ -164,6 +166,21 @@ export function Journey() {
     if (slot >= 0) { writeSlot(slot, n); setDisk(loadDisk()) }
   }, [slot])
 
+  // Waking: when the player leaves the Hall for the valley, play the dawn.
+  const [waking, setWaking] = useState(false)
+  const lastMode = useRef(save?.mode)
+  useEffect(() => {
+    if (lastMode.current === 'system' && save?.mode === 'world' && screen === 'play') {
+      setWaking(true)
+      window.scrollTo({ top: 0 })
+      const t = window.setTimeout(() => setWaking(false), 1700)
+      lastMode.current = save.mode
+      return () => window.clearTimeout(t)
+    }
+    lastMode.current = save?.mode
+  }, [save?.mode, screen])
+  useEffect(() => { window.scrollTo({ top: 0 }) }, [screen])
+
   // Load the chapter's beats whenever the chapter changes.
   useEffect(() => {
     if (!save || screen !== 'play') return
@@ -252,7 +269,7 @@ export function Journey() {
     const nx = nextChapter(save.chapter)
     if (save.chapter === 'prologue') apply(storyReward('prologue', 40, 'Accepted the instructor’s bargain'))
     const done = [...new Set([...save.done, save.chapter])]
-    if (nx) persist({ ...save, done, chapter: nx.id, beat: 0, picks: {}, answers: {}, mode: 'world' })
+    if (nx) persist({ ...save, done, chapter: nx.id, beat: 0, picks: {}, answers: {}, mode: 'world', world: wake(save.world) })
     else { persist({ ...save, done }); setScreen('path') }
   }
 
@@ -296,7 +313,7 @@ export function Journey() {
   /* ── title screen ── */
   if (screen === 'title' || !save) {
     return (
-      <div className="journey jr-title">
+      <div key="title" className="journey jr-title jr-screen">
         <div className="jr-title-inner">
           <span className="jr-scene-act">A journey in eleven schools</span>
           <h1 className="jr-logo">Voltaica</h1>
@@ -334,7 +351,7 @@ export function Journey() {
   if (screen === 'path') {
     let lastAct = ''
     return (
-      <div className="journey jr-path">
+      <div key="path" className="journey jr-path jr-screen">
         <div className="row gap-2 wrap" style={{ marginBottom: '1rem' }}>
           <h1 className="grow" style={{ margin: 0 }}>The path</h1>
           <button className="btn btn-primary btn-sm" onClick={() => setScreen('play')}>Return to the story</button>
@@ -366,14 +383,20 @@ export function Journey() {
   /* ── the valley ── */
   if (save.mode !== 'system') {
     return (
-      <div className="journey jr-world">
-        <WorldView world={save.world} name={save.name} chapter={save.chapter}
+      <div key="world" className="journey jr-world jr-screen">
+        <WorldView world={save.world} name={save.name} chapter={save.chapter} known={[...new Set([...save.done, ...save.passed])]}
           onChange={w => persist({ ...save, world: w })}
-          onCross={() => persist({ ...save, mode: 'system' })} />
-        <div className="row gap-2 wrap" style={{ marginTop: '1rem' }}>
-          <button className="btn btn-ghost btn-sm" onClick={() => setScreen('path')}>The path</button>
-          <button className="btn btn-ghost btn-sm" onClick={() => setScreen('title')}>Journeys</button>
-        </div>
+          onCross={() => persist({ ...save, mode: 'system' })}
+          nav={<>
+            <button className="btn btn-ghost btn-sm" onClick={() => setScreen('path')}>Path</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => setScreen('title')}>Journeys</button>
+          </>} />
+        {waking && createPortal(
+          <div className="wv-wake" aria-hidden="true">
+            <span className="wv-wake-sun" />
+            <span className="wv-wake-text">Day {save.world.day} · you wake on the hillside</span>
+          </div>, document.body
+        )}
       </div>
     )
   }
@@ -383,7 +406,7 @@ export function Journey() {
   const stageNow = beats ? [...beats.slice(0, save.beat + 1)].reverse().find(b => b.kind === 'stage') as Extract<Beat, { kind: 'stage' }> | undefined : undefined
   const passedHere = lesson ? save.passed.includes(lesson.id) : true
   return (
-    <div className="journey jr-play">
+    <div key={`hall-${save.chapter}`} className="journey jr-play jr-screen">
       <header className="jr-hud">
         <div className="grow">
           <span className="jr-hud-act">{ref?.act}</span>
@@ -400,7 +423,7 @@ export function Journey() {
         <span className="jr-regard" title="The instructor’s regard">{'●'.repeat(Math.max(0, Math.min(5, save.trust)))}{'○'.repeat(Math.max(0, 5 - Math.max(0, Math.min(5, save.trust))))}</span>
         {lesson && <Link className="btn btn-ghost btn-sm" to={`/lesson/${lesson.id}`}>Codex</Link>}
         <button className="btn btn-ghost btn-sm" onClick={() => setScreen('path')}>Path</button>
-        <button className="btn btn-sm" onClick={() => persist({ ...save, mode: 'world' })} title="Return to the valley; your place in the lesson is kept">Wake</button>
+        <button className="btn btn-sm" onClick={() => persist({ ...save, mode: 'world', world: wake(save.world) })} title="Return to the valley; your place in the lesson is kept">Wake</button>
       </header>
 
       <div className="jr-stream">

@@ -46,9 +46,10 @@ export function actionsFor(w: World): ActionInfo[] {
   if (r.hunt) a.push({ id: 'hunt', label: 'Hunt', hours: 3, stamina: 20, hint: 'Meat and hides. Not without risk.' })
   if (r.fish) a.push({ id: 'fish', label: 'Fish', hours: 2, stamina: 8, hint: 'Patience for food.' })
   a.push({ id: 'eat', label: 'Eat', hours: 1, stamina: 0, hint: 'From what you carry.' })
+  a.push({ id: 'rest', label: 'Rest', hours: 2, stamina: -25, hint: w.region === 'village' ? 'Recover stamina by the fire.' : 'Recover stamina. Not entirely safe out here.' })
+  if (w.region !== 'village' && w.hour >= 18) a.push({ id: 'camp', label: 'Sleep rough', hours: 0, stamina: 0, hint: 'Spend the night out here. Cold, and not safe.' })
   if (w.region === 'village') {
     a.push({ id: 'talk', label: 'Talk', hours: 1, stamina: 0, hint: 'Someone always has something to say.' })
-    a.push({ id: 'rest', label: 'Rest', hours: 2, stamina: -25, hint: 'Recover stamina.' })
     a.push({ id: 'sleep', label: 'Sleep at home', hours: 0, stamina: 0, hint: 'End the day.' })
     a.push({ id: 'sleep-stone', label: 'Sleep by the stone', hours: 0, stamina: 0, hint: 'Enter the Hall of Currents. Time stops here while you are gone.' })
   }
@@ -95,6 +96,7 @@ const say = <T,>(r: () => number, xs: T[]): T => xs[Math.floor(r() * xs.length)]
 /** Time passes: hunger, night, collapse. Returns false if the player collapsed. */
 function pass(w: World, hours: number, out: Out[]) {
   w.hour += hours
+  if (w.hour >= 24) { w.hour -= 24; w.day += 1; out.push({ kind: 'warn', text: 'Midnight passes. You have not slept.' }); w.stamina = clamp(w.stamina - 15) }
   w.food = clamp(w.food - 3 * hours)
   if (w.food <= 0) { w.health = clamp(w.health - 4 * hours); out.push({ kind: 'warn', text: 'You are starving.' }) }
   if (w.health <= 0) {
@@ -110,7 +112,7 @@ function danger(w: World, r: () => number, mult: number, out: Out[]) {
   if (!d) return
   const night = w.hour >= NIGHT - 2 ? 1.6 : 1
   if (r() < d.chance * mult * night) {
-    const dodge = Math.min(0.6, w.stats[d.stat] * 0.04)
+    const dodge = Math.min(0.75, w.stats[d.stat] * 0.04 + ((w.inv.spear ?? 0) > 0 && d.stat === 'body' ? 0.2 : 0))
     const hurt = Math.round(d.hurt * (r() < dodge ? 0.3 : 1))
     w.health = clamp(w.health - hurt)
     out.push({ kind: 'warn', text: `${d.text} (−${hurt} health)` })
@@ -130,7 +132,7 @@ export function act(w0: World, id: ActionId, target?: RegionId): { w: World; out
     if (cost > 0 && w.stamina < cost) { out.push({ kind: 'warn', text: 'You are too tired. Rest, eat, or go home to sleep.' }); return true }
     return false
   }
-  if (id !== 'sleep' && id !== 'sleep-stone' && id !== 'eat' && id !== 'travel' && w.hour >= NIGHT && w.region !== 'village') {
+  if (!['sleep', 'sleep-stone', 'eat', 'travel', 'camp', 'rest'].includes(id) && w.hour >= NIGHT && w.region !== 'village') {
     out.push({ kind: 'warn', text: 'It is dark. Only a fool works out here at night. Go home.' })
     return { w: w0, out }
   }
@@ -138,8 +140,13 @@ export function act(w0: World, id: ActionId, target?: RegionId): { w: World; out
   switch (id) {
     case 'travel': {
       if (!target || target === w.region) return { w: w0, out }
+      if (!w.found.includes(target)) return { w: w0, out }
       const h = travelHours(w.region, target)
-      if (tired(h * 4)) return { w: w0, out }
+      if (w.stamina < h * 4) {
+        const hurt = Math.round((h * 4 - w.stamina) / 2)
+        w.health = clamp(w.health - hurt)
+        out.push({ kind: 'warn', text: `You are spent, and walk on anyway, stumbling. (−${hurt} health)` })
+      }
       w.stamina = clamp(w.stamina - h * 4)
       w.region = target
       out.push({ kind: 'narr', text: say(r, REGIONS[target].arrive) })
@@ -168,7 +175,7 @@ export function act(w0: World, id: ActionId, target?: RegionId): { w: World; out
     case 'gather': {
       if (tired(info!.stamina)) return { w: w0, out }
       w.stamina = clamp(w.stamina - info!.stamina)
-      const tries = 1 + (r() < 0.5 ? 1 : 0)
+      const tries = 1 + (r() < 0.5 ? 1 : 0) + ((w.inv.basket ?? 0) > 0 ? 1 : 0)
       for (let i = 0; i < tries; i++) {
         const y: Yield = pick(reg.gather, r)
         const lvl = skillLevel(w.skills[y.skill])
@@ -185,11 +192,12 @@ export function act(w0: World, id: ActionId, target?: RegionId): { w: World; out
       if (!table || tired(info!.stamina)) return { w: w0, out }
       w.stamina = clamp(w.stamina - info!.stamina)
       const skill: SkillId = id === 'hunt' ? 'hunting' : 'fishing'
-      const p = (id === 'hunt' ? 0.4 : 0.55) + 0.05 * skillLevel(w.skills[skill]) + 0.03 * (w.stats.body - 3)
+      const tool = id === 'hunt' ? (w.inv.spear ?? 0) > 0 : (w.inv.line ?? 0) > 0
+      const p = (id === 'hunt' ? 0.4 : 0.55) + (tool ? 0.2 : 0) + 0.05 * skillLevel(w.skills[skill]) + 0.03 * (w.stats.body - 3)
       if (r() < p) {
         const y = pick(table, r)
         give(w, y.item, y.min + Math.floor(r() * (y.max - y.min + 1)), out)
-        if (id === 'hunt' && r() < 0.5) give(w, 'hide', 1, out)
+        if (id === 'hunt' && r() < ((w.inv.knife ?? 0) > 0 ? 0.9 : 0.4)) give(w, 'hide', 1, out)
         out.push({ kind: 'narr', text: id === 'hunt' ? 'A clean kill. You carry it home on your shoulders.' : 'The line goes taut. Supper.' })
         train(w, skill, 6, out)
       } else {
@@ -220,16 +228,30 @@ export function act(w0: World, id: ActionId, target?: RegionId): { w: World; out
     }
     case 'rest': {
       w.stamina = clamp(w.stamina + 25)
-      out.push({ kind: 'narr', text: 'You sit by the fire for a while and let your legs stop aching.' })
+      out.push({ kind: 'narr', text: w.region === 'village' ? 'You sit by the fire for a while and let your legs stop aching.' : 'You sit with your back to a rock and let your legs stop aching, one ear open.' })
+      if (w.region !== 'village') danger(w, r, 0.5, out)
       pass(w, 2, out)
       break
     }
-    case 'sleep': {
+    case 'camp': {
+      out.push({ kind: 'narr', text: 'You scrape a hollow, pull your cloak over you, and sleep badly.' })
+      danger(w, r, 2, out)
       w.day += 1; w.hour = DAY_START
+      w.stamina = 70
+      w.food = clamp(w.food - 25)
+      if (w.food <= 0) w.health = clamp(w.health - 10)
+      out.push({ kind: 'event', text: `Day ${w.day}, ${season(w.day)}. Grey light and stiff bones.` })
+      if (w.health <= 0) pass(w, 0, out)
+      break
+    }
+    case 'sleep': {
+      if (w.hour >= DAY_START) w.day += 1
+      w.hour = DAY_START
       w.stamina = 100
       w.food = clamp(w.food - 20)
       w.health = clamp(w.health + (w.food > 20 ? 15 : -10))
       out.push({ kind: 'event', text: `Day ${w.day}, ${season(w.day)}. ${w.food > 20 ? 'You wake rested.' : 'You wake hungry and weak.'}` })
+      if (w.health <= 0) pass(w, 0, out)
       break
     }
     case 'sleep-stone': {
@@ -240,4 +262,17 @@ export function act(w0: World, id: ActionId, target?: RegionId): { w: World; out
   }
   w.log = [...w.log, out].slice(-40)
   return { w, out }
+}
+
+/** Coming back from the Hall: the night by the stone is over. Rested, hungrier. */
+export function wake(w0: World): World {
+  const w: World = structuredClone(w0)
+  if (w.hour >= DAY_START) w.day += 1
+  w.hour = DAY_START
+  w.stamina = 100
+  w.food = clamp(w.food - 20)
+  w.health = clamp(w.health + (w.food > 20 ? 10 : -5), 1)
+  w.region = 'village'
+  w.log = [...w.log, [{ kind: 'event' as const, text: `Day ${w.day}, ${season(w.day)}. You wake in the hollow by the stone with the Hall still ringing in your head.` }]].slice(-40)
+  return w
 }

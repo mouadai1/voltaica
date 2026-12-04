@@ -10,8 +10,11 @@ export type ItemId =
   | 'fish' | 'meat' | 'hide' | 'berries' | 'mushrooms'
   | 'amber' | 'driftwood' | 'salt' | 'shells' | 'brine' | 'peat' | 'sulphur'
   | 'lodestone' | 'copperore'
+  | 'whitesand' | 'saltwort' | 'plantash' | 'lime' | 'charcoal' | 'copper' | 'foil' | 'glassjar'
+  | 'cord' | 'knife' | 'spear' | 'line' | 'basket' | 'rawpot' | 'pot'
+  | 'versorium' | 'globe' | 'compass' | 'leyden'
 
-export interface ItemDef { id: ItemId; name: string; kind: 'food' | 'material' | 'curio'; food?: number; note: string }
+export interface ItemDef { id: ItemId; name: string; kind: 'food' | 'material' | 'curio' | 'tool' | 'apparatus'; food?: number; note: string }
 
 export interface Yield { item: ItemId; weight: number; min: number; max: number; skill: SkillId }
 
@@ -31,7 +34,7 @@ export interface RegionDef {
   explore: string[]
 }
 
-export type ActionId = 'explore' | 'gather' | 'hunt' | 'fish' | 'eat' | 'rest' | 'talk' | 'travel' | 'sleep-stone' | 'sleep'
+export type ActionId = 'explore' | 'gather' | 'hunt' | 'fish' | 'eat' | 'rest' | 'talk' | 'travel' | 'sleep-stone' | 'sleep' | 'camp'
 
 export interface Out { kind: 'narr' | 'gain' | 'loss' | 'warn' | 'event' | 'skill'; text: string }
 
@@ -51,4 +54,12 @@ export interface World {
   explores: Partial<Record<RegionId, number>>
   log: Out[][]          // recent action results, newest last
   flags: string[]
+  /** The lab journal: what was built, tried and measured, newest last. Optional for old saves. */
+  journal?: JournalEntry[]
+  /** Leyden jars built, with their measured values. */
+  jars?: JarSpec[]
 }
+
+export interface JournalEntry { day: number; title: string; text: string; numbers?: string; lesson?: string; kind: 'build' | 'experiment' | 'failure' | 'insight' }
+
+export interface JarSpec { area: number; thick: number; n: number; C: number; vmax: number; energy: number; quality: 'crude' | 'sound' | 'fine' }

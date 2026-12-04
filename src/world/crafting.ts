@@ -1,0 +1,324 @@
+import type { ItemId, JarSpec, JournalEntry, Out, SkillId, StatId, World } from './types'
+import { ITEMS } from './data'
+import { skillLevel } from './engine'
+
+/* Crafting, experiments and designed apparatus.
+
+   Three tiers, in the order the game introduces them:
+   - Recipes: survival craft anyone in the village could learn by watching.
+   - Shortcuts: things nobody in Kaelmar knows how to make. A chapter in the
+     Hall supplies the key — what it needs, what to look for — and the work
+     still has to be done by hand.
+   - Designs: apparatus whose behaviour depends on numbers you choose. The
+     physics is real; a wrong scale means a weak result, a broken part, or
+     an injury. */
+
+export interface Recipe {
+  id: string
+  name: string
+  gives: Partial<Record<ItemId, number>>
+  needs: Partial<Record<ItemId, number>>
+  /** Items used but not consumed. */
+  tools?: ItemId[]
+  /** A structure flag, e.g. 'kiln'. */
+  at?: 'kiln'
+  /** Builds a structure instead of an item. */
+  builds?: 'kiln'
+  skill: SkillId
+  min?: number
+  hours: number
+  stamina: number
+  /** Chapter (lesson) id that reveals this recipe. */
+  know?: string
+  /** What the Instructor said: the shortcut. */
+  key?: string
+  text: string
+}
+
+export const RECIPES: Recipe[] = [
+  { id: 'cord', name: 'Reed cord', gives: { cord: 2 }, needs: { reeds: 3 }, skill: 'woodwork', hours: 1, stamina: 4, text: 'You twist reed fibre into cord, the way the children do.' },
+  { id: 'knife', name: 'Flint knife', gives: { knife: 1 }, needs: { flint: 1, wood: 1, cord: 1 }, skill: 'woodwork', hours: 2, stamina: 8, text: 'You strike flakes from the flint until one comes away long and sharp, and bind it to a handle.' },
+  { id: 'spear', name: 'Spear', gives: { spear: 1 }, needs: { wood: 2, flint: 1, cord: 1 }, tools: ['knife'], skill: 'woodwork', min: 2, hours: 2, stamina: 10, text: 'A straight ash shaft, a flint point, bound tight. Brann looks it over and nods.' },
+  { id: 'line', name: 'Fishing line', gives: { line: 1 }, needs: { cord: 2, wood: 1 }, tools: ['knife'], skill: 'woodwork', hours: 1, stamina: 4, text: 'A rod, a line, a hook carved from bone.' },
+  { id: 'basket', name: 'Basket', gives: { basket: 1 }, needs: { reeds: 5, cord: 1 }, skill: 'woodwork', hours: 2, stamina: 6, text: 'Your first basket is lopsided. It holds.' },
+  { id: 'rawpot', name: 'Unfired pot', gives: { rawpot: 1 }, needs: { clay: 2 }, skill: 'pottery', hours: 1, stamina: 4, text: 'You coil and smooth the clay as Lira showed you.' },
+  { id: 'kiln', name: 'Kiln', gives: {}, builds: 'kiln', needs: { clay: 6, flatstone: 4, wood: 3 }, skill: 'pottery', min: 2, hours: 5, stamina: 30, text: 'A dome of clay over a stone floor, a fire mouth, a flue. When it dries, you have a fire that can reach temperatures no open hearth can.' },
+  { id: 'pot', name: 'Fire a pot', gives: { pot: 1 }, needs: { rawpot: 1, wood: 2 }, at: 'kiln', skill: 'pottery', hours: 4, stamina: 8, text: 'A long, hot firing. The pot comes out ringing when you tap it.' },
+  { id: 'charcoal', name: 'Charcoal', gives: { charcoal: 2 }, needs: { wood: 4 }, at: 'kiln', skill: 'pottery', hours: 6, stamina: 10, text: 'You bake the wood with the vents closed. What comes out is black, light, and burns with almost no smoke.' },
+
+  // Shortcuts — the Hall gives the key.
+  { id: 'versorium', name: 'Versorium', gives: { versorium: 1 }, needs: { reeds: 1, flint: 1 }, tools: ['knife'], skill: 'woodwork', hours: 1, stamina: 3, know: 'org-02',
+    key: 'A light needle, free to turn on a point. Gilbert made his of metal, but any light straw will do: it turns towards anything charged.',
+    text: 'A straw needle balanced on a flint point. The faintest breath turns it.' },
+  { id: 'globe', name: 'Sulphur globe', gives: { globe: 1 }, needs: { sulphur: 3, wood: 2, cord: 1 }, tools: ['pot'], at: 'kiln', skill: 'woodwork', min: 2, hours: 4, stamina: 14, know: 'org-03',
+    key: 'Guericke melted sulphur into a globe and turned it on an axle against his dry hand. Sulphur melts at a low heat; a fired pot is mould enough.',
+    text: 'The sulphur melts to a dark red syrup. You pour it into the pot around a green stick, let it set, and break the pot away. A yellow ball on an axle.' },
+  { id: 'lime', name: 'Burn lime', gives: { lime: 1 }, needs: { shells: 3, charcoal: 1 }, at: 'kiln', skill: 'pottery', hours: 5, stamina: 8, know: 'org-04',
+    key: 'Glass needs three things: sand, a flux, and a stabiliser. Shells, burned, give the third — lime.',
+    text: 'The shells go in pale and come out a crumbling white powder.' },
+  { id: 'plantash', name: 'Soda ash', gives: { plantash: 1 }, needs: { saltwort: 3, wood: 1 }, skill: 'foraging', hours: 2, stamina: 6, know: 'org-04',
+    key: 'The flux is soda. The glassmakers of old burned marsh plants and kept the ash.',
+    text: 'The saltwort burns slow and wet. You keep the grey ash.' },
+  { id: 'glassjar', name: 'Glass jar', gives: { glassjar: 1 }, needs: { whitesand: 2, plantash: 1, lime: 1, charcoal: 3 }, tools: ['pot'], at: 'kiln', skill: 'pottery', min: 3, hours: 8, stamina: 25, know: 'org-04',
+    key: 'Two parts clean sand, one of soda ash, one of lime, and the hottest charcoal fire your kiln can hold. Gather it on a stick while it glows.',
+    text: 'For hours nothing. Then the mix in the crucible slumps and glows like honey. You gather it, blow, turn — and set down a lopsided, greenish jar.' },
+  { id: 'copper', name: 'Smelt copper', gives: { copper: 1 }, needs: { copperore: 2, charcoal: 3 }, tools: ['pot'], at: 'kiln', skill: 'mining', min: 2, hours: 6, stamina: 25, know: 'org-04',
+    key: 'The green stone is copper joined to air and water. Bury it in charcoal and keep the fire roaring: the charcoal takes the oxygen and leaves the metal.',
+    text: 'You crush the green ore, bury it in charcoal in the crucible, and work the fire until your arms shake. In the slag at the bottom: beads of red metal.' },
+  { id: 'foil', name: 'Beat foil', gives: { foil: 2 }, needs: { copper: 1 }, tools: ['knife'], skill: 'mining', hours: 3, stamina: 15, know: 'org-04',
+    key: 'The jar needs a metal coat inside and out. Copper beaten thin will serve.',
+    text: 'Between two flat stones, hour after hour, the bead spreads into a sheet thin enough to see light through at the edges.' },
+  { id: 'compass', name: 'Floating compass', gives: { compass: 1 }, needs: { lodestone: 1, reeds: 1 }, tools: ['pot'], skill: 'woodwork', hours: 1, stamina: 3, know: 'em-01',
+    key: 'A lodestone free to turn will point the same way every time. Float it, and the water is the bearing.',
+    text: 'You set the lodestone on a little reed raft in a bowl of water. It swings, wobbles, and settles.' },
+]
+
+export const RECIPE_BY_ID = Object.fromEntries(RECIPES.map(r => [r.id, r])) as Record<string, Recipe>
+
+/** Where each raw material is found: the Instructor's "materials to look for". */
+export const SOURCE: Partial<Record<ItemId, string>> = {
+  reeds: 'river bend, salt marsh', flint: 'river bend, red hills', wood: 'old forest, the village', clay: 'river bend',
+  flatstone: 'river bend, the village', sulphur: 'salt marsh', shells: 'amber shore', saltwort: 'salt marsh',
+  whitesand: 'amber shore (the high dunes)', copperore: 'red hills', lodestone: 'red hills', amber: 'amber shore', hide: 'hunting in the old forest',
+}
+
+export type Readiness = { ok: true } | { ok: false; sealed?: string; missing: string[] }
+
+export function canCraft(w: World, r: Recipe, known: string[]): Readiness {
+  if (r.know && !known.includes(r.know)) return { ok: false, sealed: r.know, missing: [] }
+  const missing: string[] = []
+  if (r.builds && w.flags.includes(`built:${r.builds}`)) missing.push('already built')
+  if (r.at && !w.flags.includes(`built:${r.at}`)) missing.push(`a ${r.at}`)
+  if ((r.at || r.builds) && w.region !== 'village') missing.push('be in the village')
+  for (const t of r.tools ?? []) if (!(w.inv[t] ?? 0)) missing.push(ITEMS[t].name.toLowerCase())
+  for (const [k, n] of Object.entries(r.needs) as [ItemId, number][]) {
+    const have = w.inv[k] ?? 0
+    if (have < n) missing.push(`${n - have} more ${ITEMS[k].name.toLowerCase()}`)
+  }
+  if (r.min && skillLevel(w.skills[r.skill]) < r.min) missing.push(`${r.skill} ${r.min}`)
+  if (w.stamina < r.stamina) missing.push('rest first')
+  return missing.length ? { ok: false, missing } : { ok: true }
+}
+
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
+
+function note(w: World, e: Omit<JournalEntry, 'day'>) {
+  w.journal = [...(w.journal ?? []), { ...e, day: w.day }].slice(-80)
+}
+
+function trainSkill(w: World, skill: SkillId, xp: number, out: Out[]) {
+  const before = skillLevel(w.skills[skill])
+  w.skills[skill] += xp
+  const after = skillLevel(w.skills[skill])
+  if (after > before) out.push({ kind: 'skill', text: `${cap(skill)} rises to ${after}.` })
+}
+
+function bumpStat(w: World, s: StatId, out: Out[]) {
+  if (w.stats[s] < 20) { w.stats[s] += 1; out.push({ kind: 'skill', text: `${cap(s)} grows to ${w.stats[s]}.` }) }
+}
+
+/** Pass time without the action engine (no danger: you are at home). */
+function spend(w: World, hours: number, stamina: number) {
+  w.hour += hours
+  w.stamina = Math.max(0, w.stamina - stamina)
+  w.food = Math.max(0, w.food - 3 * hours)
+  if (w.hour >= 24) { w.day += 1; w.hour = w.hour - 24 }
+}
+
+export function craft(w0: World, id: string, known: string[]): { w: World; out: Out[] } {
+  const r = RECIPE_BY_ID[id]
+  const out: Out[] = []
+  if (!r) return { w: w0, out }
+  const ready = canCraft(w0, r, known)
+  if (!ready.ok) {
+    out.push({ kind: 'warn', text: ready.sealed ? 'You do not know how to make this yet.' : `You still need: ${ready.missing.join(', ')}.` })
+    return { w: w0, out }
+  }
+  const w: World = structuredClone(w0)
+  w.tick += 1
+  for (const [k, n] of Object.entries(r.needs) as [ItemId, number][]) { w.inv[k] = (w.inv[k] ?? 0) - n; out.push({ kind: 'loss', text: `−${n} ${ITEMS[k].name}` }) }
+  out.push({ kind: 'narr', text: r.text })
+  if (r.builds) {
+    w.flags.push(`built:${r.builds}`)
+    out.push({ kind: 'event', text: `Built: ${r.name}. New work is possible in the village.` })
+  }
+  for (const [k, n] of Object.entries(r.gives) as [ItemId, number][]) { w.inv[k] = (w.inv[k] ?? 0) + n; out.push({ kind: 'gain', text: `+${n} ${ITEMS[k].name}` }) }
+  trainSkill(w, r.skill, 4 + r.hours, out)
+  if (r.know) note(w, { kind: 'build', title: r.name, text: r.text, lesson: r.know })
+  if (w.stats.hands < 20 && (w.tick % Math.max(2, w.stats.hands)) === 0) bumpStat(w, 'hands', out)
+  spend(w, r.hours, r.stamina)
+  w.log = [...w.log, out].slice(-40)
+  return { w, out }
+}
+
+/* ── experiments: try something and see what happens ─────────────── */
+
+export interface Experiment {
+  id: string
+  name: string
+  needs: ItemId[]
+  /** The lesson whose understanding explains the result. Without it you see; with it you know. */
+  lesson: string
+  see: string
+  know: string
+  insight: string
+  xp: number
+}
+
+export const EXPERIMENTS: Experiment[] = [
+  { id: 'amber', name: 'Rub amber on hide, hold it over straw', needs: ['amber', 'hide', 'reeds'], lesson: 'org-02', xp: 25,
+    see: 'Chaff and shredded reed leap up to the amber and cling. After a while they drop off again. Tiv, watching, forgets to breathe.',
+    know: 'Rubbing moved charge between hide and amber; the amber is left with a surplus. The neutral straw is polarised by it — its near side pulled more strongly than its far side is pushed — so it is attracted even though it carries no net charge.',
+    insight: 'Rubbing separates charge; a charged body attracts even neutral things.' },
+  { id: 'versorium', name: 'Bring the rubbed amber near the versorium', needs: ['versorium', 'amber', 'hide'], lesson: 'org-02', xp: 30,
+    see: 'The straw needle swings round to follow the amber wherever you hold it. Rubbed flint does nothing you can see; rubbed sulphur, a great deal.',
+    know: 'This is Gilbert’s test. It sorts materials into those that hold a charge when rubbed (his “electrics”) and those that do not — the distinction later understood as insulators and conductors.',
+    insight: 'An instrument turns a vague effect into a yes/no you can record.' },
+  { id: 'globe', name: 'Spin the sulphur globe against a dry palm, in the dark', needs: ['globe'], lesson: 'org-03', xp: 35,
+    see: 'It crackles. Faint light runs over the sulphur where your hand touches it, and a feather held near it is thrown away again after touching.',
+    know: 'The globe is a continuous rubbing machine: charge separates as fast as you turn it. The feather is attracted, takes some charge on contact, and is then repelled — like charges repel.',
+    insight: 'A machine makes charge on demand; like charges repel.' },
+  { id: 'compass', name: 'Turn the compass bowl and watch the lodestone', needs: ['compass'], lesson: 'em-01', xp: 30,
+    see: 'However you turn the bowl, the raft swings back until the same end of the stone points to the cold quarter of the sky.',
+    know: 'The lodestone is a natural magnet, and the Earth is a great magnet too: the stone’s poles align with the Earth’s field. Gilbert’s *De Magnete* argued exactly this in 1600.',
+    insight: 'The Earth has a magnetic field; a free magnet aligns with it.' },
+]
+
+export function canTry(w: World, e: Experiment) {
+  return e.needs.every(k => (w.inv[k] ?? 0) > 0) && w.region === 'village'
+}
+
+export function tryExperiment(w0: World, id: string, known: string[]): { w: World; out: Out[]; first: boolean; understood: boolean } {
+  const e = EXPERIMENTS.find(x => x.id === id)
+  const out: Out[] = []
+  if (!e || !canTry(w0, e)) return { w: w0, out, first: false, understood: false }
+  const w: World = structuredClone(w0)
+  w.tick += 1
+  const understood = known.includes(e.lesson)
+  const first = !w.flags.includes(`tried:${e.id}`)
+  out.push({ kind: 'narr', text: e.see })
+  if (understood) {
+    out.push({ kind: 'event', text: e.know })
+    if (!w.flags.includes(`insight:${e.id}`)) {
+      w.flags.push(`insight:${e.id}`)
+      out.push({ kind: 'skill', text: `Insight: ${e.insight}` })
+      bumpStat(w, 'mind', out)
+      note(w, { kind: 'insight', title: e.name, text: `${e.see} ${e.know}`, lesson: e.lesson })
+    }
+  } else {
+    out.push({ kind: 'warn', text: 'You can see what happens. You cannot yet say why. Perhaps the Hall can.' })
+    if (first) note(w, { kind: 'experiment', title: e.name, text: e.see, lesson: e.lesson })
+  }
+  if (first) w.flags.push(`tried:${e.id}`)
+  spend(w, 1, 4)
+  w.log = [...w.log, out].slice(-40)
+  return { w, out, first, understood }
+}
+
+/* ── designs: the Leyden jar ──────────────────────────────────────── */
+
+/** Physical constants and the valley's materials, stated plainly in the UI. */
+export const JAR = {
+  eps0: 8.854e-12,
+  /** Relative permittivity of soda-lime glass, roughly 6–8. */
+  epsr: 7,
+  /** Your bubbly homemade glass fails at about 8 kV per millimetre. */
+  breakdown: 8e6,
+  /** What your sulphur globe reaches when Tiv cranks it hard. */
+  volts: 20e3,
+  /** One sheet of foil covers this much glass, each side. */
+  foilArea: 0.05,
+} as const
+
+export interface JarPlan { area: number; thick: number; n: number }
+
+export function jarPhysics(p: JarPlan) {
+  const C1 = (JAR.eps0 * JAR.epsr * p.area) / (p.thick / 1000)
+  const C = C1 * p.n
+  const field = JAR.volts / (p.thick / 1000)
+  const vmax = JAR.breakdown * (p.thick / 1000)
+  const energy = 0.5 * C * JAR.volts ** 2
+  return { C1, C, field, vmax, energy }
+}
+
+/** Foil sheets needed: inside and outside of every jar. */
+export const foilFor = (p: JarPlan) => p.n * 2 * Math.ceil(p.area / JAR.foilArea)
+
+export function jarNeeds(p: JarPlan): Partial<Record<ItemId, number>> {
+  return { glassjar: p.n, foil: foilFor(p) }
+}
+
+export interface JarResult { w: World; out: Out[]; outcome: 'punctured' | 'weak' | 'sound' | 'dangerous'; predictedWell: boolean }
+
+/**
+ * Build and charge the battery. The physics decides:
+ * - E-field above breakdown: the glass punctures. Jars and foil are lost; a spark burns you.
+ * - Within 15 % of breakdown: it holds, but the weakest jar is marked crude.
+ * - Stored energy under 0.05 J: it works, but the spark is a tick.
+ * - Above 5 J: the discharge goes through you. Injury, scaled with energy.
+ * Predictions within 10 % earn Mind and the Instructor's regard; they do not change the physics.
+ */
+export function buildJars(w0: World, p: JarPlan, predicted: { C: number; energy: number } | null): JarResult {
+  const out: Out[] = []
+  const need = jarNeeds(p)
+  for (const [k, n] of Object.entries(need) as [ItemId, number][]) {
+    if ((w0.inv[k] ?? 0) < n) {
+      out.push({ kind: 'warn', text: `You need ${n} ${ITEMS[k].name.toLowerCase()} for this plan.` })
+      return { w: w0, out, outcome: 'weak', predictedWell: false }
+    }
+  }
+  if (w0.region !== 'village' || !(w0.inv.globe ?? 0)) {
+    out.push({ kind: 'warn', text: 'You need the sulphur globe to charge it, and the workshop in the village.' })
+    return { w: w0, out, outcome: 'weak', predictedWell: false }
+  }
+  const w: World = structuredClone(w0)
+  w.tick += 1
+  for (const [k, n] of Object.entries(need) as [ItemId, number][]) w.inv[k] = (w.inv[k] ?? 0) - n
+  const ph = jarPhysics(p)
+  const nums = `A = ${(p.area * 1e4).toFixed(0)} cm², d = ${p.thick} mm, ${p.n} jar${p.n > 1 ? 's' : ''} · C = ${(ph.C * 1e9).toFixed(2)} nF · E-field ${(ph.field / 1e6).toFixed(1)} MV/m (glass fails ≈ ${(JAR.breakdown / 1e6).toFixed(0)}) · W = ½CV² = ${ph.energy.toFixed(ph.energy < 1 ? 3 : 1)} J at ${JAR.volts / 1000} kV`
+
+  let predictedWell = false
+  if (predicted) {
+    const eC = Math.abs(predicted.C - ph.C * 1e9) / (ph.C * 1e9)
+    const eW = Math.abs(predicted.energy - ph.energy) / ph.energy
+    predictedWell = eC <= 0.1 && eW <= 0.1
+    out.push(predictedWell
+      ? { kind: 'skill', text: `Your numbers held: you predicted ${predicted.C} nF and ${predicted.energy} J. Measured as planned.` }
+      : { kind: 'warn', text: `Your plan said ${predicted.C} nF and ${predicted.energy} J. The jar disagrees (${(ph.C * 1e9).toFixed(2)} nF, ${ph.energy.toFixed(ph.energy < 1 ? 3 : 2)} J). Check the units: mm to m, cm² to m².` })
+    if (predictedWell) bumpStat(w, 'mind', out)
+  }
+
+  let outcome: JarResult['outcome']
+  if (ph.field > JAR.breakdown) {
+    outcome = 'punctured'
+    const hurt = 8
+    w.health = Math.max(1, w.health - hurt)
+    out.push({ kind: 'warn', text: `Tiv cranks the globe. A crack like a stick breaking — a spark has punched straight through the glass wall, leaving a pinhole and a smell of hot metal. The field across ${p.thick} mm was ${(ph.field / 1e6).toFixed(1)} MV/m; your glass gives way near ${(JAR.breakdown / 1e6).toFixed(0)}. The jar${p.n > 1 ? 's are' : ' is'} ruined. (−${hurt} health)` })
+    note(w, { kind: 'failure', title: 'Leyden jar — punctured', text: 'The glass was too thin for the voltage. A thicker wall lowers the field; it also lowers the capacitance.', numbers: nums, lesson: 'phys-08' })
+  } else {
+    const margin = ph.field / JAR.breakdown
+    const quality: JarSpec['quality'] = margin > 0.85 ? 'crude' : ph.energy >= 0.05 ? 'fine' : 'sound'
+    w.inv.leyden = (w.inv.leyden ?? 0) + 1
+    w.jars = [...(w.jars ?? []), { area: p.area, thick: p.thick, n: p.n, C: ph.C, vmax: ph.vmax, energy: ph.energy, quality }]
+    out.push({ kind: 'gain', text: `+1 Leyden ${p.n > 1 ? `battery (${p.n} jars)` : 'jar'} — ${quality}` })
+    if (margin > 0.85) out.push({ kind: 'warn', text: `It holds, just. The glass is working at ${(margin * 100).toFixed(0)} % of what it can take; one bad bubble and it will go.` })
+    if (ph.energy < 0.05) {
+      outcome = 'weak'
+      out.push({ kind: 'narr', text: `You touch the knob. A tick, a pinprick of light. It works — ${(ph.energy * 1000).toFixed(1)} mJ is all it holds. More foil area, or thinner glass, would store more.` })
+    } else if (ph.energy <= 5) {
+      outcome = 'sound'
+      out.push({ kind: 'narr', text: `You touch the knob and the outer foil together. A fat blue spark, a crack, and a blow up both arms to the elbows — ${ph.energy.toFixed(2)} J, all at once. Tiv drops the crank and stares at you.` })
+    } else {
+      outcome = 'dangerous'
+      const hurt = Math.min(70, Math.round(15 + 6 * ph.energy))
+      w.health = Math.max(1, w.health - hurt)
+      out.push({ kind: 'warn', text: `You close the circuit with your hands. ${ph.energy.toFixed(1)} J goes through your chest. You wake on the floor with Lira shouting your name and both arms numb. A charge this size can stop a heart. (−${hurt} health)` })
+      out.push({ kind: 'event', text: 'Never discharge a battery this size through yourself. Use a discharging rod with a dry wooden handle.' })
+    }
+    note(w, { kind: outcome === 'dangerous' ? 'failure' : 'build', title: `Leyden ${p.n > 1 ? 'battery' : 'jar'} — ${outcome}`, text: outcome === 'dangerous' ? 'It worked too well. Stored energy grows with capacitance and with the square of voltage.' : 'Glass between two foils: the first capacitor.', numbers: nums, lesson: 'phys-08' })
+    trainSkill(w, 'pottery', 10, out)
+  }
+  spend(w, 3, 15)
+  w.log = [...w.log, out].slice(-40)
+  return { w, out, outcome, predictedWell }
+}

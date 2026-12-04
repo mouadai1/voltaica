@@ -37,6 +37,18 @@ export function SchoolPage() {
         </div>
       </header>
 
+      {sc.prologue && (
+        <section className="prologue" style={{ ['--sc' as string]: sc.colour }}>
+          <span className="eyebrow">Chapter {sc.numeral}</span>
+          <p>{sc.prologue}</p>
+          {sc.charge && (
+            <div className="charge">
+              <strong>By the end of this chapter:</strong> {sc.charge}
+            </div>
+          )}
+        </section>
+      )}
+
       <ol className="ladder">
         {ls.map(l => {
           const open = isUnlocked(store, l)
@@ -45,7 +57,7 @@ export function SchoolPage() {
           const st = lessonState(store, l.id)
           const blocked = blockedBy(store, l)
           return (
-            <li key={l.id} className={`rung ${done ? 'rung-done' : open ? '' : 'rung-lock'}`}>
+            <li key={l.id} className={`rung reveal ${done ? 'rung-done' : open ? '' : 'rung-lock'}`}>
               <Link to={`/lesson/${l.id}`} className="rung-link">
                 <span className="rung-n mono" style={{ color: done ? 'var(--flux)' : open ? sc.colour : 'var(--ink-4)' }}>
                   {done ? <Glyph name="check" size={13} /> : open ? String(l.order).padStart(2, '0') : <Glyph name="lock" size={12} />}

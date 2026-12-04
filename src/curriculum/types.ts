@@ -39,6 +39,9 @@ export const STAGE_META: Record<Stage, { label: string; question: string; tone: 
   limitations:  { label: 'The limitations',    question: 'What can go wrong, and what constrains us?', tone: 'var(--fault)' },
 }
 
+/** Identifier of a trial (a playable challenge) in components/trials. */
+export type TrialId = 'circuit-forge' | 'fault-hunt' | 'workbench-1800'
+
 /** Identifier of a simulation component registered in components/sims. */
 export type SimId =
   | 'ohm-lab'
@@ -71,6 +74,10 @@ export type Block =
   | { kind: 'table'; caption?: string; head: string[]; rows: string[][] }
   /** A labelled figure drawn in SVG by a registered figure component. */
   | { kind: 'figure'; figure: string; caption: string }
+  /** In-world narration: the voice that carries the campaign between lessons. */
+  | { kind: 'story'; text: string; voice?: string }
+  /** A playable challenge that uses what the lesson just taught. */
+  | { kind: 'trial'; trial: TrialId; note?: string }
 
 /** A section groups blocks under one pedagogy stage. */
 export interface Section { stage: Stage; title?: string; blocks: Block[] }
@@ -122,6 +129,8 @@ export interface Lesson {
   problems?: Problem[]
   /** Year or range the idea belongs to, for the historical timeline. */
   era?: string
+  /** One or two lines of in-world framing shown before the lesson opens. */
+  story?: string
 }
 
 export type SchoolId =
@@ -139,6 +148,10 @@ export interface School {
   icon: string
   /** Schools that should be substantially done first. */
   after: SchoolId[]
+  /** Chapter opening: the campaign framing for this school. */
+  prologue?: string
+  /** What you are able to do once the chapter is finished. */
+  charge?: string
 }
 
 export interface Rank {

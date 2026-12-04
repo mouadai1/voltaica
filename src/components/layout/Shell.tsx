@@ -5,6 +5,7 @@ import { useProgress } from '../../engine/store'
 import { schoolStats } from '../../engine/analytics'
 import { Palette } from './Palette'
 import { Bolt, Glyph } from '../ui/Glyph'
+import { Celebrate, useReveal } from '../ui/Celebrate'
 
 export function Shell() {
   const { store } = useProgress()
@@ -15,6 +16,7 @@ export function Shell() {
   const loc = useLocation()
 
   useEffect(() => { setOpen(false) }, [loc.pathname])
+  useReveal(loc.pathname)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -54,6 +56,7 @@ export function Shell() {
           <NavLink to="/tree" className="nav-item"><Glyph name="tree" /> Knowledge tree</NavLink>
           <NavLink to="/history" className="nav-item"><Glyph name="clock" /> Historical journey</NavLink>
           <NavLink to="/mathematics" className="nav-item"><Glyph name="sigma" /> Mathematics track</NavLink>
+          <NavLink to="/trials" className="nav-item"><Glyph name="sword" /> Trials</NavLink>
           <NavLink to="/missions" className="nav-item"><Glyph name="flag" /> Engineering missions</NavLink>
         </nav>
 
@@ -103,11 +106,12 @@ export function Shell() {
           </div>
         </header>
 
-        <main className="content">
+        <main className="content" key={loc.pathname}>
           <Outlet />
         </main>
       </div>
 
+      <Celebrate />
       {open && <div className="scrim" onClick={() => setOpen(false)} />}
       {palette && <Palette onClose={() => setPalette(false)} />}
     </div>

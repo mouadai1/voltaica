@@ -7,6 +7,7 @@ import { LessonPage } from './pages/LessonPage'
 import { Timeline } from './pages/Timeline'
 import { MathsTrack } from './pages/MathsTrack'
 import { Missions } from './pages/Missions'
+import { Trials } from './pages/Trials'
 import { About } from './pages/About'
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/tree" element={<KnowledgeTree />} />
         <Route path="/history" element={<Timeline />} />
         <Route path="/mathematics" element={<MathsTrack />} />
+        <Route path="/trials" element={<Trials />} />
         <Route path="/missions" element={<Missions />} />
         <Route path="/about" element={<About />} />
         <Route path="/school/:id" element={<SchoolPage />} />

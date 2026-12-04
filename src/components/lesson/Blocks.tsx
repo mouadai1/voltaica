@@ -4,6 +4,7 @@ import { Markup } from '../../lib/Markup'
 import { Tex } from '../../lib/Tex'
 import { SimFrame } from '../sims/SimFrame'
 import { Figure } from './Figures'
+import { TrialFrame } from '../trials/TrialFrame'
 
 const TONE: Record<Tone, { label: string; colour: string; glyph: string }> = {
   intuition: { label: 'Intuition',  colour: 'var(--cyan)',   glyph: '◈' },
@@ -86,6 +87,17 @@ export function BlockView({ block }: { block: Block }) {
 
     case 'figure':
       return <Figure name={block.figure} caption={block.caption} />
+
+    case 'story':
+      return (
+        <aside className="story">
+          <span className="story-voice eyebrow">{block.voice ?? 'The bench'}</span>
+          <Markup text={block.text} className="story-body" />
+        </aside>
+      )
+
+    case 'trial':
+      return <TrialFrame id={block.trial} note={block.note} compact />
   }
 }
 

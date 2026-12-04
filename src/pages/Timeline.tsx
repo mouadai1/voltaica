@@ -19,7 +19,7 @@ export function Timeline() {
 
       <ol className="tl">
         {TIMELINE.map((e, i) => (
-          <li key={i} className="tl-item">
+          <li key={i} className="tl-item reveal">
             <div className="tl-year mono">{e.year}</div>
             <div className="tl-body">
               <h3>{e.title}</h3>

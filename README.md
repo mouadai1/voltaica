@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 11 schools · 5 interactive instruments · full prerequisite graph · progression that is earned, not clicked
+120 mapped lessons · 11 schools · 5 instruments · 3 playable trials · full prerequisite graph · progression that is earned, not clicked
 
 </div>
 
@@ -64,6 +64,28 @@ Simulations are computed from first principles, not animated illustrations. Wher
 | **Ohm's law bench** | Carrier drift animated at a rate set by the current; live I–V characteristic |
 | **First-order transient bench** | RC and RL side by side, with a measurement cursor and the time constant marked |
 | **Induction lab** | Flux from an on-axis dipole model; EMF from its numerical derivative — a still magnet gives exactly zero |
+
+## Trials
+
+A trial is not a quiz. There is no multiple choice and nothing to recognise: you are put in a situation and have to act in it, using what the lessons taught. Each is gated on mastery of the lessons it depends on, pays XP per stage, and explains what went wrong rather than marking it wrong.
+
+| Trial | School | What you actually do |
+|---|---|---|
+| **The Workbench of 1800** | 0 · Origins | Six objectives in the order history met them — detect charge, store it, make it last, do chemistry with it, link it to magnetism, run it backwards. Choose apparatus from a period inventory; wrong choices are explained, usually with the name of someone who tried exactly that. |
+| **The Circuit Forge** | II · Circuits | Four contracts, each a specification rather than a question. Pick real E12 components and meet the target within tolerance, inside every part's rating, across the supply range you are given. A design that hits the number and cooks a resistor is rejected. |
+| **Fault Hunt** | VII · Power systems | A radial feeder with a fault and a limited number of probes. Commit to a diagnosis — what and where. The skill being tested is choosing the measurement that separates the hypotheses, not taking measurements. |
+
+The fifth call-out in Fault Hunt is the one the first four exist to set up: low end-of-feeder voltage with two possible causes, two probes, and only the *current* can tell them apart.
+
+## The campaign layer
+
+The curriculum is framed as an expedition rather than a syllabus, without becoming a cartoon.
+
+- **Chapter prologues** open each school with what is at stake and what you will be able to do by the end.
+- **In-world framing** on lessons that carry a story — a line of narration before the material begins.
+- **Page transitions and scroll reveals**, so moving through the curriculum feels like moving rather than loading.
+- **XP toasts** when work is recorded, and a held **rank-up moment** when a threshold is crossed.
+- **Trials embedded at the point of need**, at the end of the lesson whose material they test.
 
 ## Progression
 

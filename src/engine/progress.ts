@@ -29,18 +29,26 @@ export interface LessonState {
   lastSeen?: number
 }
 
+export interface TrialState {
+  /** Highest stage cleared, 1-based. 0 means attempted but never cleared. */
+  stage: number
+  attempts: number
+  clearedAt?: number
+}
+
 export interface Store {
   version: 1
   xp: number
   lessons: Record<string, LessonState>
   projects: Record<string, { submittedAt: number; notes?: string }>
+  trials: Record<string, TrialState>
   sims: string[]
   streak: { lastDay?: string; days: number }
   log: { t: number; xp: number; why: string }[]
 }
 
 export const EMPTY: Store = {
-  version: 1, xp: 0, lessons: {}, projects: {}, sims: [],
+  version: 1, xp: 0, lessons: {}, projects: {}, trials: {}, sims: [],
   streak: { days: 0 }, log: [],
 }
 
@@ -179,6 +187,34 @@ export function solveProblem(l: Lesson, problemId: string, level: number): Patch
       touchStreak,
     )(s)
   }
+}
+
+/** Record progress through a trial. Stages pay once, on first clear. */
+export function clearTrialStage(
+  id: string, title: string, stage: number, total: number, xpPerStage: number,
+): Patch {
+  return s => {
+    const prev = s.trials[id] ?? { stage: 0, attempts: 0 }
+    if (stage <= prev.stage) {
+      return { ...s, trials: { ...s.trials, [id]: { ...prev, attempts: prev.attempts + 1 } } }
+    }
+    const next: TrialState = {
+      stage, attempts: prev.attempts + 1,
+      clearedAt: stage >= total ? (prev.clearedAt ?? Date.now()) : prev.clearedAt,
+    }
+    const gained = (stage - prev.stage) * xpPerStage
+    return pipe(
+      st => ({ ...st, trials: { ...st.trials, [id]: next } }),
+      award(gained, stage >= total
+        ? `Completed the trial \u201c${title}\u201d`
+        : `Cleared stage ${stage} of \u201c${title}\u201d`),
+      touchStreak,
+    )(s)
+  }
+}
+
+export function trialState(s: Store, id: string): TrialState {
+  return s.trials[id] ?? { stage: 0, attempts: 0 }
 }
 
 export function useSim(id: string): Patch {

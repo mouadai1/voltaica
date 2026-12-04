@@ -58,7 +58,7 @@ export function Dashboard() {
               const st = lessonState(store, l.id)
               const started = st.stages.length > 0
               return (
-                <Link key={l.id} to={`/lesson/${l.id}`} className="lcard" style={{ ['--sc' as string]: sc.colour }}>
+                <Link key={l.id} to={`/lesson/${l.id}`} className="lcard reveal" style={{ ['--sc' as string]: sc.colour }}>
                   <div className="row gap-2">
                     <span className="mono tiny" style={{ color: sc.colour }}>{sc.numeral}·{l.order}</span>
                     {started && <span className="chip tiny">resume</span>}
@@ -107,7 +107,7 @@ export function Dashboard() {
             const st = stats.find(x => x.id === s.id)!
             const pct = (st.mastered / st.total) * 100
             return (
-              <Link key={s.id} to={`/school/${s.id}`} className="scard" style={{ ['--sc' as string]: s.colour }}>
+              <Link key={s.id} to={`/school/${s.id}`} className="scard reveal" style={{ ['--sc' as string]: s.colour }}>
                 <div className="row gap-2">
                   <span className="scard-num mono">{s.numeral}</span>
                   <span className="grow">

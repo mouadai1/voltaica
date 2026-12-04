@@ -74,6 +74,13 @@ export function LessonPage() {
         </div>
       </header>
 
+      {lesson.story && (
+        <aside className="story" style={{ marginTop: '1.3rem' }}>
+          <span className="story-voice eyebrow">The bench</span>
+          <div className="story-body"><p>{lesson.story}</p></div>
+        </aside>
+      )}
+
       {!!blocked.length && (
         <div className="notice notice-lock">
           <Glyph name="lock" />
@@ -142,7 +149,7 @@ export function LessonPage() {
             const meta = STAGE_META[section.stage]
             return (
               <section key={i} id={`stage-${i}`} data-idx={i}
-                ref={el => { refs.current[i] = el }} className="stage">
+                ref={el => { refs.current[i] = el }} className="stage reveal">
                 <header className="stage-head" style={{ ['--tone' as string]: meta.tone }}>
                   <span className="stage-n mono">{String(i + 1).padStart(2, '0')}</span>
                   <div>
@@ -168,7 +175,7 @@ export function LessonPage() {
           <span className="eyebrow">Mastering this opens</span>
           <div className="unlock-grid">
             {unlocks.map(u => (
-              <Link key={u.id} to={`/lesson/${u.id}`} className="unlock-card">
+              <Link key={u.id} to={`/lesson/${u.id}`} className="unlock-card reveal">
                 <span className="mono tiny" style={{ color: SCHOOL_BY_ID[u.school].colour }}>
                   {SCHOOL_BY_ID[u.school].numeral}
                 </span>

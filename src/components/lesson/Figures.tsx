@@ -84,6 +84,65 @@ const FIGURES: Record<string, () => ReactNode> = {
     </svg>
   ),
 
+
+  'oersted-needle': () => (
+    <svg viewBox="0 0 400 180" className="fig-svg" role="img"
+      aria-label="A compass needle beside a current-carrying wire, deflecting perpendicular to it">
+      <line x1="40" y1="60" x2="360" y2="60" stroke="#8c9ab5" strokeWidth="4" />
+      <path d="M 300 60 l -14 -5 v 10 z" fill="#38bdf8" />
+      <text x="200" y="44" className="fig-t fig-a" textAnchor="middle">current I</text>
+      {[120, 200, 280].map(cx => (
+        <g key={cx}>
+          <ellipse cx={cx} cy="60" rx="34" ry="13" fill="none" stroke="#818cf8" strokeWidth="1.2" opacity=".55" />
+          <ellipse cx={cx} cy="60" rx="52" ry="20" fill="none" stroke="#818cf8" strokeWidth="1" opacity=".3" />
+        </g>
+      ))}
+      <text x="60" y="96" className="fig-t" fill="#818cf8">field circles the wire</text>
+      <g transform="translate(200 128)">
+        <circle r="22" fill="#0b1322" stroke="#36486b" strokeWidth="1.5" />
+        <path d="M -17 0 L 0 -5 L 17 0 L 0 5 Z" fill="#ef5f5f" stroke="#0b1020" strokeWidth=".8" />
+        <circle r="2.5" fill="#9fb4d8" />
+        <text x="0" y="40" className="fig-t" textAnchor="middle">needle sets itself across the wire</text>
+      </g>
+      <text x="200" y="176" className="fig-t fig-dim" textAnchor="middle">
+        looking for an attraction along the line between them finds nothing \u2014 which is why it took twenty years
+      </text>
+    </svg>
+  ),
+
+  'faraday-disc': () => (
+    <svg viewBox="0 0 400 200" className="fig-svg" role="img"
+      aria-label="A copper disc rotating between magnet poles, with contacts at the axle and the rim">
+      <rect x="150" y="18" width="100" height="26" rx="3" fill="#2b4a8f" stroke="#5b76b5" />
+      <text x="200" y="36" className="fig-t fig-c" textAnchor="middle">N</text>
+      <rect x="150" y="152" width="100" height="26" rx="3" fill="#8f2b4a" stroke="#b55b76" />
+      <text x="200" y="170" className="fig-t fig-c" textAnchor="middle">S</text>
+      {[60, 98].map(y => (
+        <path key={y} d={`M 170 ${y} v 12`} stroke="#818cf8" strokeWidth="1.5" markerEnd="url(#fd)" />
+      ))}
+      {[60, 98].map(y => (
+        <path key={`b${y}`} d={`M 230 ${y} v 12`} stroke="#818cf8" strokeWidth="1.5" markerEnd="url(#fd)" />
+      ))}
+      <defs>
+        <marker id="fd" markerWidth="7" markerHeight="7" refX="3.5" refY="6" orient="auto">
+          <path d="M0 0 L7 0 L3.5 7 z" fill="#818cf8" />
+        </marker>
+      </defs>
+      <ellipse cx="200" cy="98" rx="62" ry="58" fill="#1a1008" stroke="#c2703c" strokeWidth="2.5" />
+      <ellipse cx="200" cy="98" rx="62" ry="58" fill="none" stroke="#e0996a" strokeWidth="1" opacity=".6" />
+      <circle cx="200" cy="98" r="7" fill="#9fb4d8" />
+      <path d="M 200 98 L 262 98" stroke="#67e8f9" strokeWidth="2" strokeDasharray="4 3" />
+      <text x="232" y="92" className="fig-t fig-a" textAnchor="middle">EMF</text>
+      <path d="M 200 98 H 120 V 196 H 300 V 98 H 262" fill="none" stroke="#223049" strokeWidth="2" />
+      <circle cx="300" cy="150" r="14" fill="#0b1322" stroke="#36486b" strokeWidth="1.5" />
+      <text x="300" y="155" className="fig-t fig-a" textAnchor="middle">G</text>
+      <text x="92" y="92" className="fig-t" fill="#aebad2">axle</text>
+      <text x="262" y="118" className="fig-t" fill="#aebad2">rim brush</text>
+      <path d="M 148 54 a 70 70 0 0 1 36 -14" fill="none" stroke="#7b8aa6" strokeWidth="1.4" markerEnd="url(#fd)" />
+      <text x="124" y="48" className="fig-t fig-dim">\u03c9</text>
+    </svg>
+  ),
+
   'ohmic-vs-nonohmic': () => (
     <svg viewBox="0 0 400 190" className="fig-svg" role="img"
       aria-label="Current-voltage characteristics: a straight line for a resistor, a curve for a diode, and an S-shape for a filament lamp">

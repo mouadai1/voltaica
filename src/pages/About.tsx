@@ -35,6 +35,8 @@ export function About() {
           <li>A lesson is mastered when all ten pedagogy stages present in it have been read <em>and</em> its check is passed at 80 % or better.</li>
           <li>A lesson unlocks when every one of its prerequisites is mastered. Locked lessons stay readable, because hiding the map is not the same as teaching the material.</li>
           <li>Weaknesses are only reported when they have been demonstrated. The dashboard will not guess at what you do not know.</li>
+          <li>Trials are gated on mastery of the lessons they test, and pay XP per stage cleared. A wrong attempt costs nothing but is explained rather than simply marked wrong.</li>
+          <li>A prerequisite that has not been written yet cannot gate anything, and becomes a real gate the moment it is written.</li>
         </ul>
         <h3>Scale</h3>
         <ul className="mk-list">

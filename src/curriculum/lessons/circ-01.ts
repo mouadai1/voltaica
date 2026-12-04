@@ -178,6 +178,7 @@ So Ohm's law is a statement about **friction-like, scattering-limited transport*
 **Aluminium versus copper is a real engineering trade.** Aluminium has about 1.6 times the resistivity of copper, so an aluminium conductor needs roughly 1.6 times the cross-section for the same resistance — but it is about a third of the density, so the same resistance weighs about half as much. Overhead lines are therefore aluminium, almost universally; building wiring is usually copper, because aluminium creeps under terminal pressure and forms an insulating oxide, which brings you straight back to contact resistance.
 
 **At high frequency, geometry changes.** Skin effect confines current to a surface layer, so the effective cross-section shrinks and the AC resistance exceeds the DC value. The local form $\\vec{J} = \\sigma\\vec{E}$ still holds everywhere; what fails is the assumption of uniform current density that produced $R = \\rho L / A$. This is treated properly in [[em-09|magnetic materials and core loss]] and matters for every busbar, transformer winding and switching converter.` },
+        { kind: 'trial', trial: 'circuit-forge', note: 'Four contracts. Each gives you a specification rather than a question \u2014 meet the target, stay inside every component\u2019s rating, and survive the supply range you are given.' },
       ],
     },
     {

@@ -98,6 +98,102 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "A national grid has thousands of buses. A chip has millions of transistors. Nobody reduces those by inspection. What is needed is a procedure so mechanical that a machine can follow it — and so reliable that the machine is never wrong about the topology."
  },
+ "circ-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A planar circuit has 5 nodes and 7 branches. How many mesh currents does mesh analysis need?",
+   "With all mesh currents chosen clockwise, what current flows in a branch shared by meshes 1 and 2?",
+   "Which law does mesh analysis satisfy automatically, without writing equations for it?",
+   "A circuit has 8 nodes, 10 branches and three voltage sources, one connected to the reference. Which method needs fewer unknowns?",
+   "In a three-wire DC (or single-phase split) system with unequal loads on the two halves, what current does the neutral carry?"
+  ],
+  "story": "Nodal analysis asks: what is the voltage at every junction? There is a mirror-image question — what current circulates round every window of the drawing? Maxwell asked it in 1873, and for some circuits it is the faster road."
+ },
+ "circ-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "In a linear circuit, source A alone produces 3.0 V across a load, and source B alone produces −1.2 V across the same load. What is the load voltage with both acting?",
+   "When applying superposition, how is an independent current source switched off?",
+   "Two sources each alone deliver 10 W to a resistor. With both acting in phase, the resistor dissipates:",
+   "Why can superposition not be applied directly to a circuit containing a diode carrying a large current?",
+   "A current contains 100 A at 50 Hz and 30 A at 250 Hz (both RMS). What is its total RMS value?"
+  ],
+  "story": "A circuit with five sources is five easy problems added together — if, and only if, the circuit is linear. Learn what that \"if\" buys, and learn to notice the moment it stops being true, because nature is full of circuits where it does."
+ },
+ "circ-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A source has an open-circuit voltage of 12.6 V and delivers 12.0 V to a $2.0\\ \\Omega$ load. What is its internal (Thévenin) resistance, in ohms?",
+   "How do you find the Thévenin resistance of a network containing only independent sources and resistors?",
+   "A Thévenin equivalent of 10 V behind 5 Ω is converted to a Norton equivalent. What is it?",
+   "A network’s Thévenin equivalent with no load connected dissipates no power. Does that mean the original network dissipates none either?",
+   "Why does a fault on a microgrid fed mainly by inverters produce much less current than a Thévenin calculation from the inverters’ normal output impedance suggests?"
+  ],
+  "story": "A national grid, seen from the socket in your wall, behaves almost exactly like one ideal source behind one small impedance. So does a battery, a sensor, an amplifier output, a solar array at a given irradiance. Collapsing a whole network into two numbers is the most used idea in electrical engineering."
+ },
+ "circ-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A source has $V_{\\text{th}} = 24$ V and $R_{\\text{th}} = 2\\ \\Omega$. What is the maximum power it can deliver to a resistive load?",
+   "What is the efficiency of power transfer when the load is matched to the source resistance?",
+   "Why are power grids designed so that network resistance is much smaller than load resistance, rather than matched?",
+   "For an AC source with impedance $10 + j5\\ \\Omega$, what load impedance receives maximum average power?",
+   "Why must a solar inverter track the maximum power point continuously rather than set a fixed load once?"
+  ],
+  "story": "Every source has a load that extracts the most power from it. Radio engineers chase that load relentlessly. Power engineers avoid it at all costs. Both are right, and understanding why is the difference between a technician and an engineer."
+ },
  "circ-09": {
   "stages": [
    "history",

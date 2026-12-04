@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **26 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **30 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -61,7 +61,7 @@ Where electricity actually comes from. Matter and electrons, the nature of charg
 
 ### School II — Circuit Theory
 
-*The engineer’s algebra* · 16 lessons, 5 written · ~15 h
+*The engineer’s algebra* · 16 lessons, 9 written · ~15 h
 
 Field theory compressed into a usable language. Ohm and Kirchhoff, systematic nodal and mesh analysis, equivalent sources, transients in RC, RL and RLC networks, then the whole of AC analysis through phasors and three-phase power.
 
@@ -71,10 +71,10 @@ Field theory compressed into a usable language. Ohm and Kirchhoff, systematic no
 | 2 | ✅ | **Kirchhoff’s laws** — Charge conservation at a node and energy conservation around a loop — the two statements every circuit obeys. | circ-01 | 50 |
 | 3 | ✅ | **Series and parallel networks** — Reduction, dividers, and the reflex of recognising topology before reaching for algebra. | circ-02 | 45 |
 | 4 | ✅ | **Nodal analysis** — A mechanical procedure that solves any network, and the matrix form every simulator uses internally. | circ-03 | 60 |
-| 5 | · | **Mesh analysis** — The dual method, and how to choose between the two by counting unknowns. | circ-03 | 50 |
-| 6 | · | **Superposition and linearity** — What linearity buys you, and the moment it stops being true. | circ-04 | 40 |
-| 7 | · | **Thévenin and Norton equivalents** — Collapsing any network seen from two terminals into a source and one impedance. | circ-06 | 55 |
-| 8 | · | **Maximum power transfer and matching** — When to match a source and when matching is exactly the wrong objective. | circ-07 | 35 |
+| 5 | ✅ | **Mesh analysis** — The dual method, and how to choose between the two by counting unknowns. | circ-03 | 50 |
+| 6 | ✅ | **Superposition and linearity** — What linearity buys you, and the moment it stops being true. | circ-04 | 40 |
+| 7 | ✅ | **Thévenin and Norton equivalents** — Collapsing any network seen from two terminals into a source and one impedance. | circ-06 | 55 |
+| 8 | ✅ | **Maximum power transfer and matching** — When to match a source and when matching is exactly the wrong objective. | circ-07 | 35 |
 | 9 | ✅ | **RC and RL transients** — The first-order exponential response, the time constant, and why nothing electrical happens instantly. | circ-07, phys-08 | 70 |
 | 10 | · | **The RLC circuit and resonance** — Second-order behaviour: damping, overshoot, ringing and resonance, all from one characteristic equation. | circ-09, em-06 | 75 |
 | 11 | · | **Sinusoidal steady state** — Why the grid is sinusoidal, and why the sinusoid is the only waveform a linear circuit cannot distort. | circ-09 | 50 |

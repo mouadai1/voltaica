@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **14 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **16 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -40,14 +40,14 @@ Before any theory: why humanity wanted electricity at all, and how it was coaxed
 
 ### School I — Fundamental Physics
 
-*Charge, field, potential* · 10 lessons, 1 written · ~8 h
+*Charge, field, potential* · 10 lessons, 3 written · ~8 h
 
 Where electricity actually comes from. Matter and electrons, the nature of charge, the electric field as a physical object, potential and capacitance. Everything later in the curriculum is a consequence of this school.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
-| 1 | · | **Matter, atoms and electrons** — What a conductor is made of, and why one particular particle carries essentially all electrical behaviour. | org-05 | 35 |
-| 2 | · | **Electric charge** — Charge as a conserved, quantised, signed physical quantity — and how that was established experimentally. | phys-01 | 40 |
+| 1 | ✅ | **Matter, atoms and electrons** — What a conductor is made of, and why one particular particle carries essentially all electrical behaviour. | org-05 | 35 |
+| 2 | ✅ | **Electric charge** — Charge as a conserved, quantised, signed physical quantity — and how that was established experimentally. | phys-01 | 40 |
 | 3 | · | **Conductors, insulators and dielectrics** — Why electrons move freely in copper, not at all in glass, and conditionally in silicon. | phys-02 | 40 |
 | 4 | ✅ | **Coulomb’s law** — The inverse-square force law that turned electricity from a curiosity into a mathematical science. | phys-02 | 55 |
 | 5 | · | **The electric field** — Replacing action at a distance with a field that exists whether or not anything is there to feel it. | phys-04 | 50 |

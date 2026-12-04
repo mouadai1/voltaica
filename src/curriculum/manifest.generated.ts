@@ -311,6 +311,54 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "Everything in this chapter was first done with apparatus a careful amateur could build. Before moving on, build it again — with a multimeter, and a notebook, and the discipline of changing one thing at a time."
  },
+ "phys-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Thomson found the charge-to-mass ratio of cathode-ray particles to be the same whatever the cathode was made of. Why was this result decisive?",
+   "Why do electrons, rather than protons, carry the current in a copper wire?",
+   "Silver has density $10\\,490\\ \\text{kg/m}^3$ and molar mass $107.87\\ \\text{g/mol}$, with one free electron per atom. What is its free-electron density, in units of $10^{28}\\ \\text{m}^{-3}$?",
+   "In Thomson's experiment, the electric and magnetic fields are first adjusted so that the beam passes undeflected. What does this step measure?",
+   "Shot noise in a current has mean-square value $2eI\\Delta f$. What would happen to it if charge were a continuous fluid rather than coming in units of $e$?"
+  ],
+  "story": "For a century the subject has measured what electricity does without knowing what it is. In 1897 a glowing beam in an evacuated tube is bent by a magnet, and the thing that carries the current turns out to be a particle two thousand times lighter than the lightest atom."
+ },
+ "phys-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "In Faraday's ice-pail experiment, a charged ball is lowered into an insulated metal pail without touching it, and the electroscope connected to the pail responds. When the ball is then allowed to touch the inside of the pail, what happens to the electroscope reading?",
+   "How many electrons must be removed from a neutral metal sphere to give it a charge of $+8.0\\ \\text{nC}$? Give your answer in units of $10^{10}$.",
+   "Kirchhoff's current law follows from local conservation of charge. Under what condition does it stop holding at a \"junction\"?",
+   "A battery management system counts coulombs to estimate state of charge. Why does it also need a second, independent estimate such as open-circuit voltage?",
+   "Which statement about electric charge is NOT supported by experiment?"
+  ],
+  "story": "You can rub it, store it, spark it and measure its force. But can you make it, or destroy it? Can you have half as much as the smallest amount anyone has ever seen? Three questions that took two centuries and one oil droplet to answer."
+ },
  "phys-04": {
   "stages": [
    "history",

@@ -158,7 +158,7 @@ function drawWaves(c: HTMLCanvasElement | null, theta: number, Imag: number, phi
     ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = wdt; ctx.shadowColor = col; ctx.shadowBlur = 6
     ctx.beginPath()
     for (let i = 0; i <= N; i++) {
-      const a = theta - (i / N) * cyc * 2 * Math.PI       // newest sample at the left
+      const a = theta - (1 - i / N) * cyc * 2 * Math.PI   // time runs left to right; newest sample at the right
       const x = padL + (i / N) * (w - padL - padR)
       const y = fn(a)
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y)

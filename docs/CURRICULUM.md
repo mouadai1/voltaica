@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **34 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **37 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -61,7 +61,7 @@ Where electricity actually comes from. Matter and electrons, the nature of charg
 
 ### School II — Circuit Theory
 
-*The engineer’s algebra* · 16 lessons, 13 written · ~15 h
+*The engineer’s algebra* · 16 lessons, 16 written · ~15 h
 
 Field theory compressed into a usable language. Ohm and Kirchhoff, systematic nodal and mesh analysis, equivalent sources, transients in RC, RL and RLC networks, then the whole of AC analysis through phasors and three-phase power.
 
@@ -80,9 +80,9 @@ Field theory compressed into a usable language. Ohm and Kirchhoff, systematic no
 | 11 | ✅ | **Sinusoidal steady state** — Why the grid is sinusoidal, and why the sinusoid is the only waveform a linear circuit cannot distort. | circ-09 | 50 |
 | 12 | ✅ | **Complex numbers and phasors** — Trading differential equations for arithmetic by rotating into the complex plane. | circ-11 | 60 |
 | 13 | ✅ | **Impedance and AC network analysis** — Every DC technique returns, now with complex numbers, and frequency response falls out for free. | circ-12 | 60 |
-| 14 | · | **Real, reactive and apparent power** — The power triangle, why reactive power is invoiced, and what is physically moving in each case. | circ-13 | 60 |
-| 15 | · | **Power factor and compensation** — Sizing a capacitor bank, and the tariff and cable-rating consequences of getting it wrong. | circ-14 | 50 |
-| 16 | · | **Three-phase systems** — Star and delta, line and phase quantities, balanced and unbalanced loads, and why three is the right number. | circ-14 | 80 |
+| 14 | ✅ | **Real, reactive and apparent power** — The power triangle, why reactive power is invoiced, and what is physically moving in each case. | circ-13 | 60 |
+| 15 | ✅ | **Power factor and compensation** — Sizing a capacitor bank, and the tariff and cable-rating consequences of getting it wrong. | circ-14 | 50 |
+| 16 | ✅ | **Three-phase systems** — Star and delta, line and phase quantities, balanced and unbalanced loads, and why three is the right number. | circ-14 | 80 |
 
 **Mission — Design and analyse an RLC network** (900 XP). Specify an RLC circuit to meet a given damping ratio and natural frequency, predict its step and frequency response, then verify against simulation.
 

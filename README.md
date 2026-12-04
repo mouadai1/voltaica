@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 23 fully written · 11 schools · 7 instruments · 4 playable trials · works offline · progression that is earned, not clicked
+120 mapped lessons · 37 fully written · 11 schools · 9 instruments · 4 playable trials · works offline · progression that is earned, not clicked
 
 </div>
 
@@ -20,7 +20,7 @@ The journey starts where the subject started — an observation about rubbed amb
 
 - **School 0 · Origins** — all ten lessons: why the world needed electricity, amber and lodestone, friction machines, the Leyden jar, Galvani and Volta's pile, Ørsted and Ampère's coil, Faraday's ring and disc, the motor as the generator reversed, the laws that made it a science, and ten classic experiments to build.
 - **School I · Physics of electricity** — all ten lessons: the electron, charge, bands and dielectrics, Coulomb, the field, Gauss and shielding, potential, capacitance, drift and resistance, Joule heating.
-- **School II · Circuits** — Ohm's law and first-order transients.
+- **School II · Circuits** — all sixteen lessons: Ohm, Kirchhoff, series–parallel, nodal and mesh analysis, superposition, Thévenin–Norton, maximum power transfer, RC/RL transients, RLC resonance, the sinusoid, phasors, impedance, P–Q–S, power-factor compensation and three-phase systems.
 - **School III · Electromagnetism** — Faraday's law of induction.
 
 The other lessons are mapped, with their prerequisites, and appear as planned nodes on the knowledge tree.
@@ -74,6 +74,8 @@ Simulations are computed from first principles, not animated illustrations. Wher
 | **First-order transient bench** | RC and RL side by side, with a measurement cursor and the time constant marked |
 | **Induction lab** | Flux from an on-axis dipole model; EMF from its numerical derivative — a still magnet gives exactly zero |
 | **Capacitor bench** | Parallel plates with real dielectrics — breakdown strength, energy density, and the DC-bias collapse of X7R ceramic |
+| **Series RLC bench** | Closed-form step response and resonance curve from ω₀ and ζ — overshoot, Q, half-power bandwidth |
+| **Phasor and waveform bench** | A 230 V load of R and ±X with shunt capacitors: rotating phasors, v(t), i(t), p(t), and live P, Q, S and power factor |
 | **Inside a copper wire** | Electrons scattering at the Fermi speed with a field-driven drift; mean free time, mobility and resistivity from the Drude model as temperature changes |
 
 ## Trials

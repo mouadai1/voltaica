@@ -313,6 +313,78 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "With phasors in hand, every technique from the DC lessons comes back — dividers, Thévenin, nodal analysis — now with complex numbers. And something new falls out for free: change the frequency, and the same circuit tells you how it filters, tunes and responds."
  },
+ "circ-14": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A load draws 8 kW and 6 kvar. What is its apparent power?",
+   "Over one full cycle, how much net energy does an ideal inductor take from the supply?",
+   "Why are transformers rated in kVA rather than kW?",
+   "A capacitor bank of 50 kvar and an induction motor absorbing 80 kvar are connected at the same busbar. How much reactive power does the supply provide for them?",
+   "For $S = \\underline{V}\\,\\underline{I}^*$, why is the current conjugated?"
+  ],
+  "story": "A factory pays for the energy its machines turn into work and heat. Yet the cables feeding it carry far more current than that energy needs, and the utility sends a bill for that too. The extra is reactive power: energy that travels to the load and back a hundred times a second, doing nothing — except heating everything on the way."
+ },
+ "circ-15": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A 100 kW load runs at power factor 0.80 lagging. How many kvar of capacitors raise it to 0.95?",
+   "After a capacitor bank is connected in parallel with a motor, what happens to the motor’s own current?",
+   "Why is compensation to exactly unity power factor rarely specified?",
+   "What hazard is created by connecting a capacitor larger than the motor’s no-load magnetising reactive power directly across an induction motor?",
+   "During a 15 % voltage dip, how much does a fixed capacitor bank’s reactive output fall?"
+  ],
+  "story": "An inductive load needs reactive energy; a capacitor can supply it. Put the two side by side and they trade energy between themselves, and the cables upstream fall quiet. It is one of the cheapest efficiency gains in electrical engineering — and, done carelessly, one of the most effective ways to blow up a capacitor bank."
+ },
+ "circ-16": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A balanced 400 V three-phase load draws 50 kW at power factor 0.90. What is the line current?",
+   "In a 230/400 V four-wire system, what voltage appears between two line conductors?",
+   "What current flows in the neutral of a perfectly balanced, linear star load?",
+   "A star–delta starter starts a delta-rated motor connected in star. By what factor are the starting line current and torque reduced?",
+   "Why is the total instantaneous power of a balanced three-phase system constant?"
+  ],
+  "story": "One sinusoid delivers power in pulses, a hundred times a second. Three sinusoids, a third of a cycle apart, deliver it as a perfectly steady stream — and, wound into a motor, they make a magnetic field that turns by itself. Nearly every watt you use travelled as three-phase."
+ },
  "em-04": {
   "stages": [
    "history",

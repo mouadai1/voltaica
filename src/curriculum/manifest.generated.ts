@@ -265,6 +265,54 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "Every socket in the world delivers a voltage that swings smoothly up and down, fifty or sixty times a second, tracing a sine wave. That shape was not chosen for elegance. It is the only shape that survives a journey through inductors and capacitors unchanged."
  },
+ "circ-12": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the magnitude of the impedance $6 - j8\\ \\Omega$?",
+   "Two series elements carry the same current. One drops 120 V RMS and the other 160 V RMS, 90° apart. What is the total voltage across both?",
+   "What is the impedance of a 100 µF capacitor at 50 Hz?",
+   "In phasor form, what does differentiating a sinusoid correspond to?",
+   "Why can phasor magnitudes not simply be multiplied to find average power?"
+  ],
+  "story": "Solving an AC circuit directly means solving differential equations, every time, for every branch. In 1893 a young engineer at General Electric showed the profession how to replace all of it with arithmetic — by letting every voltage and current be an arrow that turns."
+ },
+ "circ-13": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A 30 Ω resistor is in series with an inductive reactance of 40 Ω. What is the magnitude of the impedance?",
+   "At what frequency is the output of an RC low-pass filter with $R = 10\\ \\text{k}\\Omega$ and $C = 15.9$ nF down by 3 dB?",
+   "How far below the input is the output of a first-order low-pass filter at ten times its corner frequency?",
+   "A 20 Ω resistor is in parallel with a reactance of $j20\\ \\Omega$. What is the equivalent series impedance?",
+   "How does a distance protection relay locate a fault?"
+  ],
+  "story": "With phasors in hand, every technique from the DC lessons comes back — dividers, Thévenin, nodal analysis — now with complex numbers. And something new falls out for free: change the frequency, and the same circuit tells you how it filters, tunes and responds."
+ },
  "em-04": {
   "stages": [
    "history",

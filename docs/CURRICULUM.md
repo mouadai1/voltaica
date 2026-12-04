@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **32 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **34 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -61,7 +61,7 @@ Where electricity actually comes from. Matter and electrons, the nature of charg
 
 ### School II — Circuit Theory
 
-*The engineer’s algebra* · 16 lessons, 11 written · ~15 h
+*The engineer’s algebra* · 16 lessons, 13 written · ~15 h
 
 Field theory compressed into a usable language. Ohm and Kirchhoff, systematic nodal and mesh analysis, equivalent sources, transients in RC, RL and RLC networks, then the whole of AC analysis through phasors and three-phase power.
 
@@ -78,8 +78,8 @@ Field theory compressed into a usable language. Ohm and Kirchhoff, systematic no
 | 9 | ✅ | **RC and RL transients** — The first-order exponential response, the time constant, and why nothing electrical happens instantly. | circ-07, phys-08 | 70 |
 | 10 | ✅ | **The RLC circuit and resonance** — Second-order behaviour: damping, overshoot, ringing and resonance, all from one characteristic equation. | circ-09, em-06 | 75 |
 | 11 | ✅ | **Sinusoidal steady state** — Why the grid is sinusoidal, and why the sinusoid is the only waveform a linear circuit cannot distort. | circ-09 | 50 |
-| 12 | · | **Complex numbers and phasors** — Trading differential equations for arithmetic by rotating into the complex plane. | circ-11 | 60 |
-| 13 | · | **Impedance and AC network analysis** — Every DC technique returns, now with complex numbers, and frequency response falls out for free. | circ-12 | 60 |
+| 12 | ✅ | **Complex numbers and phasors** — Trading differential equations for arithmetic by rotating into the complex plane. | circ-11 | 60 |
+| 13 | ✅ | **Impedance and AC network analysis** — Every DC technique returns, now with complex numbers, and frequency response falls out for free. | circ-12 | 60 |
 | 14 | · | **Real, reactive and apparent power** — The power triangle, why reactive power is invoiced, and what is physically moving in each case. | circ-13 | 60 |
 | 15 | · | **Power factor and compensation** — Sizing a capacitor bank, and the tariff and cable-rating consequences of getting it wrong. | circ-14 | 50 |
 | 16 | · | **Three-phase systems** — Star and delta, line and phase quantities, balanced and unbalanced loads, and why three is the right number. | circ-14 | 80 |

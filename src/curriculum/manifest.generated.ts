@@ -2112,5 +2112,51 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "A 400 W module has $\\gamma = -0.35$ %/K. What is its power, in W, at STC irradiance with cells at 60 °C?",
    "Why do modules contain bypass diodes?"
   ]
+ },
+ "ren-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A module has $V_{oc} = 45$ V and $\\beta = -0.28$ %/K. The inverter's maximum input is 1000 V and the minimum cell temperature is −10 °C. What is the maximum number of modules per string?",
+   "A 50 kWp system on a site with 1900 kWh/m²/year plane-of-array irradiation has PR 0.82. What is its annual energy, in MWh?",
+   "Why are PV arrays usually sized with a DC/AC ratio above 1?",
+   "For which condition is the maximum string voltage checked?",
+   "At latitude 30° N, what is the solar elevation, in degrees, at noon on the winter solstice?"
+  ]
+ },
+ "ren-04": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What condition holds at the maximum power point?",
+   "A boost converter feeds a 600 V DC bus from a PV string. What PV voltage, in volts, corresponds to a duty cycle of 0.4?",
+   "Using the three-point estimate, how much larger is P&O's oscillation loss with a 3 V step than with a 1 V step?",
+   "Why can perturb-and-observe move the wrong way during a rapid increase in irradiance?",
+   "Under partial shading with bypass diodes, why can a P&O tracker settle at a lower power than possible?"
+  ]
  }
 }

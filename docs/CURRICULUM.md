@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **70 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **74 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -147,7 +147,7 @@ Semiconductor physics through to working instruments. Junctions and diodes, BJTs
 
 ### School VI — Power Electronics
 
-*Switching power* · 12 lessons, 8 written · ~15 h
+*Switching power* · 12 lessons, 12 written · ~15 h
 
 Processing kilowatts with devices that are only ever fully on or fully off. Rectifiers, buck and boost converters, inverters, PWM and modulation, multilevel topologies, harmonics, switching losses, closed-loop and grid-connected control.
 
@@ -161,10 +161,10 @@ Processing kilowatts with devices that are only ever fully on or fully off. Rect
 | 6 | ✅ | **Inverters and the single-phase bridge** — Synthesising AC from DC, square wave through to sine, dead time and shoot-through. | pe-03 | 75 |
 | 7 | ✅ | **PWM and modulation strategies** — Sinusoidal, third-harmonic injection and space-vector modulation, compared on the measures that matter. | pe-06 | 80 |
 | 8 | ✅ | **Three-phase and multilevel converters** — Two-level three-phase bridges, NPC and cascaded H-bridge, and why medium voltage demands levels. | pe-07, circ-16 | 80 |
-| 9 | · | **Harmonics and power quality** — THD, distortion sources, filter design, and the standards a grid-connected product has to meet. | pe-02, pe-07 | 70 |
-| 10 | · | **Switching and conduction losses, thermal design** — Loss mechanisms term by term, junction-to-ambient thermal networks, and heatsink selection. | pe-07 | 70 |
-| 11 | · | **Converter control loops** — Small-signal models, voltage and current mode control, compensator design and measured stability margins. | pe-04, adv-01 | 85 |
-| 12 | · | **Grid-connected converters and synchronisation** — Phase-locked loops, dq current control, LCL filters, and grid codes including fault ride-through. | pe-11, pe-08 | 85 |
+| 9 | ✅ | **Harmonics and power quality** — THD, distortion sources, filter design, and the standards a grid-connected product has to meet. | pe-02, pe-07 | 70 |
+| 10 | ✅ | **Switching and conduction losses, thermal design** — Loss mechanisms term by term, junction-to-ambient thermal networks, and heatsink selection. | pe-07 | 70 |
+| 11 | ✅ | **Converter control loops** — Small-signal models, voltage and current mode control, compensator design and measured stability margins. | pe-04, adv-01 | 85 |
+| 12 | ✅ | **Grid-connected converters and synchronisation** — Phase-locked loops, dq current control, LCL filters, and grid codes including fault ride-through. | pe-11, pe-08 | 85 |
 
 **Mission — Design a closed-loop buck converter** (1400 XP). Specify, design and compensate a buck converter to a given ripple and transient specification, with a measured stability margin.
 

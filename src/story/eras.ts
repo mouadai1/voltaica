@@ -72,6 +72,18 @@ export const ERAS: Partial<Record<SchoolId, Era>> = {
     ],
     next: 'The Hall will now teach the crystal that thinks: junctions, transistors, amplifiers and logic.',
   },
+  'power-electronics': {
+    numeral: 'VI', title: 'The Age of the Switch', skip: 60,
+    world: [
+      'The transistor learned to think. Then it learned to carry kilowatts — not by resisting the current, but by switching it on and off faster than the eye can follow.',
+      'Every battery, every panel, every motor and every charger now speaks to the grid through a switch that flickers tens of thousands of times a second.',
+    ],
+    village: () => [
+      'Spring returns to Kaelmar. The river runs high, and you catch yourself working out its power: head times flow times the weight of water.',
+      'Somewhere in the Hall, the Instructor has started using the word “grid” as if it were a living thing.',
+    ],
+    next: 'The Hall will now teach the art of conversion: rectifiers, converters, inverters, and how to join a grid without breaking it.',
+  },
 }
 
 export function advanceEra(w0: World, era: Era): World {

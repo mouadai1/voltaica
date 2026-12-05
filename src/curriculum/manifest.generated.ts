@@ -1414,6 +1414,98 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Which team published the neutral-point-clamped inverter in 1981?"
   ]
  },
+ "pe-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A current has a 100 A fundamental, 20 A of 5th and 14 A of 7th harmonic. What is its THD, in per cent?",
+   "Why can the neutral current in an office building exceed the phase current?",
+   "A bus has 80 MVA short-circuit power. At which harmonic order will a 5 Mvar capacitor bank resonate with the network?",
+   "A load draws current with 60 % THD at a fundamental displacement factor of 0.95. What is its true power factor?",
+   "Why does IEEE 519 express current limits as total demand distortion (TDD) rather than THD?"
+  ]
+ },
+ "pe-10": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A device dissipates 40 W. Its junction-to-case resistance is 0.4 K/W, case-to-heatsink 0.1 K/W and heatsink-to-ambient 1.0 K/W (heatsink used by this device alone). With ambient at 35 °C, what is the junction temperature, in °C?",
+   "A MOSFET with $R_{DS(on)} = 20\\ \\text{m}\\Omega$ carries an RMS current of 15 A. What is its conduction loss, in watts?",
+   "An IGBT's datasheet gives $E_{on} + E_{off} = 6\\ \\text{mJ}$ at 600 V, 50 A. Estimate its switching loss, in watts, at 400 V, 30 A and 16 kHz.",
+   "Using a power-cycling law $N_f \\propto \\Delta T_j^{-5}$, by what factor does the expected number of cycles change if the junction temperature swing rises from 40 K to 60 K?",
+   "Why do motor drives reduce their permitted current near zero output frequency?"
+  ]
+ },
+ "pe-11": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A buck converter has $L = 47\\ \\mu\\text{H}$ and $C = 220\\ \\mu\\text{F}$. At what frequency, in Hz, is its LC double pole?",
+   "At crossover, a loop's phase is −140°. What is its phase margin, in degrees?",
+   "Why does a voltage-mode buck converter usually need a type III compensator, while current-mode control can use a type II?",
+   "A peak current-mode buck produces 5 V with a 10 µH inductor. What is the minimum slope-compensation ramp, in A/µs, to prevent subharmonic oscillation at all duty cycles?",
+   "What did Middlebrook and Ćuk's state-space averaging (1976) make possible?"
+  ]
+ },
+ "pe-12": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why do grid-connected inverters control current in the dq (rotating) frame?",
+   "On a 400 V grid ($v_d = 326.6\\ \\text{V}$, $v_q = 0$), what d-axis current, in amperes (peak), delivers 20 kW?",
+   "An LCL filter has $L_1 = 1\\ \\text{mH}$, $L_2 = 1\\ \\text{mH}$, $C_f = 20\\ \\mu\\text{F}$. What is its resonant frequency, in Hz?",
+   "Why did grid codes change from requiring inverters to disconnect during voltage dips to requiring them to ride through and inject reactive current?",
+   "What is the essential difference between grid-following and grid-forming inverters?"
+  ]
+ },
  "phys-01": {
   "stages": [
    "history",

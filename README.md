@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 66 fully written · 11 schools · 12 instruments · 5 playable trials · works offline · progression that is earned, not clicked
+120 mapped lessons · 74 fully written · 11 schools · 12 instruments · 5 playable trials · works offline · progression that is earned, not clicked
 
 </div>
 

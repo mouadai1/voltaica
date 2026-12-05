@@ -193,7 +193,7 @@ The leakage inductance is a puddle on the floor in both cases: energy that went 
     {
       id: 'p5q3', type: 'numeric',
       prompt: `A forward converter with turns ratio $N_p/N_s = 4$ operates from 48 V. What duty cycle gives a 5 V output?`,
-      answer: 0.4167, unit: '', tolerance: 0.005,
+      answer: 0.4167, unit: '(duty cycle)', tolerance: 0.005,
       solution: `$$V_o = \\frac{V_{in}}{n}D \\;\\Rightarrow\\; D = \\frac{nV_o}{V_{in}} = \\frac{4 \\times 5}{48} = 0.417$$
 
 With a 1:1 reset winding, $D$ must stay below 0.5, so this design has a little margin for low input voltage.`,

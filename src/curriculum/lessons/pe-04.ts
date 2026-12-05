@@ -172,7 +172,7 @@ For step-up-and-down ratios, the inverting buck–boost, the SEPIC, the Ćuk and
     {
       id: 'p4q1', type: 'numeric',
       prompt: `An ideal boost converter in continuous conduction produces 400 V from a 300 V input. What is its duty cycle?`,
-      answer: 0.25, unit: '', tolerance: 0.01,
+      answer: 0.25, unit: '(duty cycle)', tolerance: 0.01,
       solution: `$$D = 1 - \\frac{V_{in}}{V_o} = 1 - \\frac{300}{400} = 0.25$$`,
       hint: `$V_o = V_{in}/(1 - D)$.`,
     },

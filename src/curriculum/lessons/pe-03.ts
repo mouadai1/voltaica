@@ -182,7 +182,7 @@ Notice what does *not* set the output voltage, ideally: the load current, the in
     {
       id: 'p3q1', type: 'numeric',
       prompt: `What duty cycle does an ideal buck converter need to produce 5 V from 12 V in continuous conduction?`,
-      answer: 0.4167, unit: '', tolerance: 0.005,
+      answer: 0.4167, unit: '(duty cycle)', tolerance: 0.005,
       solution: `$$D = \\frac{V_o}{V_{in}} = \\frac{5}{12} = 0.417$$
 
 In practice slightly more, to cover the switch and inductor voltage drops; the feedback loop finds it automatically.`,

@@ -203,7 +203,7 @@ That waveform contains a fundamental and harmonics of orders $h = 6k \\pm 1$ —
     {
       id: 'p2q5', type: 'numeric',
       prompt: `A six-pulse bridge with smooth DC current runs at $\\alpha = 30°$. Ignoring overlap, what is its approximate input power factor?`,
-      answer: 0.827, unit: '', tolerance: 0.01,
+      answer: 0.827, unit: '(power factor)', tolerance: 0.01,
       solution: `$$PF = \\frac{3}{\\pi}\\cos\\alpha = 0.955 \\times 0.866 = 0.827$$
 
 The distortion factor (0.955) comes from the rectangular current waveform; the displacement factor (0.866) from the firing delay.`,

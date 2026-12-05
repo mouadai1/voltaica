@@ -192,7 +192,7 @@ With sinusoidal PWM it would be $0.612 \\times 700 = 429\\ \\text{V}$.`,
     {
       id: 'p7q3', type: 'numeric',
       prompt: `By what factor does space-vector modulation increase the maximum linear output voltage compared with sinusoidal PWM?`,
-      answer: 1.155, unit: '', tolerance: 0.005,
+      answer: 1.155, unit: '×', tolerance: 0.005,
       solution: `$$\\frac{V_{dc}/\\sqrt2}{(\\sqrt3/(2\\sqrt2))V_{dc}} = \\frac{2}{\\sqrt3} = 1.155$$
 
 A 15.5 % increase from the same DC link.`,

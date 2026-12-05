@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **110 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **113 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -239,15 +239,15 @@ Automatic control and state-space modelling, numerical methods and optimisation,
 
 ### School X — Power Quality and Diagnosis
 
-*From observation to action* · 10 lessons, 0 written · ~15 h
+*From observation to action* · 10 lessons, 3 written · ~15 h
 
 The complete diagnostic chain for a converter-dominated grid, in six blocks: observe and estimate, detect, classify, locate, decide, act. Events and variations, the magnitude–duration map, the measurement standards, and — the part that matters most — where the chain breaks at the interfaces between blocks.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
-| 1 | · | **What power quality means** — The distinction that organises the whole field: events, which start and stop, and variations, which are always present and are characterised statistically. | ps-11 | 60 |
-| 2 | · | **Measuring it: instruments and standards** — The measurement chain from transducer to aggregated index, IEC 61000-4-30 classes, EN 50160 compliance, and the magnitude–duration map. | pq-01 | 75 |
-| 3 | · | **B1 · Observers and estimators** — Turning a raw waveform into a state estimate: the DFT and its leakage, time–frequency methods, least squares, phase-locked loops, Luenberger observers and the Kalman family. | pq-02, adv-02 | 100 |
+| 1 | ✅ | **What power quality means** — The distinction that organises the whole field: events, which start and stop, and variations, which are always present and are characterised statistically. | ps-11 | 60 |
+| 2 | ✅ | **Measuring it: instruments and standards** — The measurement chain from transducer to aggregated index, IEC 61000-4-30 classes, EN 50160 compliance, and the magnitude–duration map. | pq-01 | 75 |
+| 3 | ✅ | **B1 · Observers and estimators** — Turning a raw waveform into a state estimate: the DFT and its leakage, time–frequency methods, least squares, phase-locked loops, Luenberger observers and the Kalman family. | pq-02, adv-02 | 100 |
 | 4 | · | **B2 · Detectors** — Deciding that something is wrong: threshold triggers, residual-based statistical tests, learned detectors, and the evaluation measures that expose a detector that only looks good. | pq-03 | 85 |
 | 5 | · | **B3 · Classifiers** — Deciding what it is: feature engineering, shallow learners, deep sequence models, the data problem, overfitting, and physics-informed and explainable classifiers. | pq-04, adv-08 | 100 |
 | 6 | · | **B4 · Locators** — Deciding where it is: impedance-based location, travelling-wave methods, synchronised measurement and state estimation, and data-driven locators. | pq-05, ps-07 | 90 |

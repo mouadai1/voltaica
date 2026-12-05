@@ -2021,6 +2021,75 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "A brewer’s son in Salford, measuring how hot a wire got in a jar of water, found that the heat went up with the square of the current. A few years later he was spinning paddles in water to show that work and heat were the same thing. Every fuse, every heater and every loss calculation since rests on what James Joule measured."
  },
+ "pq-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Which of these is a variation rather than an event?",
+   "How many ten-minute values are there in one week?",
+   "Over a week, 60 of 1008 ten-minute voltage values fall outside ±10 %. What percentage lies within the band?",
+   "In IEEE 1159, how is a 2-second dip classified?",
+   "What is the most common cause of voltage dips?"
+  ]
+ },
+ "pq-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the frequency resolution, in Hz, of a 10-cycle window at 50 Hz?",
+   "Three 10-cycle RMS values are 230, 220 and 240 V. What is their RMS aggregate, in volts?",
+   "A half-cycle dip to 40 % is measured with a one-cycle RMS window that is half inside and half outside the dip. What residual voltage, in per cent, is reported?",
+   "Why should capacitive voltage transformers not be trusted for harmonic measurement?",
+   "What is the purpose of flagging in IEC 61000-4-30?"
+  ]
+ },
+ "pq-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A one-cycle DFT phasor rotates by +7.2° each cycle at a nominal 50 Hz. What is the actual frequency, in Hz?",
+   "What causes spectral leakage in a DFT?",
+   "By roughly what factor does averaging over 100 independent noisy samples reduce the noise standard deviation?",
+   "What is the main advantage of a Kalman-filter harmonic estimator over a fixed-window DFT?",
+   "Who published the fast Fourier transform algorithm in 1965?"
+  ]
+ },
  "ps-01": {
   "stages": [
    "history",

@@ -13,6 +13,8 @@ import { CHAPTERS, CHAPTER_BY_ID, buildChapter, nextChapter } from '../story'
 import { SLOTS, type Save, fresh, loadDisk, test, writeSlot } from '../story/save'
 import { WorldView } from '../components/world/WorldView'
 import { wake } from '../world/engine'
+import { ERAS, advanceEra } from '../story/eras'
+import type { SchoolId } from '../curriculum/types'
 
 type Screen = 'title' | 'path' | 'play'
 const SESSION = 'voltaica.journey.screen'
@@ -32,6 +34,7 @@ function Sigil() {
 function Said({ line, save }: { line: Line; save: Save }) {
   const text = fill(line.text, save)
   if (line.who === 'narrator') return <div className="jr-narr"><Markup text={text} /></div>
+  if (line.who === 'figure') return <div className="jr-figure"><span className="jr-figure-name">{line.name}</span><Markup text={text} /></div>
   if (line.who === 'you') return <div className="jr-you"><span className="jr-you-tag">{save.name}</span><Markup text={text} /></div>
   return (
     <div className="jr-mentor">
@@ -269,6 +272,12 @@ export function Journey() {
     const nx = nextChapter(save.chapter)
     if (save.chapter === 'prologue') apply(storyReward('prologue', 40, 'Accepted the instructor’s bargain'))
     const done = [...new Set([...save.done, save.chapter])]
+    const here = CHAPTER_BY_ID[save.chapter]
+    if (nx && nx.opensSchool && here?.school && nx.school && nx.school !== here.school && ERAS[nx.school] && !save.flags.includes(`era-seen:${nx.school}`)) {
+      // An era ends: play the interlude before waking.
+      persist({ ...save, done, chapter: nx.id, beat: 0, picks: {}, answers: {}, flags: [...save.flags, `pending-era:${nx.school}`] })
+      return
+    }
     if (nx) persist({ ...save, done, chapter: nx.id, beat: 0, picks: {}, answers: {}, mode: 'world', world: wake(save.world) })
     else { persist({ ...save, done }); setScreen('path') }
   }
@@ -376,6 +385,29 @@ export function Journey() {
           })}
         </ol>
         <p className="tiny dim">More chapters open as the Codex is written. Every chapter follows the same ten stages as its lesson.</p>
+      </div>
+    )
+  }
+
+  /* ── an era ends ── */
+  const pending = save.flags.find(f => f.startsWith('pending-era:'))
+  if (pending) {
+    const school = pending.slice('pending-era:'.length) as SchoolId
+    const era = ERAS[school]!
+    const lines = [...era.world, ...era.village(save.world)]
+    return (
+      <div key={`era-${school}`} className="journey jr-era jr-screen">
+        <div className="jr-era-inner">
+          <span className="jr-era-num">Era {era.numeral}</span>
+          <h1 className="jr-era-title">{era.title}</h1>
+          <span className="jr-era-skip">{era.skip} days pass in the valley</span>
+          {lines.map((t, i) => <p key={i} className="jr-era-line" style={{ animationDelay: `${0.8 + i * 0.9}s` }}>{t}</p>)}
+          <p className="jr-era-line jr-era-next" style={{ animationDelay: `${0.8 + lines.length * 0.9}s` }}>{era.next}</p>
+          <button className="btn btn-primary jr-era-go" style={{ animationDelay: `${1.4 + lines.length * 0.9}s` }}
+            onClick={() => persist({ ...save, mode: 'world', world: wake(advanceEra(save.world, era)), flags: [...save.flags.filter(f => f !== pending), `era-seen:${school}`] })}>
+            Wake in the valley ▸
+          </button>
+        </div>
       </div>
     )
   }

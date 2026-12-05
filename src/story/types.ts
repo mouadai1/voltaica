@@ -6,12 +6,12 @@ import type { Block, Question, Stage } from '../curriculum/types'
    through. Each chapter ends in a breakthrough: the lesson's check, posed by
    the instructor. Hand-written scenes and transitions are layered on top. */
 
-export type Speaker = 'narrator' | 'mentor' | 'you'
+export type Speaker = 'narrator' | 'mentor' | 'you' | 'figure'
 
 /** Conditions: "trust>=3", "flag:asked-who", "!flag:x", joined with "&". */
 export type Cond = string
 
-export interface Line { who: Speaker; text: string; when?: Cond }
+export interface Line { who: Speaker; text: string; when?: Cond; /** For figures in a memory. */ name?: string }
 
 export interface Option {
   text: string

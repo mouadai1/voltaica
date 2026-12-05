@@ -8,6 +8,9 @@ import {
   EXPERIMENTS, JAR, RECIPES, SOURCE, buildJars, canCraft, canTry, craft, foilFor, jarNeeds, jarPhysics, tryExperiment,
   type JarPlan, type Recipe,
 } from '../../world/crafting'
+import { PILE, buildPile, pileNeeds, pilePhysics, type PilePlan } from '../../world/crafting'
+import { PEOPLE, QUESTS, accept, complete, questsOf, questState, type PersonId } from '../../world/quests'
+import { VILLAGERS } from '../../world/data'
 import { useProgress } from '../../engine/store'
 import { storyReward } from '../../engine/progress'
 import { rankFor } from '../../curriculum/ranks'
@@ -22,9 +25,9 @@ const STAT_INFO: Record<StatId, string> = {
   eye: 'Reading results, spotting dangers',
   voice: 'Teaching, trading, leading',
 }
-type Tab = 'status' | 'skills' | 'pack' | 'workshop' | 'design' | 'journal'
+type Tab = 'status' | 'skills' | 'pack' | 'people' | 'workshop' | 'design' | 'journal'
 const TABS: { id: Tab; label: string; key?: string }[] = [
-  { id: 'status', label: 'Status', key: 'C' }, { id: 'skills', label: 'Skills' }, { id: 'pack', label: 'Pack' },
+  { id: 'status', label: 'Status', key: 'C' }, { id: 'skills', label: 'Skills' }, { id: 'pack', label: 'Pack' }, { id: 'people', label: 'Quests', key: 'Q' },
   { id: 'workshop', label: 'Workshop', key: 'W' }, { id: 'design', label: 'Design bench' }, { id: 'journal', label: 'Journal', key: 'J' },
 ]
 
@@ -61,6 +64,7 @@ export function WorldView({ world, name, chapter, known, onChange, onCross, nav 
   onChange: (w: World) => void; onCross: () => void; nav?: ReactNode
 }) {
   const [menu, setMenu] = useState<Tab | null>(null)
+  const [person, setPerson] = useState<PersonId>('ossa')
   const [crossing, setCrossing] = useState(false)
   const [toasts, setToasts] = useState<Toast[]>([])
   const bottom = useRef<HTMLDivElement>(null)
@@ -121,6 +125,7 @@ export function WorldView({ world, name, chapter, known, onChange, onCross, nav 
       if (k === 'c') { setMenu(m => (m === 'status' ? null : 'status')); return }
       if (k === 'w') { setMenu(m => (m === 'workshop' ? null : 'workshop')); return }
       if (k === 'j') { setMenu(m => (m === 'journal' ? null : 'journal')); return }
+      if (k === 'q') { setMenu(m => (m === 'people' ? null : 'people')); return }
       if (e.key === 'Escape') { setMenu(null); return }
       if (menu && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
         const i = TABS.findIndex(x => x.id === menu)
@@ -140,6 +145,16 @@ export function WorldView({ world, name, chapter, known, onChange, onCross, nav 
   const recent = world.log.slice(-12)
   const ready = RECIPES.filter(r => canCraft(world, r, known).ok).length
   const nextUnlocks = RECIPES.filter(r => r.know === chapter)
+  const here = (Object.keys(PEOPLE) as PersonId[]).filter(id => PEOPLE[id].where === world.region)
+  const questReady = QUESTS.filter(q => questState(world, q, known) === 'ready').length
+  const doQuest = (id: string, how: 'accept' | 'complete') => {
+    if (how === 'accept') { onChange(accept(world, id)); toast([{ kind: 'event', text: `Quest: ${QUESTS.find(q => q.id === id)!.title}` }]); return }
+    const { w, out } = complete(world, id)
+    surface(out)
+    const q = QUESTS.find(x => x.id === id)!
+    if (w !== world) reward(`quest:${id}`, q.xp, `Quest — ${q.title}`)
+    onChange(w)
+  }
 
   return (
     <div className={`wv ${night ? 'is-night' : ''}`}>
@@ -160,6 +175,7 @@ export function WorldView({ world, name, chapter, known, onChange, onCross, nav 
         <nav className="wv-nav" aria-label="Valley">
           <button className="btn btn-sm" onClick={() => setMenu('status')} title="Character (C)">{name === 'Apprentice' ? 'Character' : name} · {rank.title}</button>
           <button className="btn btn-sm" onClick={() => setMenu('workshop')} title="Workshop (W)">Workshop{ready > 0 && <span className="wv-dot">{ready}</span>}</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => setMenu('people')} title="Quests (Q)">Quests{questReady > 0 && <span className="wv-dot">{questReady}</span>}</button>
           <button className="btn btn-ghost btn-sm" onClick={() => setMenu('journal')} title="Journal (J)">Journal</button>
           {nav}
         </nav>
@@ -192,6 +208,26 @@ export function WorldView({ world, name, chapter, known, onChange, onCross, nav 
               ))}
             </div>
           </div>
+
+          {here.length > 0 && (
+            <div className="wv-card">
+              <span className="eyebrow">People</span>
+              <div className="wv-people">
+                {here.map(id => {
+                  const qs = questsOf(world, id, known)
+                  const mark = qs.some(x => x.s === 'ready') ? 'ready' : qs.some(x => x.s === 'offered') ? 'offered' : ''
+                  return (
+                    <button key={id} className={`wv-person ${mark ? `is-${mark}` : ''}`} onClick={() => { setPerson(id); setMenu('people') }} title={PEOPLE[id].role}>
+                      <span className="wv-face">{PEOPLE[id].name[0]}</span>
+                      <span className="grow">{PEOPLE[id].name}<span className="tiny dim" style={{ display: 'block' }}>{PEOPLE[id].role}</span></span>
+                      {mark === 'ready' && <span className="wv-mark ready" title="Ready to hand in">✓</span>}
+                      {mark === 'offered' && <span className="wv-mark" title="Has something to ask">!</span>}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
           <div className="wv-card">
             <span className="eyebrow">Travel</span>
@@ -292,12 +328,19 @@ export function WorldView({ world, name, chapter, known, onChange, onCross, nav 
                 </div>
               )}
 
+              {menu === 'people' && <People world={world} known={known} person={person} setPerson={setPerson} here={here} onQuest={doQuest} />}
               {menu === 'workshop' && <Workshop world={world} known={known} onCraft={doCraft} onTry={doTry} onDesign={() => setMenu('design')} />}
-              {menu === 'design' && <DesignBench world={world} known={known} onBuilt={(w, _out, good, outcome) => {
-                if (good) reward('jar-plan', 50, 'Predicted the jar before building it')
-                if (outcome === 'sound') reward('jar-built', 60, 'Built and fired a working Leyden jar')
-                onChange(w)
-              }} />}
+              {menu === 'design' && <Benches world={world} known={known}
+                onJar={(w, good, outcome) => {
+                  if (good) reward('jar-plan', 50, 'Predicted the jar before building it')
+                  if (outcome === 'sound') reward('jar-built', 60, 'Built and fired a working Leyden jar')
+                  onChange(w)
+                }}
+                onPile={(w, good, outcome) => {
+                  if (good) reward('pile-plan', 60, 'Predicted the pile’s current before building it')
+                  if (outcome === 'sound') reward('pile-built', 70, 'Split water with a Voltaic pile')
+                  onChange(w)
+                }} />}
               {menu === 'journal' && <Journal world={world} />}
             </div>
           </div>
@@ -496,6 +539,165 @@ function JarSketch({ plan, hot }: { plan: JarPlan; hot: boolean }) {
       {hot && <path d="M88 60 l6 -6 -4 8 6 -4" className="wv-jar-spark" />}
       <text x="112" y="116" textAnchor="end" className="wv-jar-n">×{plan.n}</text>
     </svg>
+  )
+}
+
+/* ── benches ─────────────────────────────────────────────────────── */
+
+function Benches({ world, known, onJar, onPile }: {
+  world: World; known: string[]
+  onJar: (w: World, good: boolean, outcome: string) => void
+  onPile: (w: World, good: boolean, outcome: string) => void
+}) {
+  const [which, setWhich] = useState<'jar' | 'pile'>(known.includes('org-05') ? 'pile' : 'jar')
+  return (
+    <div>
+      <div className="row gap-2" style={{ marginBottom: '.8rem' }}>
+        <button className={`btn btn-sm ${which === 'jar' ? 'btn-primary' : ''}`} onClick={() => setWhich('jar')}>Leyden jar</button>
+        <button className={`btn btn-sm ${which === 'pile' ? 'btn-primary' : ''}`} onClick={() => setWhich('pile')} disabled={!known.includes('org-05')}>Voltaic pile{!known.includes('org-05') && ' · sealed'}</button>
+      </div>
+      <div key={which} className="wv-pane">
+        {which === 'jar'
+          ? <DesignBench world={world} known={known} onBuilt={(w, _o, good, outcome) => onJar(w, good, outcome)} />
+          : <PileBench world={world} known={known} onBuilt={onPile} />}
+      </div>
+    </div>
+  )
+}
+
+function PileBench({ world, known, onBuilt }: { world: World; known: string[]; onBuilt: (w: World, good: boolean, outcome: string) => void }) {
+  const [plan, setPlan] = useState<PilePlan>({ n: 6, area: 20 })
+  const [pi, setPi] = useState('')
+  const [last, setLast] = useState<Out[] | null>(null)
+  const ph = useMemo(() => pilePhysics(plan), [plan])
+  const theory = known.includes('circ-01')
+  const needs = pileNeeds(plan)
+  const enough = (Object.entries(needs) as [ItemId, number][]).every(([k, n]) => (world.inv[k] ?? 0) >= n) && (world.inv.pot ?? 0) > 0
+  const piN = parseFloat(pi)
+  const planned = Number.isFinite(piN) && piN >= 0
+  const build = () => {
+    const res = buildPile(world, plan, planned ? piN : null)
+    setLast(res.out)
+    onBuilt(res.w, res.predictedWell, res.outcome)
+  }
+  return (
+    <div className="wv-bench">
+      <div className="wv-bench-head">
+        <PileSketch plan={plan} />
+        <div className="grow">
+          <h3 style={{ margin: 0 }}>Voltaic pile → a cup of water</h3>
+          <p className="tiny dim" style={{ margin: '.3rem 0' }}>
+            Each zinc–copper pair in brine ≈ {PILE.emf} V · wet hide ≈ {PILE.rho} Ω·m, {PILE.t * 1000} mm thick · the water cell ≈ {PILE.rWater} Ω and pushes back ≈ {PILE.back} V · more than {PILE.squeeze} layers in one column squeezes the brine out
+          </p>
+          {theory
+            ? <div className="wv-formula"><Markup text={'$r = \\dfrac{\\rho t}{A}$, $\\quad I = \\dfrac{N\\mathcal{E} - V_{back}}{N r + R_{water}}$'} /></div>
+            : <p className="tiny" style={{ color: '#fcd34d' }}>You have not yet learned to calculate a circuit (the Hall teaches it in “{CHAPTER_BY_ID['circ-01']?.title ?? 'circ-01'}”). You can still build — blind.</p>}
+        </div>
+      </div>
+      <div className="wv-sliders">
+        <label>Cells (pairs) <span className="mono">{plan.n}</span>
+          <input type="range" min={1} max={60} step={1} value={plan.n} onChange={e => setPlan({ ...plan, n: +e.target.value })} />
+        </label>
+        <label>Disc area <span className="mono">{plan.area} cm²</span>
+          <input type="range" min={5} max={100} step={5} value={plan.area} onChange={e => setPlan({ ...plan, area: +e.target.value })} />
+        </label>
+      </div>
+      <div className="wv-calc">
+        <div>
+          <span className="eyebrow">Your plan</span>
+          <p className="tiny dim" style={{ margin: '.2rem 0 .5rem' }}>Predict the current through the water. Within 10 % strengthens Mind.</p>
+          <label className="wv-in">I <input inputMode="decimal" value={pi} onChange={e => setPi(e.target.value)} placeholder="?" /> mA</label>
+        </div>
+        <div>
+          <span className="eyebrow">{theory ? 'The bench’s numbers' : 'What you can see'}</span>
+          <table className="tbl wv-calc-tbl"><tbody>
+            <tr><td>Total EMF</td><td className="mono">{(plan.n * PILE.emf).toFixed(1)} V</td><td>{ph.E <= PILE.back && <span className="wv-chip no">too low to split water</span>}</td></tr>
+            <tr><td>Internal resistance</td><td className="mono">{theory ? `${ph.R.toFixed(1)} Ω` : '?'}</td><td>{plan.n > PILE.squeeze && <span className="wv-chip no">column too tall</span>}</td></tr>
+            <tr><td>Current in the water</td><td className="mono">{theory && planned ? `${(ph.I * 1000).toFixed(1)} mA` : '?'}</td><td className="tiny dim">{theory && !planned ? 'write your plan first' : ''}</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div className="row gap-2 wrap" style={{ alignItems: 'center' }}>
+        <span className="wv-needs">
+          {(Object.entries(needs) as [ItemId, number][]).map(([k, n]) => <span key={k} className={`wv-chip ${(world.inv[k] ?? 0) >= n ? 'ok' : 'no'}`} title={SOURCE[k] ? `Found: ${SOURCE[k]}` : ''}>{ITEMS[k].name} {Math.min(world.inv[k] ?? 0, n)}/{n}</span>)}
+          <span className={`wv-chip tool ${(world.inv.pot ?? 0) ? 'ok' : 'no'}`}>a pot of water</span>
+        </span>
+        <span className="grow" />
+        <button className="btn btn-primary" disabled={!enough || world.region !== 'village'} onClick={build}>{planned ? 'Build and test' : 'Build without a plan'}</button>
+      </div>
+      <p className="tiny dim">Each copper or zinc bead gives {PILE.discsPer} discs. More cells raise the voltage; bigger discs lower the resistance.</p>
+      {last && <div className="wv-turn is-new" style={{ marginTop: '.6rem' }}>{last.map((x, j) => <div key={j} className={`wv-out wv-${x.kind}`}>{x.text}</div>)}</div>}
+    </div>
+  )
+}
+
+function PileSketch({ plan }: { plan: PilePlan }) {
+  const shown = Math.min(plan.n, 24)
+  const w = 20 + Math.sqrt(plan.area) * 5
+  const h = 96 / Math.max(8, shown)
+  return (
+    <svg viewBox="0 0 120 120" className="wv-jar" aria-hidden="true">
+      {Array.from({ length: shown }, (_, i) => {
+        const y = 108 - (i + 1) * h
+        return (
+          <g key={i}>
+            <rect x={60 - w / 2} y={y} width={w} height={h * 0.34} fill="#c97a45" />
+            <rect x={60 - w / 2} y={y + h * 0.34} width={w} height={h * 0.33} fill="#9aa6b2" />
+            <rect x={60 - w / 2 + 2} y={y + h * 0.67} width={w - 4} height={h * 0.33} fill="#5b4a33" />
+          </g>
+        )
+      })}
+      {plan.n > PILE.squeeze && <text x="60" y="116" textAnchor="middle" className="wv-jar-n" style={{ fill: '#fca5a5' }}>brine leaking</text>}
+      <text x="118" y="116" textAnchor="end" className="wv-jar-n">{plan.n > PILE.squeeze ? "" : `${plan.n} cells`}</text>
+    </svg>
+  )
+}
+
+/* ── people and quests ───────────────────────────────────────────── */
+
+function People({ world, known, person, setPerson, here, onQuest }: {
+  world: World; known: string[]; person: PersonId; setPerson: (p: PersonId) => void; here: PersonId[]
+  onQuest: (id: string, how: 'accept' | 'complete') => void
+}) {
+  const all = (Object.keys(PEOPLE) as PersonId[])
+  const cur = PEOPLE[person]
+  const qs = questsOf(world, person, known)
+  const present = here.includes(person)
+  const v = VILLAGERS.find(x => x.id === person)
+  const said = v ? v.lines[world.day % v.lines.length] : '“You came a long way. What do you have to trade?”'
+  return (
+    <div className="wv-people-pane">
+      <div className="row gap-2 wrap" style={{ marginBottom: '.8rem' }}>
+        {all.map(id => {
+          const mark = questsOf(world, id, known).some(x => x.s === 'ready') ? ' ✓' : questsOf(world, id, known).some(x => x.s === 'offered') ? ' !' : ''
+          return <button key={id} className={`btn btn-sm ${person === id ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setPerson(id)}>{PEOPLE[id].name}{mark}</button>
+        })}
+      </div>
+      <div className="wv-talker">
+        <span className="wv-face wv-face-lg">{cur.name[0]}</span>
+        <div className="grow">
+          <strong>{cur.name}</strong> <span className="tiny dim">{cur.role} · {cur.where === 'village' ? 'Kaelmar' : 'the red hills'}</span>
+          <p className="small" style={{ margin: '.3rem 0 0' }}>{present ? said : `${cur.name} is not here. Find them in ${cur.where === 'village' ? 'the village' : 'the red hills'}.`}</p>
+        </div>
+      </div>
+      <div className="wv-recipes">
+        {qs.length === 0 && <p className="muted small">{cur.name} has nothing to ask of you yet. Some requests only come once the Hall has taught you enough to answer them.</p>}
+        {qs.map(({ q, s }) => (
+          <div key={q.id} className={`wv-recipe wv-quest is-${s}`}>
+            <div className="row gap-2">
+              <strong className="grow">{q.title}</strong>
+              <span className={`wv-chip ${s === 'ready' ? 'ok' : s === 'done' ? '' : 'warn'}`}>{s === 'offered' ? 'new' : s === 'active' ? 'in progress' : s === 'ready' ? 'ready' : 'done'}</span>
+            </div>
+            {s === 'offered' && <p className="small" style={{ margin: 0 }}><em>{q.offer}</em></p>}
+            {s !== 'done' && <span className="tiny">Goal: {q.goal}</span>}
+            {s === 'offered' && <button className="btn btn-sm btn-primary" style={{ alignSelf: 'flex-start' }} disabled={!present} onClick={() => onQuest(q.id, 'accept')}>Accept</button>}
+            {s === 'ready' && <button className="btn btn-sm btn-primary" style={{ alignSelf: 'flex-start' }} disabled={!present} onClick={() => onQuest(q.id, 'complete')}>{q.id === 'nollet-line' ? 'Gather the village' : 'Hand it over'}</button>}
+            {(s === 'offered' || s === 'ready') && !present && <span className="tiny dim">Go to {cur.name} to do this.</span>}
+            {s === 'done' && <span className="tiny dim">{q.xp} XP earned.</span>}
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
 

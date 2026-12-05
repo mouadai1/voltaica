@@ -68,6 +68,9 @@ export const RECIPES: Recipe[] = [
   { id: 'foil', name: 'Beat foil', gives: { foil: 2 }, needs: { copper: 1 }, tools: ['knife'], skill: 'mining', hours: 3, stamina: 15, know: 'org-04',
     key: 'The jar needs a metal coat inside and out. Copper beaten thin will serve.',
     text: 'Between two flat stones, hour after hour, the bead spreads into a sheet thin enough to see light through at the edges.' },
+  { id: 'zinc', name: 'Distil zinc', gives: { zinc: 1 }, needs: { calamine: 3, charcoal: 4, clay: 2 }, tools: ['pot'], at: 'kiln', skill: 'pottery', min: 4, hours: 8, stamina: 25, know: 'org-05',
+    key: 'Zinc boils before it can run out of its ore: in an open fire it escapes as vapour and burns to white ash. Seal the calamine and charcoal in a clay retort, let the vapour pass down a cool clay neck, and it condenses as metal. Smelters in India did exactly this, centuries before Europe could.',
+    text: 'You seal the retort with wet clay and fire it from below for a whole day. When you crack the cold neck open, beads of grey metal cling inside like frost.' },
   { id: 'compass', name: 'Floating compass', gives: { compass: 1 }, needs: { lodestone: 1, reeds: 1 }, tools: ['pot'], skill: 'woodwork', hours: 1, stamina: 3, know: 'em-01',
     key: 'A lodestone free to turn will point the same way every time. Float it, and the water is the bearing.',
     text: 'You set the lodestone on a little reed raft in a bowl of water. It swings, wobbles, and settles.' },
@@ -79,7 +82,7 @@ export const RECIPE_BY_ID = Object.fromEntries(RECIPES.map(r => [r.id, r])) as R
 export const SOURCE: Partial<Record<ItemId, string>> = {
   reeds: 'river bend, salt marsh', flint: 'river bend, red hills', wood: 'old forest, the village', clay: 'river bend',
   flatstone: 'river bend, the village', sulphur: 'salt marsh', shells: 'amber shore', saltwort: 'salt marsh',
-  whitesand: 'amber shore (the high dunes)', copperore: 'red hills', lodestone: 'red hills', amber: 'amber shore', hide: 'hunting in the old forest',
+  whitesand: 'amber shore (the high dunes)', copperore: 'red hills', calamine: 'red hills (or trade with Maro)', brine: 'salt marsh', lodestone: 'red hills', amber: 'amber shore', hide: 'hunting in the old forest',
 }
 
 export type Readiness = { ok: true } | { ok: false; sealed?: string; missing: string[] }
@@ -318,6 +321,111 @@ export function buildJars(w0: World, p: JarPlan, predicted: { C: number; energy:
     note(w, { kind: outcome === 'dangerous' ? 'failure' : 'build', title: `Leyden ${p.n > 1 ? 'battery' : 'jar'} — ${outcome}`, text: outcome === 'dangerous' ? 'It worked too well. Stored energy grows with capacitance and with the square of voltage.' : 'Glass between two foils: the first capacitor.', numbers: nums, lesson: 'phys-08' })
     trainSkill(w, 'pottery', 10, out)
   }
+  spend(w, 3, 15)
+  w.log = [...w.log, out].slice(-40)
+  return { w, out, outcome, predictedWell }
+}
+
+/* ── designs: the Voltaic pile ────────────────────────────────────── */
+
+export const PILE = {
+  /** EMF of one zinc–copper pair in brine: roughly 0.7–1 V. */
+  emf: 0.8,
+  /** Brine-soaked hide: about 1 Ω·m, about 1 mm thick. r = ρt/A. */
+  rho: 1.0,
+  t: 1e-3,
+  /** Splitting water needs about 1.8 V across the cell in practice (1.23 V in theory, plus losses at the wires). */
+  back: 1.8,
+  /** The water cell: river water between two wires, about 40 Ω. */
+  rWater: 40,
+  /** Above this many cells in one column, the weight squeezes the brine out of the lower layers. */
+  squeeze: 40,
+  /** One copper or zinc bead makes this many discs. */
+  discsPer: 4,
+} as const
+
+export interface PilePlan { n: number; area: number /* cm² */ }
+
+export function pilePhysics(p: PilePlan) {
+  const E = p.n * PILE.emf
+  const r1 = (PILE.rho * PILE.t) / (p.area * 1e-4)
+  const R = p.n * r1
+  const drive = E - PILE.back
+  const I = drive > 0 ? drive / (R + PILE.rWater) : 0
+  const Vload = drive > 0 ? PILE.back + I * PILE.rWater : E
+  const Isc = E / R
+  // Faraday: 2 electrons per H2 molecule; 1 A for an hour gives about 418 cm³ of hydrogen at 0 °C.
+  const h2 = I * 3600 / (2 * 96485) * 22414
+  return { E, r1, R, I, Vload, Isc, h2 }
+}
+
+export const pileNeeds = (p: PilePlan): Partial<Record<ItemId, number>> => ({
+  copper: Math.ceil(p.n / PILE.discsPer), zinc: Math.ceil(p.n / PILE.discsPer),
+  hide: Math.ceil(p.n / 8), brine: Math.ceil(p.n / 10),
+})
+
+export interface PileResult { w: World; out: Out[]; outcome: 'dead' | 'weak' | 'sound' | 'squeezed'; predictedWell: boolean }
+
+/**
+ * Build the pile and put its wires into a cup of water.
+ * - Total EMF under ~1.8 V: nothing happens at the wires.
+ * - Current under 5 mA: a few bubbles over hours.
+ * - More than 40 cells in one column: the brine is squeezed out; it works for minutes, then dies.
+ * - Above ~30 V, touching both ends with wet hands gives a hard jolt (minor injury).
+ * Prediction: the current, in mA, within 10 %.
+ */
+export function buildPile(w0: World, p: PilePlan, predictedmA: number | null): PileResult {
+  const out: Out[] = []
+  const need = pileNeeds(p)
+  for (const [k, n] of Object.entries(need) as [ItemId, number][]) {
+    if ((w0.inv[k] ?? 0) < n) { out.push({ kind: 'warn', text: `You need ${n} ${ITEMS[k].name.toLowerCase()} for this pile.` }); return { w: w0, out, outcome: 'dead', predictedWell: false } }
+  }
+  if (w0.region !== 'village' || !(w0.inv.pot ?? 0)) {
+    out.push({ kind: 'warn', text: 'Build it in the village, with a fired pot of water for the test.' })
+    return { w: w0, out, outcome: 'dead', predictedWell: false }
+  }
+  const w: World = structuredClone(w0)
+  w.tick += 1
+  for (const [k, n] of Object.entries(need) as [ItemId, number][]) w.inv[k] = (w.inv[k] ?? 0) - n
+  const ph = pilePhysics(p)
+  const mA = ph.I * 1000
+  const nums = `${p.n} cells × ${PILE.emf} V = ${ph.E.toFixed(1)} V · discs ${p.area} cm², r = ${ph.r1.toFixed(2)} Ω per cell, ${ph.R.toFixed(1)} Ω in all · I = (E − ${PILE.back} V)/(R + ${PILE.rWater} Ω) = ${mA.toFixed(1)} mA · about ${ph.h2.toFixed(1)} cm³ of hydrogen an hour`
+
+  let predictedWell = false
+  if (predictedmA !== null) {
+    predictedWell = mA > 0 ? Math.abs(predictedmA - mA) / mA <= 0.1 : predictedmA === 0
+    out.push(predictedWell
+      ? { kind: 'skill', text: `Your plan held: you predicted ${predictedmA} mA.` }
+      : { kind: 'warn', text: `You predicted ${predictedmA} mA; the water cell takes ${mA.toFixed(1)} mA. Did you subtract the ${PILE.back} V the water pushes back with, and count every cell’s resistance?` })
+    if (predictedWell) bumpStat(w, 'mind', out)
+  }
+
+  let outcome: PileResult['outcome']
+  w.inv.pile = (w.inv.pile ?? 0) + 1
+  out.push({ kind: 'gain', text: `+1 Voltaic pile (${p.n} cells)` })
+  if (ph.E <= PILE.back) {
+    outcome = 'dead'
+    out.push({ kind: 'narr', text: `You touch the wires to your tongue: a faint sour tingle, as Volta described. But in the water, nothing. ${ph.E.toFixed(1)} V is not enough to pull water apart — it needs about ${PILE.back}.` })
+  } else if (p.n > PILE.squeeze) {
+    outcome = 'squeezed'
+    out.push({ kind: 'warn', text: `Bubbles stream from both wires — then slow, and stop. Brine is weeping out of the bottom of the column: ${p.n} layers is too heavy, and the lower cloths have been pressed dry. Build two shorter columns and join them instead.` })
+  } else if (mA < 5) {
+    outcome = 'weak'
+    out.push({ kind: 'narr', text: ph.R > PILE.rWater
+      ? `After a long wait, a few tiny bubbles cling to the wires. ${mA.toFixed(1)} mA. The pile has the voltage, but its own resistance (${ph.R.toFixed(0)} Ω) strangles the current: bigger discs would help more than more of them.`
+      : `After a long wait, a few tiny bubbles cling to the wires. ${mA.toFixed(1)} mA. ${ph.E.toFixed(1)} V is barely more than the ${PILE.back} V the water pushes back with; a few more cells would make all the difference.` })
+  } else {
+    outcome = 'sound'
+    out.push({ kind: 'narr', text: `Fine bubbles rise from both wires at once — twice as many from one as from the other. Hydrogen and oxygen, two to one: you are taking water apart. ${mA.toFixed(0)} mA, steadily, for as long as the brine stays wet.` })
+    if (!w.flags.includes('pile:electrolysis')) w.flags.push('pile:electrolysis')
+  }
+  if (ph.E > 30) {
+    const hurt = 6
+    w.health = Math.max(1, w.health - hurt)
+    out.push({ kind: 'warn', text: `Checking the ends with wet hands, you take ${ph.E.toFixed(0)} V through your arms. Your fingers jump. (−${hurt} health)` })
+  }
+  note(w, { kind: outcome === 'sound' ? 'build' : 'failure', title: `Voltaic pile — ${outcome}`, text: outcome === 'sound' ? 'Two metals and a wet layer, repeated: the first source of steady current.' : 'A pile is a voltage and a resistance in series. Both matter.', numbers: nums, lesson: 'org-05' })
+  trainSkill(w, 'mining', 8, out)
   spend(w, 3, 15)
   w.log = [...w.log, out].slice(-40)
   return { w, out, outcome, predictedWell }

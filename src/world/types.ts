@@ -13,6 +13,7 @@ export type ItemId =
   | 'whitesand' | 'saltwort' | 'plantash' | 'lime' | 'charcoal' | 'copper' | 'foil' | 'glassjar'
   | 'cord' | 'knife' | 'spear' | 'line' | 'basket' | 'rawpot' | 'pot'
   | 'versorium' | 'globe' | 'compass' | 'leyden'
+  | 'calamine' | 'zinc' | 'pile'
 
 export interface ItemDef { id: ItemId; name: string; kind: 'food' | 'material' | 'curio' | 'tool' | 'apparatus'; food?: number; note: string }
 

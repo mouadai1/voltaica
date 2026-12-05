@@ -40,6 +40,9 @@ export const ITEMS: Record<ItemId, ItemDef> = {
   versorium: { id: 'versorium', name: 'Versorium', kind: 'apparatus', note: 'A straw needle balanced on a thorn. Gilbert’s first instrument: it turns towards anything charged.' },
   globe:     { id: 'globe', name: 'Sulphur globe', kind: 'apparatus', note: 'A ball of sulphur cast in a clay mould, on a wooden axle. Spin it against a dry palm and it charges.' },
   compass:   { id: 'compass', name: 'Floating compass', kind: 'apparatus', note: 'A sliver of lodestone on a reed raft in a pot of water. It turns until it points north.' },
+  calamine:  { id: 'calamine', name: 'Calamine', kind: 'material', note: 'A pale, heavy stone the hill people grind for ointment. It is zinc carbonate — zinc joined to carbon and oxygen.' },
+  zinc:      { id: 'zinc', name: 'Zinc', kind: 'material', note: 'A bluish-grey metal. Paired with copper in salt water, it gives up electrons more readily than copper does.' },
+  pile:      { id: 'pile', name: 'Voltaic pile', kind: 'apparatus', note: 'Copper, zinc, brine-soaked hide, copper, zinc… A column that pushes a steady current, not a single spark.' },
   leyden:    { id: 'leyden', name: 'Leyden jar', kind: 'apparatus', note: 'Foil inside and out, glass between. It stores charge from the globe and gives it all back at once.' },
 }
 
@@ -121,6 +124,7 @@ export const REGIONS: Record<RegionId, RegionDef> = {
       { item: 'copperore', weight: 2, min: 1, max: 2, skill: 'mining' },
       { item: 'lodestone', weight: 1, min: 1, max: 1, skill: 'mining' },
       { item: 'flint', weight: 1, min: 1, max: 2, skill: 'mining' },
+      { item: 'calamine', weight: 1, min: 1, max: 1, skill: 'mining' },
     ],
     danger: { name: 'a rockfall', chance: 0.1, stat: 'eye', hurt: 15, text: 'Stones clatter down the slope. One catches your shoulder.' },
     arrive: ['The hills are bare and red. Someone is watching you from a ridge.', 'Green stains on the rock, like old bronze.'],

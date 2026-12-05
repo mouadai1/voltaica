@@ -1041,7 +1041,7 @@ a.campaign-card:hover { border-color: var(--arc); transform: translateY(-1px); }
 
 .jr-hud {
   position: sticky; top: var(--topbar); z-index: 5; display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
-  padding: .65rem .2rem; margin-bottom: .8rem; background: linear-gradient(#070c17 75%, transparent); backdrop-filter: blur(4px);
+  padding: .65rem .2rem; margin-bottom: .8rem; background: linear-gradient(#070c17 92%, transparent); backdrop-filter: blur(4px);
 }
 .jr-hud-act { display: block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3, #6b7a96); }
 .jr-hud-title { font-size: .95rem; color: var(--ink); }
@@ -1283,3 +1283,36 @@ a.campaign-card:hover { border-color: var(--arc); transform: translateY(-1px); }
 .wv-entry-failure { border-left-color: #f87171; }
 .wv-entry-build { border-left-color: #d6a76a; }
 .wv-nums { color: #fde68a; background: #0e0a06; padding: .3rem .45rem; border-radius: 4px; white-space: normal; }
+
+/* memory scenes: sepia, a different light */
+.jr-figure { position: relative; padding: .55rem .9rem .6rem; margin-left: 1.2rem; border-radius: 10px; background: linear-gradient(135deg, rgba(120,84,40,.22), rgba(60,40,20,.18)); border: 1px solid rgba(214,167,106,.35); color: #f3e6cf; font-family: Georgia, 'Times New Roman', serif; animation: jr-in .5s ease both; }
+.jr-figure-name { display: block; font-family: inherit; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #d6a76a; margin-bottom: .15rem; }
+
+/* era interlude */
+.journey.jr-era { max-width: 720px; min-height: 80vh; display: grid; place-items: center; text-align: center; }
+.jr-era::before { background: radial-gradient(600px 400px at 50% 30%, rgba(214,167,106,.12), transparent 70%); }
+.jr-era-inner { display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 2rem 1rem; }
+.jr-era-num { letter-spacing: .4em; text-transform: uppercase; font-size: .78rem; color: #d6a76a; animation: jr-in .8s ease both; }
+.jr-era-title { font-size: clamp(2rem, 6vw, 3.2rem); margin: 0; font-family: Georgia, serif; font-weight: 400; color: #f4e6d0; animation: jr-era-rise 1.2s .2s ease both; }
+@keyframes jr-era-rise { from { opacity: 0; letter-spacing: .3em; filter: blur(6px); } to { opacity: 1; letter-spacing: .01em; filter: none; } }
+.jr-era-skip { font-size: .8rem; color: #a99073; font-family: ui-monospace, monospace; animation: jr-in .8s .6s ease both; }
+.jr-era-line { margin: 0; max-width: 56ch; color: #e8dcc6; line-height: 1.7; opacity: 0; animation: jr-in .9s ease forwards; }
+.jr-era-next { color: #a5f3fc; }
+.jr-era-go { opacity: 0; animation: jr-in .6s ease forwards; margin-top: 1rem; }
+@media (prefers-reduced-motion: reduce) { .jr-era-line, .jr-era-go, .jr-era-title { animation-duration: .01s !important; animation-delay: 0s !important; } }
+
+/* people & quests */
+.wv-people { display: flex; flex-direction: column; gap: .3rem; margin-top: .4rem; }
+.wv-person { display: flex; align-items: center; gap: .55rem; width: 100%; text-align: left; cursor: pointer; padding: .4rem .55rem; border-radius: 6px; border: 1px solid #3a2c1d; background: #1a130c; color: #f1e4cf; transition: border-color .15s, transform .15s; }
+.wv-person:hover { border-color: #d6a76a; transform: translateX(2px); }
+.wv-person.is-offered { border-color: #6b5417; }
+.wv-person.is-ready { border-color: #2f5f3f; }
+.wv-face { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8a6a44, #3a2a18); color: #f4e6d0; font-family: Georgia, serif; font-size: .9rem; }
+.wv-face-lg { width: 44px; height: 44px; font-size: 1.3rem; }
+.wv-mark { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #d6a76a; color: #1a1208; font-weight: 700; font-size: .75rem; animation: wv-pulse 2s ease-in-out infinite; }
+.wv-mark.ready { background: #4ade80; }
+.wv-talker { display: flex; gap: .8rem; align-items: flex-start; padding: .7rem; border-radius: 8px; background: #160f09; border: 1px solid #3a2c1d; margin-bottom: .7rem; }
+.wv-quest.is-done { opacity: .6; }
+.wv-quest.is-ready { border-color: #2f5f3f; background: #10190f; }
+.jr-hud { flex-wrap: wrap; row-gap: .4rem; }
+.jr-hud > .grow { min-width: 200px; }

@@ -1,3 +1,4 @@
+import { MEMORIES } from './memories'
 import type { Lesson, Stage } from '../curriculum/types'
 import { SCHOOL_BY_ID } from '../curriculum'
 import type { Beat, Line, Overlay } from './types'
@@ -96,6 +97,17 @@ export function chapterBeats(l: Lesson, ov: Overlay | undefined, opensSchool: bo
     }
     const ask = ov?.ask?.[sec.stage]
     if (ask) beats.push({ kind: 'talk', id: `${l.id}-${sec.stage}`, prompt: ask.prompt, options: ask.options })
+    const mem = MEMORIES[l.id]
+    if (mem && mem.stage === sec.stage) {
+      const flag = `mem-${l.id}`
+      beats.push({ kind: 'talk', id: `${l.id}-memory`, prompt: `The Instructor holds out a hand. “I can take you there — ${mem.place}. You will see ${mem.who}, and they will not see you.”`, options: [
+        { text: '“Take me.”', set: flag, trust: 1 },
+        { text: '“Tell me instead.”' },
+      ] })
+      beats.push({ kind: 'line', who: 'narrator', text: `*The Hall folds away. ${mem.place}.*`, when: `flag:${flag}` })
+      for (const x of mem.lines) beats.push({ kind: 'line', ...x, when: `flag:${flag}` })
+      beats.push({ kind: 'line', who: 'narrator', text: '*The room thins like smoke, and the Hall of Currents is around you again.*', when: `flag:${flag}` })
+    }
     for (const b of sec.blocks) {
       if (b.kind === 'prose') speak(b.text).forEach(x => beats.push({ kind: 'line', ...x }))
       else if (b.kind === 'story') beats.push({ kind: 'line', who: 'narrator', text: b.text })

@@ -164,6 +164,75 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "A classifier achieves 98 % accuracy on a dataset with 2 % faults. Why might it be useless?"
   ]
  },
+ "adv-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "How many parameters has a 1-D convolution with 3 input channels, kernel length 5 and 16 output channels (with biases)?",
+   "Three stacked 1-D convolutions with kernel 3 and dilations 1, 2 and 4 (stride 1): what is the receptive field, in samples?",
+   "Which practice causes data leakage in a fault-classification study?",
+   "What is the main strength of attention compared with a recurrent network for long sequences?",
+   "Which 2017 paper introduced the Transformer architecture?"
+  ]
+ },
+ "adv-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A feeder's CVR factor is 0.7. What percentage energy reduction results from lowering voltage by 2.5 %?",
+   "How long, in milliseconds, does it take to transmit a 1000-byte message over a 10 Mbit/s link (transmission time only)?",
+   "What does FLISR do?",
+   "What is \"rebound\" in demand response?",
+   "Which standard governs communication and data models inside substations?"
+  ]
+ },
+ "adv-10": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Using the IEEE C57.91 formula, what is the ageing acceleration factor at a hot-spot temperature of 130 °C?",
+   "A Weibull distribution has η = 25 years and β = 2.5. What is the probability of surviving 20 years, in per cent?",
+   "What does a Weibull shape parameter β > 1 indicate?",
+   "A battery's capacity is 90 % and falls by 0.5 percentage points per month. In how many months will it reach the 80 % end-of-life threshold, by linear extrapolation?",
+   "How should inspection intervals relate to the P–F interval?"
+  ]
+ },
  "circ-01": {
   "stages": [
    "history",

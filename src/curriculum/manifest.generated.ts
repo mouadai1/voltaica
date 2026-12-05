@@ -1836,5 +1836,97 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "What is the main advantage of a breaker-and-a-half arrangement?",
    "A protection CT has ratio 1200/1. What secondary current, in amperes, flows during a 31.5 kA fault, if the CT does not saturate?"
   ]
+ },
+ "ps-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "How is an off-diagonal element $Y_{ik}$ of the bus admittance matrix formed?",
+   "A bus connects through lines with admittances $-j8$ and $-j12$ pu to two other buses and has a shunt capacitor of $+j0.5$ pu. What is the imaginary part of its diagonal element $Y_{ii}$, in per unit?",
+   "Why is the bus admittance matrix of a large network sparse?",
+   "What does the diagonal element $Z_{ii}$ of the bus impedance matrix represent?",
+   "What is the role of the slack bus in a load-flow model?"
+  ]
+ },
+ "ps-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Which two quantities are specified at a PV (generator) bus?",
+   "Using the DC approximation, how much real power (pu) flows on a line of reactance 0.05 pu with an angle difference of 3° across it?",
+   "What does it usually mean when a Newton–Raphson load flow diverges at heavy load, with correct data?",
+   "On a mostly reactive transmission line, which mainly determines reactive power flow?",
+   "What makes Newton–Raphson's convergence \"quadratic\"?"
+  ]
+ },
+ "ps-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "For a single-line-to-ground fault, how are the sequence networks connected?",
+   "At a bus, $X_1 = X_2 = 0.2$ pu and $X_0 = 0.1$ pu. What is the single-line-to-ground fault current in per unit?",
+   "Why can zero-sequence current not pass through a star–delta transformer from the star side to the delta-side network?",
+   "Using the IEC formula, what is the peak factor κ for a circuit with X/R = 10?",
+   "Who presented the method of symmetrical components in 1918?"
+  ]
+ },
+ "ps-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "An IEC standard inverse relay has TMS 0.2. How long does it take, in seconds, to trip at 5 times its pickup?",
+   "What principle does differential protection rely on?",
+   "Why does zone 1 of a distance relay usually cover only about 80 % of the line?",
+   "How does a transformer differential relay avoid tripping on magnetising inrush?",
+   "Which pair devised the circulating-current differential scheme in 1904?"
+  ]
  }
 }

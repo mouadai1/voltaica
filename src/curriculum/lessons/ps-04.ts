@@ -158,7 +158,7 @@ Disconnectors have no such capability. Opening one under load draws an arc that 
 
 **Coordinate insulation.** Arresters at transformer terminals and line entries; clearances and creepage distances suited to pollution levels (coastal and desert sites need more).
 
-**Digitise.** IEC 61850 replaces copper wiring between relays with Ethernet messaging; merging units digitise CT and VT signals in the yard ([[ps-13|SCADA and automation]]).
+**Digitise.** IEC 61850 replaces copper wiring between relays with Ethernet messaging; merging units digitise CT and VT signals in the yard ([[ps-14|SCADA and automation]]).
 
 **Maintain by condition.** Dissolved-gas analysis of transformer oil, breaker timing tests, partial-discharge monitoring in GIS, and thermal imaging of joints find problems before failures.` },
       ],

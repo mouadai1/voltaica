@@ -96,6 +96,18 @@ export const ERAS: Partial<Record<SchoolId, Era>> = {
     ],
     next: 'The Hall will now teach the grid itself: lines and per-unit, load flow, faults and protection, earthing, stability, and how operators see it all.',
   },
+  'renewables': {
+    numeral: 'VIII', title: 'The Age of Sun and Wind', skip: 90,
+    world: [
+      'For a century the grid burned what the ground had stored. Then glass panels and white blades began to harvest what fell from the sky each day — light that had always been there, wind that had always blown.',
+      'They were cheap and endless, and they came when the weather chose. The work of the age was learning to catch them, store them, and decide, minute by minute, what to do with them.',
+    ],
+    village: w => [
+      did(w, 'era:VII') ? 'Kaelmar has grown since the season of lines and huts. Its fires still need wood — but the sun crosses the valley every day, and the wind from the pass never quite stops.' : 'Seasons pass in Kaelmar.',
+      'Wen asks why the drying racks on the south slope always finish first. You point at the sky, and then, slowly, at the copper in your pack.',
+    ],
+    next: 'The Hall will now teach the harvest: solar cells and arrays, tracking the maximum, wind, batteries and hydrogen, and how a small grid decides what to do with what it catches.',
+  },
 }
 
 export function advanceEra(w0: World, era: Era): World {

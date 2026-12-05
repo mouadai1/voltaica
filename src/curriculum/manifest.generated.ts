@@ -2227,5 +2227,74 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "An electrolyser system uses 52 kWh per kg. What is its efficiency on a lower-heating-value basis (33.3 kWh/kg), in per cent?",
    "Who first demonstrated a hydrogen–oxygen fuel cell, in 1839?"
   ]
+ },
+ "ren-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Over five days, a system faces 200 kWh of demand per day and fails to supply 0, 15, 40, 0 and 5 kWh. What is its LPSP, in per cent?",
+   "What is the capital recovery factor for a 10-year life at 8 % discount rate?",
+   "Why is a small diesel generator often included in a solar–battery mini-grid?",
+   "What does an iso-reliability curve show?",
+   "How does shifting flexible loads to daytime affect a solar–battery system?"
+  ]
+ },
+ "ren-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the essential difference between grid-following and grid-forming converters?",
+   "A grid-forming source with 0.15 pu reactance delivers 0.6 pu at 1 pu voltages. What is its power angle, in degrees?",
+   "A breaker closes in 80 ms and the slip frequency is 0.25 Hz. What advance angle, in degrees, should the synchroniser use?",
+   "Why might overcurrent protection fail to detect faults in an inverter-only island?",
+   "What does a virtual synchronous machine add compared with simple droop?"
+  ]
+ },
+ "ren-10": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A battery has 0.95 charge and 0.95 discharge efficiency. Energy is bought at 0.10 €/kWh. What is the minimum later price, in €/kWh, at which discharging it breaks even (ignoring degradation)?",
+   "What does model predictive control do at each time step?",
+   "Why is a terminal state-of-charge constraint needed in a daily battery optimisation?",
+   "Which feature makes dispatch with diesel generators a mixed-integer problem?",
+   "In the worked example, how much did the optimal dispatch save compared with having no battery, in per cent?"
+  ]
  }
 }

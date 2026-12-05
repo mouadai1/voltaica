@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **95 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **98 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -195,7 +195,7 @@ Generation to consumer. Per-unit modelling, transmission lines, substations and 
 
 ### School VIII — Renewable Energy
 
-*Generation without fuel* · 10 lessons, 7 written · ~13 h
+*Generation without fuel* · 10 lessons, 10 written · ~13 h
 
 PV cell physics, I–V and P–V characteristics and MPPT, wind conversion, batteries and storage, hydrogen, hybrid systems, microgrids and energy management.
 
@@ -208,9 +208,9 @@ PV cell physics, I–V and P–V characteristics and MPPT, wind conversion, batt
 | 5 | ✅ | **Wind energy conversion** — The Betz limit, the power coefficient, turbine regions of operation, and DFIG versus full-converter topologies. | mach-06, pe-12 | 80 |
 | 6 | ✅ | **Batteries and energy storage** — Electrochemistry, the equivalent circuit, state of charge estimation, C-rate, degradation and sizing. | ren-03 | 80 |
 | 7 | ✅ | **Hydrogen production and storage** — Electrolysis, round-trip efficiency, fuel cells, and an honest accounting of where hydrogen competes. | ren-06 | 65 |
-| 8 | · | **Hybrid renewable systems** — Combining sources with complementary profiles, and sizing by loss-of-load probability and cost of energy. | ren-05, ren-06 | 75 |
-| 9 | · | **Microgrids** — Grid-forming and grid-following control, droop, islanded operation, resynchronisation and protection. | ren-08, ps-12 | 85 |
-| 10 | · | **Energy management systems** — Forecasting, unit commitment and dispatch as an optimisation problem with real constraints. | ren-09 | 80 |
+| 8 | ✅ | **Hybrid renewable systems** — Combining sources with complementary profiles, and sizing by loss-of-load probability and cost of energy. | ren-05, ren-06 | 75 |
+| 9 | ✅ | **Microgrids** — Grid-forming and grid-following control, droop, islanded operation, resynchronisation and protection. | ren-08, ps-12 | 85 |
+| 10 | ✅ | **Energy management systems** — Forecasting, unit commitment and dispatch as an optimisation problem with real constraints. | ren-09 | 80 |
 
 **Mission — Design a PV plant with storage** (1600 XP). Size a grid-connected PV installation with battery storage for a given load profile and site, including MPPT, protection and yield.
 

@@ -118,6 +118,52 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Who created the original MATLAB in the late 1970s?"
   ]
  },
+ "adv-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What does an averaged converter model omit?",
+   "A buck converter has L = 47 µH and C = 220 µF. What is the resonant frequency of its averaged model, in hertz?",
+   "Which phenomenon can a fundamental-frequency phasor (RMS) simulation NOT represent?",
+   "Who introduced state-space averaging for switching converters, in 1976?",
+   "What is the main risk in co-simulation?"
+  ]
+ },
+ "adv-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What distinguishes fault isolation from fault detection?",
+   "A Gaussian residual is tested every 10 ms with a two-sided 3σ threshold. How many false alarms per minute should you expect?",
+   "An induction motor runs at 3 % slip on a 50 Hz supply. At what lower and upper frequencies would broken-rotor-bar sidebands appear in the stator current? Enter the lower one, in Hz.",
+   "Why can an observer-based residual shrink while a sensor fault persists?",
+   "A classifier achieves 98 % accuracy on a dataset with 2 % faults. Why might it be useless?"
+  ]
+ },
  "circ-01": {
   "stages": [
    "history",

@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **103 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **105 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -216,7 +216,7 @@ PV cell physics, I–V and P–V characteristics and MPPT, wind conversion, batt
 
 ### School IX — Advanced Engineering
 
-*Modelling, control, intelligence* · 12 lessons, 5 written · ~16 h
+*Modelling, control, intelligence* · 12 lessons, 7 written · ~16 h
 
 Automatic control and state-space modelling, numerical methods and optimisation, simulation in MATLAB/Simulink and Python, fault detection and diagnosis, smart grids, predictive maintenance and digital twins.
 
@@ -227,8 +227,8 @@ Automatic control and state-space modelling, numerical methods and optimisation,
 | 3 | ✅ | **Numerical methods for electrical systems** — Integration schemes, stiffness, step size and why a simulated converter can diverge from the real one. | adv-02 | 75 |
 | 4 | ✅ | **Optimisation** — Convexity, linear and mixed-integer programming, gradient and metaheuristic methods, and problem formulation. | adv-03 | 75 |
 | 5 | ✅ | **MATLAB and Simulink workflow** — Building and validating a model, choosing solvers, and the habits that keep simulations trustworthy. | adv-02 | 70 |
-| 6 | · | **Simulation of electrical systems** — Average versus switched models, EMT versus phasor domain, co-simulation and validation against measurement. | adv-05, adv-03 | 80 |
-| 7 | · | **Fault detection and diagnosis** — Model-based residuals, signal-based features, observers and classifiers — detection, isolation and identification. | adv-06, ps-08 | 90 |
+| 6 | ✅ | **Simulation of electrical systems** — Average versus switched models, EMT versus phasor domain, co-simulation and validation against measurement. | adv-05, adv-03 | 80 |
+| 7 | ✅ | **Fault detection and diagnosis** — Model-based residuals, signal-based features, observers and classifiers — detection, isolation and identification. | adv-06, ps-08 | 90 |
 | 8 | · | **Machine learning in electrical engineering** — Where learned models beat physical ones and where they do not: features, CNNs, sequence models, validation and data leakage. | adv-07 | 90 |
 | 9 | · | **Smart grids** — Measurement, communication, state estimation, demand response and the architecture of an observable network. | adv-08, ps-12 | 75 |
 | 10 | · | **Predictive maintenance** — Condition monitoring signals, degradation models, remaining useful life, and the economics of intervening early. | adv-08, mach-08 | 70 |

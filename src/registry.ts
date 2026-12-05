@@ -4,7 +4,7 @@
 
 export const SIM_IDS = [
   'ohm-lab', 'rc-transient', 'induction-lab', 'coulomb-field', 'voltaic-pile',
-  'capacitor-lab', 'drift-lab', 'rlc-lab', 'phasor-lab', 'torque-lab', 'diode-lab', 'converter-lab', 'swing-lab', 'pv-lab', 'control-lab',
+  'capacitor-lab', 'drift-lab', 'rlc-lab', 'phasor-lab', 'torque-lab', 'diode-lab', 'converter-lab', 'swing-lab', 'pv-lab', 'control-lab', 'fault-lab',
 ] as const
 
 export const FIGURE_IDS = [

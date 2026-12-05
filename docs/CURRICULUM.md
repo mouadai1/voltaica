@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **62 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **66 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -147,16 +147,16 @@ Semiconductor physics through to working instruments. Junctions and diodes, BJTs
 
 ### School VI — Power Electronics
 
-*Switching power* · 12 lessons, 0 written · ~15 h
+*Switching power* · 12 lessons, 4 written · ~15 h
 
 Processing kilowatts with devices that are only ever fully on or fully off. Rectifiers, buck and boost converters, inverters, PWM and modulation, multilevel topologies, harmonics, switching losses, closed-loop and grid-connected control.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
-| 1 | · | **Switching as a design principle** — Why a device that is only ever fully on or fully off can process kilowatts, while a linear one cannot. | elec-04, circ-09 | 55 |
-| 2 | · | **Diode and controlled rectifiers** — Single- and three-phase bridges, firing angle, commutation, and the input current they actually draw. | pe-01, elec-02 | 70 |
-| 3 | · | **The buck converter** — Volt-second balance, CCM and DCM, ripple, and component sizing from first principles. | pe-01 | 80 |
-| 4 | · | **The boost converter** — Stepping voltage up, the right-half-plane zero, and why this topology sits in front of almost every PV array. | pe-03 | 70 |
+| 1 | ✅ | **Switching as a design principle** — Why a device that is only ever fully on or fully off can process kilowatts, while a linear one cannot. | elec-04, circ-09 | 55 |
+| 2 | ✅ | **Diode and controlled rectifiers** — Single- and three-phase bridges, firing angle, commutation, and the input current they actually draw. | pe-01, elec-02 | 70 |
+| 3 | ✅ | **The buck converter** — Volt-second balance, CCM and DCM, ripple, and component sizing from first principles. | pe-01 | 80 |
+| 4 | ✅ | **The boost converter** — Stepping voltage up, the right-half-plane zero, and why this topology sits in front of almost every PV array. | pe-03 | 70 |
 | 5 | · | **Isolated DC–DC converters** — Flyback, forward, full bridge and the resonant family: isolation, transformer design and leakage management. | pe-03, mach-01 | 70 |
 | 6 | · | **Inverters and the single-phase bridge** — Synthesising AC from DC, square wave through to sine, dead time and shoot-through. | pe-03 | 75 |
 | 7 | · | **PWM and modulation strategies** — Sinusoidal, third-harmonic injection and space-vector modulation, compared on the measures that matter. | pe-06 | 80 |

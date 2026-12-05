@@ -14,6 +14,7 @@ const REGISTRY: Record<SimId, React.LazyExoticComponent<React.ComponentType>> = 
   'rlc-lab': lazy(() => import('./RlcLab').then(m => ({ default: m.RlcLab }))),
   'torque-lab': lazy(() => import('./TorqueLab').then(m => ({ default: m.TorqueLab }))),
   'diode-lab': lazy(() => import('./DiodeLab').then(m => ({ default: m.DiodeLab }))),
+  'converter-lab': lazy(() => import('./ConverterLab').then(m => ({ default: m.ConverterLab }))),
   'phasor-lab': lazy(() => import('./PhasorLab').then(m => ({ default: m.PhasorLab }))),
 }
 

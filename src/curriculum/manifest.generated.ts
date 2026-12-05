@@ -1230,6 +1230,98 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "Everything in this chapter was first done with apparatus a careful amateur could build. Before moving on, build it again — with a multimeter, and a notebook, and the discipline of changing one thing at a time."
  },
+ "pe-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why does an ideal switch dissipate no power?",
+   "A linear regulator supplies 3.3 V at 1.5 A from a 9 V supply. How much power does it dissipate, in watts?",
+   "A switch is turned on for 3 µs in every 10 µs period, connecting a 60 V supply to a filter. What average voltage does the filter output?",
+   "What is the main trade-off in choosing a converter's switching frequency?",
+   "What device did General Electric introduce commercially in 1957 that transformed power conversion?"
+  ]
+ },
+ "pe-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the ideal average DC output, in volts, of a three-phase six-pulse diode bridge on a 690 V (line-to-line) supply with a large DC inductance?",
+   "A six-pulse thyristor bridge has $V_{d0} = 540\\ \\text{V}$. At what firing angle, in degrees, is the average output 270 V (ignore overlap)?",
+   "What happens when a thyristor bridge driving a DC motor is fired at $\\alpha > 90°$ while the motor is being driven by its load (for example, a descending hoist)?",
+   "Why does a three-phase six-pulse bridge produce no third-harmonic input current?",
+   "A six-pulse bridge with smooth DC current runs at $\\alpha = 30°$. Ignoring overlap, what is its approximate input power factor?"
+  ]
+ },
+ "pe-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What duty cycle does an ideal buck converter need to produce 5 V from 12 V in continuous conduction?",
+   "A buck converter steps 24 V down to 5 V at 500 kHz with a 10 µH inductor. What is the peak-to-peak inductor ripple current, in amperes?",
+   "In continuous conduction, how does the output voltage of an ideal buck converter depend on load current?",
+   "Why is synchronous rectification (a MOSFET instead of the diode) used in low-voltage buck converters?",
+   "A buck converter has 2 A peak-to-peak inductor ripple. Below what load current, in amperes, does it enter discontinuous conduction?"
+  ]
+ },
+ "pe-04": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "An ideal boost converter in continuous conduction produces 400 V from a 300 V input. What is its duty cycle?",
+   "A boost converter delivers 2 A at 60 V from a 12 V input. Ignoring losses, what is the average inductor current, in amperes?",
+   "What does the right-half-plane zero in a boost converter mean physically?",
+   "A boost converter with $L = 100\\ \\mu\\text{H}$ runs at $D = 0.6$ with a load of $20\\ \\Omega$. At what frequency, in kHz, is its right-half-plane zero?",
+   "Why can a simple boost converter not protect itself against a short circuit on its output?"
+  ]
+ },
  "phys-01": {
   "stages": [
    "history",

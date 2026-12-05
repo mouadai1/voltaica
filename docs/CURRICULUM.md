@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **53 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **62 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -127,21 +127,21 @@ Turning electromagnetism into torque and torque into electricity. Transformers, 
 
 ### School V — Electronics
 
-*Controlling electrons* · 9 lessons, 0 written · ~10 h
+*Controlling electrons* · 9 lessons, 9 written · ~10 h
 
 Semiconductor physics through to working instruments. Junctions and diodes, BJTs, MOSFETs and IGBTs, operational amplifiers, analogue and digital building blocks, sensors and microcontrollers.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
-| 1 | · | **Semiconductor physics** — Bands, holes, doping and carrier statistics — the minimum physics that makes every later device intelligible. | phys-03 | 70 |
-| 2 | · | **The pn junction and the diode** — The depletion region, the exponential I–V law, reverse recovery, and practical rectification. | elec-01 | 65 |
-| 3 | · | **Bipolar transistors** — Current gain, the operating regions, biasing, and the small-signal model. | elec-02 | 70 |
-| 4 | · | **MOSFETs and IGBTs** — Voltage-controlled switching, on-resistance, gate charge, and the device choices behind every converter. | elec-03 | 75 |
-| 5 | · | **Operational amplifiers** — The virtual short, the standard configurations, and the non-ideal parameters that decide whether a design works. | elec-03, circ-13 | 70 |
-| 6 | · | **Analogue signal conditioning** — Filters, instrumentation amplifiers, isolation and noise — getting a real sensor signal into a converter intact. | elec-05 | 60 |
-| 7 | · | **Digital logic** — Gates from transistors up to sequential logic, timing, and the discipline that makes digital design reliable. | elec-04 | 60 |
-| 8 | · | **Sensors and instrumentation** — Current and voltage transducers, thermocouples, encoders, calibration, and the honest error budget. | elec-06 | 65 |
-| 9 | · | **Microcontrollers and embedded measurement** — ADCs, sampling, timers, PWM generation and interrupts — the hardware every digital control loop runs on. | elec-07, elec-08 | 70 |
+| 1 | ✅ | **Semiconductor physics** — Bands, holes, doping and carrier statistics — the minimum physics that makes every later device intelligible. | phys-03 | 70 |
+| 2 | ✅ | **The pn junction and the diode** — The depletion region, the exponential I–V law, reverse recovery, and practical rectification. | elec-01 | 65 |
+| 3 | ✅ | **Bipolar transistors** — Current gain, the operating regions, biasing, and the small-signal model. | elec-02 | 70 |
+| 4 | ✅ | **MOSFETs and IGBTs** — Voltage-controlled switching, on-resistance, gate charge, and the device choices behind every converter. | elec-03 | 75 |
+| 5 | ✅ | **Operational amplifiers** — The virtual short, the standard configurations, and the non-ideal parameters that decide whether a design works. | elec-03, circ-13 | 70 |
+| 6 | ✅ | **Analogue signal conditioning** — Filters, instrumentation amplifiers, isolation and noise — getting a real sensor signal into a converter intact. | elec-05 | 60 |
+| 7 | ✅ | **Digital logic** — Gates from transistors up to sequential logic, timing, and the discipline that makes digital design reliable. | elec-04 | 60 |
+| 8 | ✅ | **Sensors and instrumentation** — Current and voltage transducers, thermocouples, encoders, calibration, and the honest error budget. | elec-06 | 65 |
+| 9 | ✅ | **Microcontrollers and embedded measurement** — ADCs, sampling, timers, PWM generation and interrupts — the hardware every digital control loop runs on. | elec-07, elec-08 | 70 |
 
 **Mission — Build a regulated DC power supply** (1100 XP). Design a supply from mains input to regulated output: rectification, filtering, regulation, protection and thermal design.
 

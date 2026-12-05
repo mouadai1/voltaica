@@ -385,6 +385,213 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "One sinusoid delivers power in pulses, a hundred times a second. Three sinusoids, a third of a cycle apart, deliver it as a perfectly steady stream — and, wound into a motor, they make a magnetic field that turns by itself. Nearly every watt you use travelled as three-phase."
  },
+ "elec-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is a hole in a semiconductor?",
+   "Silicon with $n_i = 10^{10}\\ \\text{cm}^{-3}$ is doped with $10^{17}\\ \\text{cm}^{-3}$ boron. What is the electron density, in electrons per cm³?",
+   "p-type silicon has $N_A = 10^{15}\\ \\text{cm}^{-3}$ and hole mobility $480\\ \\text{cm}^2/\\text{V·s}$. What is its resistivity, in Ω·cm?",
+   "Why does the leakage current of a silicon diode roughly double for every 10 K rise in temperature?",
+   "Which discovery did Russell Ohl make at Bell Labs in 1940?"
+  ]
+ },
+ "elec-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why is the \"0.7 V\" forward voltage of a silicon diode not a true threshold?",
+   "A diode carries 1 mA at 0.650 V. Assuming $n = 1$ and $V_T = 25.7\\ \\text{mV}$, what is its forward voltage at 100 mA (ignore series resistance)?",
+   "A full-wave bridge rectifier on 50 Hz feeds a reservoir capacitor of $4700\\ \\mu\\text{F}$ supplying a steady 1 A load. Estimate the peak-to-peak ripple voltage, in volts.",
+   "What causes reverse-recovery current in a pn diode?",
+   "Who derived the exponential current–voltage law of the pn junction from minority-carrier diffusion, and when?"
+  ]
+ },
+ "elec-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why must the base of a bipolar transistor be thin?",
+   "A BJT is biased at $I_C = 2\\ \\text{mA}$ with $V_T = 25\\ \\text{mV}$. What is its transconductance $g_m$, in mS?",
+   "With $\\beta = 150$ and $g_m = 40\\ \\text{mS}$, what is the small-signal input resistance $r_\\pi$, in kΩ?",
+   "In the worked example, why does the bias current change only ±7 % when $\\beta$ changes by a factor of four?",
+   "Which transistor did Bardeen and Brattain demonstrate at Bell Labs in December 1947?"
+  ]
+ },
+ "elec-04": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why does a MOSFET draw essentially no gate current once it is switched on?",
+   "A power MOSFET with $R_{DS(on)} = 8\\ \\text{m}\\Omega$ carries 25 A continuously. What is its conduction loss, in watts?",
+   "A MOSFET with total gate charge $Q_g = 40\\ \\text{nC}$ is driven at 10 V and switched at 200 kHz. What average power does the gate driver supply, in mW?",
+   "What makes an IGBT's on-state voltage nearly independent of its voltage rating, unlike a MOSFET's on-resistance?",
+   "What made CMOS logic, demonstrated by Wanlass and Sah in 1963, so important?"
+  ]
+ },
+ "elec-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "In a correctly working negative-feedback op-amp circuit, why can the two input voltages be treated as equal?",
+   "An inverting amplifier has $R_{in} = 10\\ \\text{k}\\Omega$ and $R_f = 220\\ \\text{k}\\Omega$. What is its voltage gain?",
+   "An op-amp with a gain–bandwidth product of 10 MHz is used in a non-inverting amplifier with gain 50. What is the approximate −3 dB bandwidth, in kHz?",
+   "An amplifier with GBW of 1 MHz and gain 2 should have about 500 kHz of bandwidth, yet a 10 V peak, 50 kHz sine at its output is badly distorted into a triangle. Why?",
+   "What problem was Harold Black's negative-feedback amplifier of 1927 invented to solve?"
+  ]
+ },
+ "elec-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why must the anti-aliasing filter come before the ADC rather than after it (as a digital filter)?",
+   "What is the RMS thermal noise voltage of a $1\\ \\text{M}\\Omega$ resistor at 300 K over a bandwidth of 1 kHz, in µV?",
+   "An instrumentation amplifier has CMRR of 80 dB. What input-referred error, in µV, does a 2 V common-mode voltage produce?",
+   "Why are signal wires twisted together?",
+   "Which pair first explained and measured the thermal noise of resistors, in 1928?"
+  ]
+ },
+ "elec-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What did Claude Shannon show in his 1937 master's thesis?",
+   "A CMOS circuit switches 5 nF of capacitance with activity factor 0.2 at 500 MHz and 1.2 V. What is its dynamic power, in watts?",
+   "A register-to-register path has clock-to-output delay 0.2 ns, logic delay 3.5 ns and setup time 0.3 ns. What is the maximum clock frequency, in MHz?",
+   "Why does a CMOS gate draw almost no current when its inputs are not changing?",
+   "An external push-button signal is used directly as an input to a state machine clocked at 50 MHz. Occasionally the machine enters an impossible state. What is the most likely cause and remedy?"
+  ]
+ },
+ "elec-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why do precise RTD measurements use four wires?",
+   "A Pt100 ($R_0 = 100\\ \\Omega$, $\\alpha = 0.00385\\ \\text{K}^{-1}$) reads $119.25\\ \\Omega$. What is its temperature, in °C, using the linear approximation?",
+   "A shunt is rated $100\\ \\text{A}$ for $75\\ \\text{mV}$. What is its resistance, in mΩ?",
+   "Three independent error contributions of 0.1 %, 0.2 % and 0.05 % affect a measurement. What is the combined uncertainty by root-sum-square, in per cent?",
+   "A thermocouple instrument shows 376 °C while a reference thermometer at the same point reads 400 °C. The room is at 25 °C. What is the most likely fault?"
+  ]
+ },
+ "elec-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A 7 kHz tone is sampled at 10 kHz with no anti-aliasing filter. At what frequency, in kHz, does it appear in the sampled data?",
+   "What is the size of one LSB, in mV, for a 10-bit ADC with a 5.0 V reference?",
+   "A timer clocked at 100 MHz generates edge-aligned PWM at 50 kHz. How many distinct duty-cycle steps are available per period?",
+   "Why do motor drives trigger their current ADC samples at the centre of the PWM period?",
+   "What did the Intel 4004 of 1971 lack that a microcontroller has?"
+  ]
+ },
  "em-01": {
   "stages": [
    "history",

@@ -60,6 +60,18 @@ export const ERAS: Partial<Record<SchoolId, Era>> = {
     village: () => ['The river at Kaelmar turns a wheel that, one day, could turn a generator. You stand on the bank and do the sums.'],
     next: 'The Hall will now teach machines: transformers, generators, motors.',
   },
+  electronics: {
+    numeral: 'V', title: 'The Age of the Transistor', skip: 60,
+    world: [
+      'Machines turned the world. But they could not think, and they could not listen: every amplifier was a glowing tube that burned out.',
+      'In a laboratory in New Jersey, two gold points pressed into a crystal of germanium made a small signal control a large one. Within a lifetime there were more transistors on Earth than grains of sand on its beaches.',
+    ],
+    village: w => [
+      (w.inv.pile ?? 0) > 0 ? 'Your pile still sits on Wen’s shelf. Tiv has started asking what else could be made to move with it.' : 'A season passes in Kaelmar.',
+      'You realise the Hall has stopped telling you how to build things you can make by hand. The next things it teaches will need materials purer than anything the valley has ever seen.',
+    ],
+    next: 'The Hall will now teach the crystal that thinks: junctions, transistors, amplifiers and logic.',
+  },
 }
 
 export function advanceEra(w0: World, era: Era): World {

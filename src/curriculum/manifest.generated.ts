@@ -72,6 +72,52 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Who developed the trapezoidal companion-model method behind EMTP, in 1969?"
   ]
  },
+ "adv-04": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why is convexity so valuable in optimisation?",
+   "A cable's annual cost is $C(A) = 0.02A + 320/A$ (€ per metre, A in mm²). What is the optimal cross-section, in mm²?",
+   "What does a Lagrange multiplier of an inequality constraint mean at the optimum?",
+   "Gradient descent on $f(x, y) = (x-3)^2 + 10(y+1)^2$: what is the largest step size α that still converges?",
+   "Which problem class does unit commitment (on/off decisions, minimum loads, start-up costs) belong to?"
+  ]
+ },
+ "adv-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A converter switches at 20 kHz. What maximum fixed step, in microseconds, gives 0.5 % duty-cycle resolution?",
+   "What is the resolution, in amperes, of a 12-bit ADC measuring a current sensor whose full scale is ±50 A (100 A span)?",
+   "A simulation shows an unexpected oscillation. What is the first check?",
+   "Why should controller blocks in a Simulink model use discrete blocks at the real sample time?",
+   "Who created the original MATLAB in the late 1970s?"
+  ]
+ },
  "circ-01": {
   "stages": [
    "history",

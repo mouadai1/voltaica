@@ -1928,5 +1928,51 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "How does a transformer differential relay avoid tripping on magnetising inrush?",
    "Which pair devised the circulating-current differential scheme in 1904?"
   ]
+ },
+ "ps-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "In a TT system, why are residual-current devices essential?",
+   "A substation grid of 0.75 Ω receives 4 kA of earth-fault current. What is its ground potential rise, in volts?",
+   "In a TN system at 230 V, a type B 16 A MCB trips instantaneously at 5 × its rating. What is the maximum earth-fault loop impedance, in ohms, for it to trip instantaneously?",
+   "What does the first letter of a system's code (T or I) describe?",
+   "Why is a layer of crushed rock spread over substation yards?"
+  ]
+ },
+ "ps-10": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A generator delivers 0.9 pu with $P_{max} = 1.8$ pu. What is its steady-state rotor angle, in degrees?",
+   "What does the equal-area criterion compare?",
+   "A 1000 MW generator trips in a system with total rated capacity 40 GW and average inertia constant 4 s. What is the initial RoCoF, in Hz/s, at 50 Hz?",
+   "Which of these improves transient stability?",
+   "What is the typical frequency range of inter-area oscillations in large interconnections?"
+  ]
  }
 }

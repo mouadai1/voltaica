@@ -1316,3 +1316,4 @@ a.campaign-card:hover { border-color: var(--arc); transform: translateY(-1px); }
 .wv-quest.is-ready { border-color: #2f5f3f; background: #10190f; }
 .jr-hud { flex-wrap: wrap; row-gap: .4rem; }
 .jr-hud > .grow { min-width: 200px; }
+.chip-warn { color: #fca5a5; border-color: #7f1d1d; }

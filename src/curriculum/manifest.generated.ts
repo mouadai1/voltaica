@@ -600,6 +600,190 @@ export const MANIFEST: Record<string, ManifestEntry> = {
   ],
   "story": "Every transformer on the grid hums and warms itself around the clock, even when nothing is connected to it. Billions of them, together, waste a measurable fraction of the world’s electricity just magnetising and demagnetising their own iron. The reason lies in tiny regions inside the steel that flip, grudgingly, fifty times a second."
  },
+ "mach-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why could the Edison DC systems of the 1880s not simply transmit at high voltage to reduce losses?",
+   "A $6600/400\\ \\text{V}$ transformer, assumed ideal, supplies a secondary load current of $80\\ \\text{A}$. What is the primary current, in amperes?",
+   "An $8\\ \\Omega$ loudspeaker is to present an $800\\ \\Omega$ load to an amplifier stage. What turns ratio $N_1/N_2$ should the output transformer have?",
+   "When the load on a transformer's secondary is increased, what happens to the flux in its core (ideal transformer, constant supply voltage)?",
+   "What were the two key changes the Ganz engineers (Zipernowsky, Bláthy and Déri) made to the Gaulard–Gibbs secondary generator?"
+  ]
+ },
+ "mach-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why does the open-circuit test measure core loss and not copper loss?",
+   "An open-circuit test on a transformer's low-voltage winding gives $400\\ \\text{V}$ and $100\\ \\text{W}$. What is the core-loss resistance $R_c$, in ohms, referred to that winding?",
+   "A $100\\ \\text{kVA}$ transformer has core loss $500\\ \\text{W}$ and full-load copper loss $1200\\ \\text{W}$. What is its efficiency at half load and unity power factor, in per cent?",
+   "For the same full-load efficiency, which design is better for a distribution transformer that spends most of its life at 25 % load?",
+   "A transformer has a per-unit series impedance of 5 %. Roughly what is the maximum current it can pass into a bolted short circuit at its secondary terminals, if the supply behind it is very strong?"
+  ]
+ },
+ "mach-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why can an induction motor never run at exactly synchronous speed under its own power?",
+   "A 4-pole induction motor on a $50\\ \\text{Hz}$ supply runs with 5 % slip. What is its speed, in rpm?",
+   "A 6-pole, $60\\ \\text{Hz}$ induction motor runs at $1164\\ \\text{rpm}$. What is the frequency of the currents in its rotor bars, in hertz?",
+   "A motor's air-gap power is $20\\ \\text{kW}$. Which statement about its rotor copper loss is correct?",
+   "How is the direction of rotation of a three-phase induction motor reversed?"
+  ]
+ },
+ "mach-04": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "In the induction motor equivalent circuit, what does the resistance $R_2'(1-s)/s$ represent?",
+   "An induction motor develops its maximum torque at a slip of 0.20 with a rotor resistance (referred) of $0.25\\ \\Omega$. What rotor resistance would make maximum torque occur at standstill?",
+   "The supply voltage at a motor falls by 15 %. To what percentage of its normal value does the torque at a given slip fall?",
+   "Star–delta starting reduces the starting line current to one third of its direct-on-line value. What happens to starting torque?",
+   "Why do variable-frequency drives raise the voltage above the strict V/f ratio at very low frequencies?"
+  ]
+ },
+ "mach-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What does the commutator of a DC machine do?",
+   "A DC motor on a $230\\ \\text{V}$ supply has armature resistance $0.50\\ \\Omega$ and draws $20\\ \\text{A}$. What is its back-EMF, in volts?",
+   "A separately excited DC generator produces $240\\ \\text{V}$ open-circuit at $1000\\ \\text{rpm}$. What will it produce at $1200\\ \\text{rpm}$ with the same field current?",
+   "Why must a DC series motor never be run with no mechanical load?",
+   "What did Hippolyte Fontaine's demonstration at the 1873 Vienna Exhibition show?"
+  ]
+ },
+ "mach-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A synchronous generator is connected to a large grid. The operator opens the turbine steam valve further. What happens?",
+   "A hydro turbine turns at $125\\ \\text{rpm}$. How many poles must its generator have to supply a $50\\ \\text{Hz}$ grid?",
+   "A synchronous generator has phase voltage $V = 6350\\ \\text{V}$, internal EMF $E_f = 8000\\ \\text{V}$ per phase and $X_s = 4.0\\ \\Omega$. At a power angle of $20°$, what three-phase real power does it deliver, in MW?",
+   "What does increasing the field current of a grid-connected synchronous generator (at constant turbine power) mainly change?",
+   "Why can a synchronous motor not start by itself when connected directly to the supply?"
+  ]
+ },
+ "mach-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Which of a motor's losses stay roughly constant from no load to full load?",
+   "A motor takes $50\\ \\text{kW}$ from the supply and its total losses are $3.0\\ \\text{kW}$. What is its efficiency, in per cent?",
+   "Using the rule that motor insulation life halves for every 10 K rise in operating temperature, what percentage of its normal life would a motor achieve if it ran 20 K hotter throughout?",
+   "If lamination thickness is halved, by what percentage of its original value does the classical eddy-current loss change (same steel, flux density and frequency)?",
+   "Why is a motor's rating fundamentally a temperature statement?"
+  ]
+ },
+ "mach-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why does a motor need both an instantaneous overcurrent function and a thermal overload function?",
+   "A transformer differential relay sees CT secondary currents of $0.95\\ \\text{A}$ flowing in and $0.80\\ \\text{A}$ flowing out (after ratio and phase correction). What is the differential current, in amperes?",
+   "A motor draws $600\\ \\text{A}$ when started direct on line. What line current does it draw when started through an autotransformer on its 65 % tap?",
+   "When a power transformer is energised, its differential relay sees a large current on one side only. What stops it tripping?",
+   "What principle did Merz and Price patent in 1904?"
+  ]
+ },
  "org-01": {
   "stages": [
    "history",

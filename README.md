@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 45 fully written · 11 schools · 9 instruments · 5 playable trials · works offline · progression that is earned, not clicked
+120 mapped lessons · 53 fully written · 11 schools · 10 instruments · 5 playable trials · works offline · progression that is earned, not clicked
 
 </div>
 
@@ -92,6 +92,7 @@ Simulations are computed from first principles, not animated illustrations. Wher
 | **Capacitor bench** | Parallel plates with real dielectrics — breakdown strength, energy density, and the DC-bias collapse of X7R ceramic |
 | **Series RLC bench** | Closed-form step response and resonance curve from ω₀ and ζ — overshoot, Q, half-power bandwidth |
 | **Phasor and waveform bench** | A 230 V load of R and ±X with shunt capacitors: rotating phasors, v(t), i(t), p(t), and live P, Q, S and power factor |
+| **Torque–speed bench** | A 4-pole induction motor from its per-phase equivalent circuit (Thevenin-reduced stator): torque, current and efficiency at every speed against a fan or constant-torque load, with rotor resistance, voltage and V/f frequency control — stalls when the load passes breakdown |
 | **Inside a copper wire** | Electrons scattering at the Fermi speed with a field-driven drift; mean free time, mobility and resistivity from the Drude model as temperature changes |
 
 ## Trials

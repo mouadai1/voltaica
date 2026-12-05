@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **45 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **53 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -108,20 +108,20 @@ The unification. Magnetic fields and flux, Ampère and Faraday, Lenz’s sign, m
 
 ### School IV — Electrical Machines
 
-*Energy conversion* · 8 lessons, 0 written · ~10 h
+*Energy conversion* · 8 lessons, 8 written · ~10 h
 
 Turning electromagnetism into torque and torque into electricity. Transformers, DC machines, induction and synchronous machines, equivalent circuits, torque–speed behaviour, losses, efficiency and protection.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
-| 1 | · | **The transformer** — Ideal behaviour, turns ratio, impedance reflection, and the device that made the grid economically possible. | em-04, em-09, circ-13 | 75 |
-| 2 | · | **Transformer equivalent circuit and tests** — Extracting every parameter from an open-circuit and a short-circuit test, then predicting regulation and efficiency. | mach-01 | 70 |
-| 3 | · | **The rotating field and the induction motor** — How three stationary windings produce a rotating field, and how slip creates torque with no electrical connection to the rotor. | mach-01, circ-16 | 80 |
-| 4 | · | **Induction machine equivalent circuit and torque–speed** — The per-phase model, the torque–slip curve, starting current, breakdown torque and speed control. | mach-03 | 80 |
-| 5 | · | **DC machines** — Commutation, armature reaction, separately excited and series behaviour, and why DC drives dominated for a century. | em-05, mach-01 | 70 |
-| 6 | · | **Synchronous machines and alternators** — Excitation, the phasor diagram, power angle, and the machine that defines grid frequency and supplies inertia. | mach-03 | 85 |
-| 7 | · | **Losses, efficiency and thermal limits** — Copper, iron, mechanical and stray loss; insulation classes; and why a machine’s rating is a temperature statement. | mach-04, mach-06 | 60 |
-| 8 | · | **Machine control and protection** — Starters, thermal and differential protection, and the failure modes each device is actually guarding against. | mach-07 | 65 |
+| 1 | ✅ | **The transformer** — Ideal behaviour, turns ratio, impedance reflection, and the device that made the grid economically possible. | em-04, em-09, circ-13 | 75 |
+| 2 | ✅ | **Transformer equivalent circuit and tests** — Extracting every parameter from an open-circuit and a short-circuit test, then predicting regulation and efficiency. | mach-01 | 70 |
+| 3 | ✅ | **The rotating field and the induction motor** — How three stationary windings produce a rotating field, and how slip creates torque with no electrical connection to the rotor. | mach-01, circ-16 | 80 |
+| 4 | ✅ | **Induction machine equivalent circuit and torque–speed** — The per-phase model, the torque–slip curve, starting current, breakdown torque and speed control. | mach-03 | 80 |
+| 5 | ✅ | **DC machines** — Commutation, armature reaction, separately excited and series behaviour, and why DC drives dominated for a century. | em-05, mach-01 | 70 |
+| 6 | ✅ | **Synchronous machines and alternators** — Excitation, the phasor diagram, power angle, and the machine that defines grid frequency and supplies inertia. | mach-03 | 85 |
+| 7 | ✅ | **Losses, efficiency and thermal limits** — Copper, iron, mechanical and stray loss; insulation classes; and why a machine’s rating is a temperature statement. | mach-04, mach-06 | 60 |
+| 8 | ✅ | **Machine control and protection** — Starters, thermal and differential protection, and the failure modes each device is actually guarding against. | mach-07 | 65 |
 
 **Mission — Model an induction motor from nameplate data** (1200 XP). Derive the per-phase equivalent circuit of a real motor from its nameplate and test data, then predict its torque–speed curve and starting current.
 

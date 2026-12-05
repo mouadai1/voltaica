@@ -1322,6 +1322,98 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Why can a simple boost converter not protect itself against a short circuit on its output?"
   ]
  },
+ "pe-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "How does a flyback converter's transformer differ from a forward converter's?",
+   "A flyback converter in CCM has $V_{in} = 48\\ \\text{V}$, turns ratio $N_p/N_s = 2$ and duty cycle 0.4. What is its output voltage?",
+   "A forward converter with turns ratio $N_p/N_s = 4$ operates from 48 V. What duty cycle gives a 5 V output?",
+   "An LLC converter has $L_r = 50\\ \\mu\\text{H}$ and $C_r = 47\\ \\text{nF}$. What is its series resonant frequency, in kHz?",
+   "Why must a forward converter's transformer core be reset every switching cycle?"
+  ]
+ },
+ "pe-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A full-bridge inverter produces a square wave from a 300 V DC link. What is the RMS value of the fundamental, in volts?",
+   "Why does every switch in an inverter bridge have a diode in antiparallel?",
+   "An IGBT inverter leg on a 600 V link switches at 10 kHz with 2 µs dead time. What is the approximate average voltage error per leg, in volts?",
+   "What does a pulse width of 120° per half-cycle achieve in a quasi-square-wave inverter?",
+   "Compared with bipolar PWM, what does unipolar PWM do to the output ripple of a full bridge?"
+  ]
+ },
+ "pe-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A three-phase inverter has a 700 V DC link. What is its maximum line-to-line RMS output voltage in the linear range with space-vector modulation, in volts?",
+   "Why can a third harmonic be added to each phase reference of a three-phase inverter without distorting the load currents?",
+   "By what factor does space-vector modulation increase the maximum linear output voltage compared with sinusoidal PWM?",
+   "What is the main benefit of discontinuous PWM, which clamps each phase to a DC rail for 60° stretches?",
+   "What did Kovács and Rácz contribute in 1959 that later underlay space-vector modulation?"
+  ]
+ },
+ "pe-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What minimum DC-link voltage, in kV, does a three-phase converter need to produce 11 kV line-to-line in the linear range with space-vector modulation?",
+   "Why does a three-level NPC converter allow lower-voltage devices than a two-level converter on the same DC link?",
+   "A cascaded H-bridge converter has 4 cells per phase. How many voltage levels does its line-to-line voltage have?",
+   "Why did the modular multilevel converter (MMC) become the standard for voltage-source HVDC?",
+   "Which team published the neutral-point-clamped inverter in 1981?"
+  ]
+ },
  "phys-01": {
   "stages": [
    "history",

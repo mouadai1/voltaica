@@ -2090,6 +2090,75 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Who published the fast Fourier transform algorithm in 1965?"
   ]
  },
+ "pq-04": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why is hysteresis used in dip detection?",
+   "A detector finds 38 of 40 real events and raises 10 false events. What is its precision, in per cent?",
+   "A cycle-to-cycle trigger with δ = 0.2 pu watches a step to 50 % that starts at a zero crossing (peak 1.414 pu before). After how many milliseconds does it fire at 50 Hz?",
+   "A disturbance detector scores 99.6 % sample-level accuracy. What should you ask first?",
+   "Which disturbance can a waveform-shape trigger catch that an RMS trigger may miss?"
+  ]
+ },
+ "pq-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A constant 4 % background 5th-harmonic voltage is present when a dip reduces the fundamental to 40 %. What THD (5th only) is computed during the dip, in per cent?",
+   "Class F1 scores are 0.95, 0.90 and 0.50. What is the macro-F1?",
+   "Why do classifiers trained only on synthetic parametric disturbances often perform worse on measured data?",
+   "What does good calibration of a classifier mean?",
+   "Which feature helps distinguish a single-phase-to-ground fault dip from a balanced three-phase dip?"
+  ]
+ },
+ "pq-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "On a 120 km line (v = 2.95 × 10⁵ km/s), the travelling wave reaches terminal A 80 µs after terminal B. How far from A is the fault, in km?",
+   "A single-ended TW locator sees the fault reflection 400 µs after the first wave (v = 2.9 × 10⁵ km/s). What is the distance to the fault, in km?",
+   "Why does fault resistance cause error in a one-ended reactance method when there is remote infeed?",
+   "A dip at a factory's point of connection coincides with a sharp increase in the factory's current. Where was the dip most likely caused?",
+   "A double-ended TW locator's clocks disagree by 3 µs. What location error does that cause, in metres (v = 3 × 10⁵ km/s)?"
+  ]
+ },
  "ps-01": {
   "stages": [
    "history",

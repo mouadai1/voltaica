@@ -26,6 +26,52 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Who published the stability criterion based on the open-loop frequency response, in 1932?"
   ]
  },
+ "adv-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What are natural state variables for an RLC circuit?",
+   "A system has $A = \\begin{bmatrix} 0 & 1 \\\\ -6 & -5 \\end{bmatrix}$. What is the sum of its poles?",
+   "What does full rank of the observability matrix guarantee?",
+   "What does the separation principle allow?",
+   "Who introduced controllability, observability and the optimal state estimator around 1960?"
+  ]
+ },
+ "adv-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the largest stable forward-Euler step, in microseconds, for a circuit whose fastest time constant is 5 µs?",
+   "In a trapezoidal companion model, what equivalent resistance (in ohms) represents a 10 mH inductor with a 50 µs time step?",
+   "What makes a system \"stiff\"?",
+   "How does forward Euler treat an undamped LC oscillation?",
+   "Who developed the trapezoidal companion-model method behind EMTP, in 1969?"
+  ]
+ },
  "circ-01": {
   "stages": [
    "history",

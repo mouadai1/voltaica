@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **99 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **101 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -216,15 +216,15 @@ PV cell physics, I–V and P–V characteristics and MPPT, wind conversion, batt
 
 ### School IX — Advanced Engineering
 
-*Modelling, control, intelligence* · 12 lessons, 1 written · ~16 h
+*Modelling, control, intelligence* · 12 lessons, 3 written · ~16 h
 
 Automatic control and state-space modelling, numerical methods and optimisation, simulation in MATLAB/Simulink and Python, fault detection and diagnosis, smart grids, predictive maintenance and digital twins.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
 | 1 | ✅ | **Automatic control** — Feedback, transfer functions, poles and zeros, PID, and stability read from Bode and Nyquist plots. | circ-10 | 85 |
-| 2 | · | **State-space modelling** — Writing any linear system as ẋ = Ax + Bu, then controllability, observability and state feedback. | adv-01 | 80 |
-| 3 | · | **Numerical methods for electrical systems** — Integration schemes, stiffness, step size and why a simulated converter can diverge from the real one. | adv-02 | 75 |
+| 2 | ✅ | **State-space modelling** — Writing any linear system as ẋ = Ax + Bu, then controllability, observability and state feedback. | adv-01 | 80 |
+| 3 | ✅ | **Numerical methods for electrical systems** — Integration schemes, stiffness, step size and why a simulated converter can diverge from the real one. | adv-02 | 75 |
 | 4 | · | **Optimisation** — Convexity, linear and mixed-integer programming, gradient and metaheuristic methods, and problem formulation. | adv-03 | 75 |
 | 5 | · | **MATLAB and Simulink workflow** — Building and validating a model, choosing solvers, and the habits that keep simulations trustworthy. | adv-02 | 70 |
 | 6 | · | **Simulation of electrical systems** — Average versus switched models, EMT versus phasor domain, co-simulation and validation against measurement. | adv-05, adv-03 | 80 |

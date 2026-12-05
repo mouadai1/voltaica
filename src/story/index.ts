@@ -5,6 +5,7 @@ import type { Beat } from './types'
 import { chapterBeats } from './adapter'
 import { OVERLAYS } from './overlays'
 import { PROLOGUE } from './chapters/prologue'
+import { EPILOGUE } from './chapters/epilogue'
 
 export interface ChapterRef {
   id: string
@@ -29,12 +30,15 @@ export const CHAPTERS: ChapterRef[] = [
       opensSchool: i === 0 || written[i - 1].school !== l.school,
     }
   }),
+  // The final act, once every school is written.
+  ...(written.some(l => l.id === 'pq-10') ? [{ id: 'epilogue', title: 'The Lightning-Callers', act: 'Epilogue' }] : []),
 ]
 
 export const CHAPTER_BY_ID = Object.fromEntries(CHAPTERS.map(c => [c.id, c])) as Record<string, ChapterRef>
 
 export async function buildChapter(id: string): Promise<{ beats: Beat[]; lesson?: Lesson }> {
   const ref = CHAPTER_BY_ID[id]
+  if (id === 'epilogue') return { beats: EPILOGUE }
   if (!ref?.lesson) return { beats: PROLOGUE }
   const lesson = await loadLesson(ref.lesson)
   return { beats: chapterBeats(lesson, OVERLAYS[lesson.id], !!ref.opensSchool), lesson }

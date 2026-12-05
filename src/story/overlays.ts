@@ -158,4 +158,128 @@ export const OVERLAYS: Record<string, Overlay> = {
       { who: 'mentor', text: 'We return to Ohm, {name}, but this time you know what moves inside his wire, and why it collides. A law means more when you know what it is a law *of*.' },
     ],
   },
+
+  'phys-10': {
+    outro: [
+      { who: 'mentor', text: 'Joule weighed heat against work and found the books balanced. Hold on to that, {name}: every lamp you will ever light is energy changing its form, and none of it is ever free.' },
+      { who: 'mentor', text: 'You know now what moves in a wire and what it costs. Next we stop looking at single charges and start looking at circuits — the way a schoolteacher in Cologne did.' },
+    ],
+  },
+
+  'circ-16': {
+    outro: [
+      { who: 'mentor', text: 'Three phases, a third apart. In 1891 a line of this kind carried power some 175 kilometres from Lauffen to the exhibition in Frankfurt, and the argument about how to build grids was largely over.' },
+      { who: 'mentor', text: 'You can solve a circuit now. But we have treated the magnetic side as a black box. Time to open it — in a lecture room in Copenhagen, where a compass needle twitched.' },
+    ],
+  },
+
+  'em-01': {
+    intro: [
+      { who: 'narrator', text: 'Copenhagen, spring 1820. During a lecture, Hans Christian Ørsted passes a current through a wire lying over a compass. The needle swings.' },
+      { who: 'mentor', text: 'Electricity and magnetism had been two subjects for two thousand years. Here they become one, in front of a room of students.' },
+      { who: 'mentor', text: 'Your lamp in the valley glows because a current heats a wire. Every current also makes a field around it. That half we have not yet used.', when: 'world:glow:lit' },
+    ],
+  },
+
+  'em-09': {
+    outro: [
+      { who: 'mentor', text: 'Iron remembers, and every loop it is dragged around costs a little heat. That memory decides how large a machine must be and how warm it runs.' },
+      { who: 'mentor', text: 'You know the field and the material that carries it. Now we put them to work: two windings on one core.' },
+    ],
+  },
+
+  'mach-01': {
+    intro: [
+      { who: 'mentor', text: 'Faraday’s ring was a curiosity on a bench. Fifty-five years later it lit a street. This school is about that distance — from understanding to machines that do the work.' },
+    ],
+  },
+
+  'mach-08': {
+    outro: [
+      { who: 'mentor', text: 'Every machine you build must also know how to stop itself before it destroys itself. You have seen the fuse, the relay and the logic behind both.' },
+      { who: 'mentor', text: 'The machines are big and slow. The next school is small and fast: crystals that let current pass one way and not the other.' },
+    ],
+  },
+
+  'elec-01': {
+    intro: [
+      { who: 'narrator', text: '1874. Ferdinand Braun presses a fine wire against a crystal of metal sulphide and finds that current passes more easily one way than the other. Nobody can explain it for more than half a century.' },
+      { who: 'mentor', text: 'You have grey galena in your hills, {name}. Braun would have recognised it.' },
+    ],
+  },
+
+  'elec-09': {
+    outro: [
+      { who: 'mentor', text: 'A computer small enough to hide inside the thing it controls. It samples, decides and acts, thousands of times a second.' },
+      { who: 'mentor', text: 'Put that brain beside a switch that can carry hundreds of amperes, and you have the next school.' },
+    ],
+  },
+
+  'pe-01': {
+    intro: [
+      { who: 'mentor', text: 'Peter Cooper Hewitt’s mercury-arc rectifiers glowed blue in substations early in the twentieth century. In 1973 William Newell described power electronics as the meeting of three fields — power, electronics and control. You have walked all three.' },
+    ],
+  },
+
+  'pe-12': {
+    outro: [
+      { who: 'mentor', text: 'An inverter that measures the grid, locks onto it and pushes current in step. Every solar roof depends on it.' },
+      { who: 'mentor', text: 'Until now we have looked at one machine, one converter, one line at a time. Next: the whole system, from the power station to the last house on the street.' },
+    ],
+  },
+
+  'ps-01': {
+    intro: [
+      { who: 'mentor', text: 'This school is about the largest machine your species ever built: a continent of generators, turning in step.' },
+      { who: 'mentor', text: 'Your line already carries light to the long houses. Keep it in mind: everything here is that line, multiplied.', when: 'world:grid:lit' },
+    ],
+  },
+
+  'ps-14': {
+    outro: [
+      { who: 'mentor', text: 'You cannot run what you cannot see. The grid sees itself through thousands of measurements a second and a room full of people watching them.' },
+      { who: 'mentor', text: 'Most of what fed that grid was fire: coal, oil, gas. Next, the sources that need no fire at all.' },
+    ],
+  },
+
+  'ren-01': {
+    intro: [
+      { who: 'narrator', text: 'Paris, 1839. The young Edmond Becquerel, working with electrodes in an electrolyte, finds that light falling on them makes a current flow.' },
+      { who: 'mentor', text: 'A curiosity for a century. Then, within one lifetime, the cheapest electricity ever generated.' },
+    ],
+  },
+
+  'ren-10': {
+    outro: [
+      { who: 'mentor', text: 'Sun and wind are generous but not obedient. Deciding what to store and what to release, every few minutes, is now a job for optimisers.' },
+      { who: 'mentor', text: 'To make machines obey despite disturbances, you need the oldest idea in engineering: feedback. Next school.' },
+    ],
+  },
+
+  'adv-01': {
+    intro: [
+      { who: 'narrator', text: '1868. James Clerk Maxwell publishes a short paper, “On Governors”, asking why the spinning-ball regulators on steam engines sometimes settle and sometimes hunt.' },
+      { who: 'mentor', text: 'Your mill already turns on its own. Whether it holds its speed when the load changes is a question for this school.', when: 'world:windmill:turning' },
+    ],
+  },
+
+  'adv-12': {
+    outro: [
+      { who: 'mentor', text: 'Look ahead, plan, act on the first step, measure, plan again. It works for refineries, for feeders — and for apprentices.' },
+      { who: 'mentor', text: 'One school remains. Not how to build the system, but how to tell when it is unwell, and why.' },
+    ],
+  },
+
+  'pq-01': {
+    intro: [
+      { who: 'mentor', text: 'The last school, {name}. It began with complaints: lamps that flickered, motors that ran hot, computers that reset for no visible reason. To fix them, engineers first had to agree on what to call them.' },
+    ],
+  },
+
+  'pq-10': {
+    outro: [
+      { who: 'mentor', text: 'That is the last gallery. Real disturbances refuse single labels; the honest answer describes every part of them.' },
+      { who: 'mentor', text: 'Go home, {name}. Sleep by the stone once more. There is one question from the first night that you have earned the answer to.' },
+    ],
+  },
 }

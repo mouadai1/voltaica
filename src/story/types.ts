@@ -8,7 +8,7 @@ import type { Block, Question, Stage } from '../curriculum/types'
 
 export type Speaker = 'narrator' | 'mentor' | 'you' | 'figure'
 
-/** Conditions: "trust>=3", "flag:asked-who", "!flag:x", joined with "&". */
+/** Conditions: "trust>=3", "flag:asked-who", "!flag:x", "done:pq-10", "world:grid:lit" (a valley flag), joined with "&". */
 export type Cond = string
 
 export interface Line { who: Speaker; text: string; when?: Cond; /** For figures in a memory. */ name?: string }

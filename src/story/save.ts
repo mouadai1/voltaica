@@ -72,6 +72,7 @@ export function test(cond: string | undefined, s: Save): boolean {
       r = m[1] === '>=' ? s.trust >= v : m[1] === '<=' ? s.trust <= v : m[1] === '>' ? s.trust > v : m[1] === '<' ? s.trust < v : s.trust === v
     } else if (body.startsWith('flag:')) r = s.flags.includes(body.slice(5))
     else if (body.startsWith('done:')) r = s.done.includes(body.slice(5))
+    else if (body.startsWith('world:')) r = (s.world?.flags ?? []).includes(body.slice(6))
     else r = false
     return neg ? !r : r
   })

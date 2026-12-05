@@ -26,7 +26,10 @@ The front door is a game in two worlds. You are a villager in **Kaelmar**, a sto
 - **Journal** (J): every build, failure and insight with its numbers and a link back to the lesson.
 - **Voltaic pile** (second design): cells and disc area set the EMF and the internal resistance r = ρt/A; the current into a cup of water is I = (NE − 1.8 V)/(Nr + R). Too few cells and nothing happens; small discs strangle the current; a column taller than 40 squeezes its own brine out. Zinc must first be distilled in a sealed retort.
 - **People and quests** (Q): Ossa, Brann, Lira, Tiv, Wen and Maro, the hill trader. Later requests appear only once the Hall has taught the idea behind them — explain amber to Tiv, demonstrate a jar to the village as Nollet did in 1746, split water for Wen as Nicholson and Carlisle did in 1800.
-- **Memory scenes**: at the discovery stage of six chapters the Instructor offers to take you into the room — Gilbert, Guericke, Musschenbroek, Volta, Ørsted, Faraday. Only documented events and the discoverers' own accounts.
+- **Five more benches** for the later schools: a glowing wire (circ-01), a water-wheel dynamo (em-04), a line to the houses (ps-02), a windmill on the pass (ren-05) and a speed governor (adv-01). Each asks you to predict the key number before you build.
+- **Memory scenes**: at the discovery stage of fifteen chapters the Instructor offers to take you into the room — Gilbert, Guericke, Musschenbroek, Volta, Ørsted, Faraday, Coulomb, Ohm, Stanley, Bardeen and Brattain, Edison, the Bell Labs solar-cell team, Black, Fourier. Only documented events; no invented quotes.
+- **Bridges**: the Instructor opens and closes every school, and remembers what you built in the valley.
+- **Epilogue**: after the last chapter of School X, one more night by the stone answers the question from the first night — who built it — and asks what should happen to the Hall.
 - **Eras**: when a school ends, an interlude plays, time in the valley skips ahead, and Kaelmar changes with what you built.
 - Injury only, never death. `npm run world` plays 300 random lives of 400 actions and checks the jar physics against hand-worked values.
 

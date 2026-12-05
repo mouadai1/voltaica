@@ -271,6 +271,7 @@ export function Journey() {
     if (!save) return
     const nx = nextChapter(save.chapter)
     if (save.chapter === 'prologue') apply(storyReward('prologue', 40, 'Accepted the instructor’s bargain'))
+    if (save.chapter === 'epilogue') apply(storyReward('epilogue', 500, 'Walked every gallery of the Hall'))
     const done = [...new Set([...save.done, save.chapter])]
     const here = CHAPTER_BY_ID[save.chapter]
     if (nx && nx.opensSchool && here?.school && nx.school && nx.school !== here.school && ERAS[nx.school] && !save.flags.includes(`era-seen:${nx.school}`)) {

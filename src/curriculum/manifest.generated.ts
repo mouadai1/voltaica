@@ -3,6 +3,29 @@
 import type { ManifestEntry } from './types'
 
 export const MANIFEST: Record<string, ManifestEntry> = {
+ "adv-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What does a closed-loop pole in the right half of the s-plane indicate?",
+   "A second-order closed loop has damping ratio 0.7. What is its overshoot, in per cent?",
+   "A loop has phase margin 50° at a crossover of 200 rad/s. How much additional pure delay, in milliseconds, would make it marginally stable?",
+   "What does integral action in a PID controller achieve?",
+   "Who published the stability criterion based on the open-loop frequency response, in 1932?"
+  ]
+ },
  "circ-01": {
   "stages": [
    "history",

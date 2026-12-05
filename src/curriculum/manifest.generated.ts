@@ -1744,5 +1744,97 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "A 1 kΩ, 0.25 W resistor sits across a 24 V supply. Is it within its rating?"
   ],
   "story": "A brewer’s son in Salford, measuring how hot a wire got in a jar of water, found that the heat went up with the square of the current. A few years later he was spinning paddles in water to show that work and heat were the same thing. Every fuse, every heater and every loss calculation since rests on what James Joule measured."
+ },
+ "ps-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Why must generation equal demand at every instant in an AC power system?",
+   "A 50 MW wind farm has a capacity factor of 35 %. How much energy does it produce in a year, in GWh?",
+   "Two units have incremental costs $10 + 0.04P_1$ and $14 + 0.02P_2$ €/MWh. If they share 500 MW economically, what is $P_1$, in MW?",
+   "Why is the grid built with several voltage levels instead of one?",
+   "In which year did Edison's Pearl Street Station begin supplying customers?"
+  ]
+ },
+ "ps-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "An overhead line has $L = 1.0\\ \\text{mH/km}$ and $C = 11\\ \\text{nF/km}$. What is its surge impedance, in ohms?",
+   "What is the surge impedance loading, in MW, of a 230 kV line with $Z_c = 380\\ \\Omega$?",
+   "What causes the Ferranti effect?",
+   "On a typical inductive transmission line, which contributes more to voltage drop: real or reactive power flow?",
+   "Who formulated the telegrapher's equations describing distributed-parameter lines?"
+  ]
+ },
+ "ps-03": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the base impedance, in ohms, at 11 kV on a 100 MVA base?",
+   "A 20 MVA motor has a locked-rotor reactance of 0.25 pu on its own rating at the system's base voltage. What is it on a 100 MVA base, in per unit?",
+   "Why does an ideal transformer disappear from a per-unit diagram?",
+   "A bus has a Thevenin impedance of 0.05 pu on a 100 MVA base. What is its three-phase fault level, in MVA?",
+   "A generator rated 13.2 kV has a subtransient reactance of 0.20 pu on its own rating (100 MVA). What is it on a 100 MVA, 13.8 kV base, in per unit?"
+  ]
+ },
+ "ps-04": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the three-phase fault level, in MVA, corresponding to 25 kA at 11 kV?",
+   "Why must a disconnector never be opened under load?",
+   "At what moment does an AC circuit breaker actually interrupt the current?",
+   "What is the main advantage of a breaker-and-a-half arrangement?",
+   "A protection CT has ratio 1200/1. What secondary current, in amperes, flows during a 31.5 kA fault, if the CT does not saturate?"
+  ]
  }
 }

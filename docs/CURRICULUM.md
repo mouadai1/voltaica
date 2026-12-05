@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **74 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **78 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -170,16 +170,16 @@ Processing kilowatts with devices that are only ever fully on or fully off. Rect
 
 ### School VII — Electrical Power Systems
 
-*The grid* · 14 lessons, 0 written · ~17 h
+*The grid* · 14 lessons, 4 written · ~17 h
 
 Generation to consumer. Per-unit modelling, transmission lines, substations and switchgear, load flow, short-circuit calculation, protection coordination, earthing, stability, power quality and grid integration.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
-| 1 | · | **Generation and the structure of the grid** — Thermal, hydro, nuclear and inverter-based generation, and why the network is shaped the way it is. | mach-06 | 60 |
-| 2 | · | **Transmission and distribution lines** — Line parameters, the short, medium and long line models, surge impedance and the Ferranti effect. | ps-01, circ-16 | 75 |
-| 3 | · | **The per-unit system** — Normalising a network across voltage levels so transformers vanish and numbers become comparable. | mach-02 | 55 |
-| 4 | · | **Substations, switchgear and one-line diagrams** — Busbar arrangements, breakers, disconnectors, CTs and VTs, and reading a single-line diagram fluently. | ps-02 | 65 |
+| 1 | ✅ | **Generation and the structure of the grid** — Thermal, hydro, nuclear and inverter-based generation, and why the network is shaped the way it is. | mach-06 | 60 |
+| 2 | ✅ | **Transmission and distribution lines** — Line parameters, the short, medium and long line models, surge impedance and the Ferranti effect. | ps-01, circ-16 | 75 |
+| 3 | ✅ | **The per-unit system** — Normalising a network across voltage levels so transformers vanish and numbers become comparable. | mach-02 | 55 |
+| 4 | ✅ | **Substations, switchgear and one-line diagrams** — Busbar arrangements, breakers, disconnectors, CTs and VTs, and reading a single-line diagram fluently. | ps-02 | 65 |
 | 5 | · | **Power system modelling** — Building the admittance matrix, and representing machines, lines, loads and transformers consistently. | ps-03, ps-02 | 70 |
 | 6 | · | **Load flow** — The nonlinear power flow problem, Gauss–Seidel and Newton–Raphson, and what a converged solution tells you. | ps-05 | 90 |
 | 7 | · | **Short-circuit calculation** — Symmetrical components, three-phase and unbalanced faults, and sizing equipment to withstand them. | ps-05 | 85 |

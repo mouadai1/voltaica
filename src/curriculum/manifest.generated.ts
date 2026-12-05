@@ -2158,5 +2158,74 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Why can perturb-and-observe move the wrong way during a rapid increase in irradiance?",
    "Under partial shading with bypass diodes, why can a P&O tracker settle at a lower power than possible?"
   ]
+ },
+ "ren-05": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "By what factor does the power in the wind increase when the wind speed rises from 6 to 9 m/s?",
+   "What is the Betz limit, as a percentage?",
+   "A rotor of 60 m radius turns at 12 rpm in a 9 m/s wind. What is its tip-speed ratio?",
+   "Why can a DFIG's power converter be rated for only about a third of the turbine's power?",
+   "What do variable-speed turbines do in region 2 (between cut-in and rated wind)?"
+  ]
+ },
+ "ren-06": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What current, in amperes, is 2C for a 50 Ah cell?",
+   "An off-grid home uses 6 kWh per day. For 2 days of autonomy with 80 % usable depth of discharge and 92 % discharge efficiency, what nominal battery energy, in kWh, is needed?",
+   "Why is SOC estimation from open-circuit voltage difficult for LFP cells?",
+   "Which chemistry dominates new stationary storage by the mid-2020s, largely for safety and cycle life?",
+   "Who shared the 2019 Nobel Prize in Chemistry for the lithium-ion battery?"
+  ]
+ },
+ "ren-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "How many ampere-hours of charge are needed to produce 1 kg of hydrogen (one cell, 100 % Faradaic efficiency)?",
+   "An electrolyser stack operates at 1.9 V per cell. What is its specific energy consumption, in kWh per kg of hydrogen (stack only)?",
+   "What does the thermoneutral voltage of 1.48 V represent?",
+   "An electrolyser system uses 52 kWh per kg. What is its efficiency on a lower-heating-value basis (33.3 kWh/kg), in per cent?",
+   "Who first demonstrated a hydrogen–oxygen fuel cell, in 1839?"
+  ]
  }
 }

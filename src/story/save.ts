@@ -56,7 +56,7 @@ export function writeSlot(i: number, s: Save | null) {
 
 export function fresh(name: string, chapter: string): Save {
   const now = Date.now()
-  return { name, chapter, beat: 0, trust: 0, flags: [], done: [], picks: {}, answers: {}, passed: [], mode: 'world', world: newWorld(), startedAt: now, updatedAt: now }
+  return { name, chapter, beat: 0, trust: 0, flags: [], done: [], picks: {}, answers: {}, passed: [], mode: 'system', world: newWorld(), startedAt: now, updatedAt: now }
 }
 
 export function test(cond: string | undefined, s: Save): boolean {

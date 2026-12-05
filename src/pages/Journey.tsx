@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import type { Lesson, Question } from '../curriculum/types'
 import { STAGE_META } from '../curriculum/types'
 import { BlockView } from '../components/lesson/Blocks'
@@ -10,15 +10,21 @@ import { PASS_MARK, markStage, recordQuiz, storyReward } from '../engine/progres
 import type { Beat, Line } from '../story/types'
 import { roman } from '../story/adapter'
 import { CHAPTERS, CHAPTER_BY_ID, buildChapter, nextChapter } from '../story'
-import { SLOTS, type Save, fresh, loadDisk, test, writeSlot } from '../story/save'
+import { type Save, fresh, loadDisk, test, writeSlot } from '../story/save'
 import { WorldView } from '../components/world/WorldView'
 import { wake } from '../world/engine'
 import { ERAS, advanceEra } from '../story/eras'
 import { setAskContext } from '../lib/ask'
 import { sfx } from '../lib/sfx'
+import { TitleScreen } from '../components/game/TitleScreen'
+import { Intro } from '../components/game/Intro'
+import { PauseMenu, Tracker, UnlockBanner, type MenuItem } from '../components/game/GameUI'
+import { UNLOCKS, objective, type Unlock } from '../story/objective'
+import { WARDENS, wardenReady } from '../engine/review'
+import { rankFor } from '../curriculum/ranks'
 import type { SchoolId } from '../curriculum/types'
 
-type Screen = 'title' | 'path' | 'play'
+type Screen = 'title' | 'intro' | 'path' | 'play'
 const SESSION = 'voltaica.journey.screen'
 
 const fill = (t: string, s: Save) => t.replaceAll('{name}', s.name)
@@ -153,7 +159,8 @@ function QuestionView({ beat, i, save, onAnswer }: { beat: Extract<Beat, { kind:
 
 /* ── the page ── */
 export function Journey() {
-  const { apply } = useProgress()
+  const { apply, store } = useProgress()
+  const go = useNavigate()
   const [disk, setDisk] = useState(loadDisk)
   const [slot, setSlot] = useState<number>(() => disk.last)
   const [save, setSave] = useState<Save | null>(() => (disk.last >= 0 ? disk.slots[disk.last] : null))
@@ -164,7 +171,11 @@ export function Journey() {
   const [nameDraft, setNameDraft] = useState('')
   const bottom = useRef<HTMLDivElement>(null)
 
-  useEffect(() => { sessionStorage.setItem(SESSION, screen) }, [screen])
+  useEffect(() => {
+    sessionStorage.setItem(SESSION, screen === 'intro' ? 'play' : screen)
+    document.body.dataset.screen = screen
+    return () => { delete document.body.dataset.screen }
+  }, [screen])
 
   const persist = useCallback((s: Save) => {
     const n = { ...s, updatedAt: Date.now() }
@@ -296,19 +307,60 @@ export function Journey() {
 
   const newJourney = (i: number) => {
     const s = fresh('Apprentice', 'prologue')
-    writeSlot(i, s); setDisk(loadDisk()); setSlot(i); setSave(s); setScreen('play')
+    writeSlot(i, s); setDisk(loadDisk()); setSlot(i); setSave(s); setScreen('intro')
   }
   const loadSlot = (i: number) => {
     const s = disk.slots[i]; if (!s) return
     writeSlot(i, s); setDisk(loadDisk()); setSlot(i); setSave(s); setScreen('play')
   }
-  const [armed, setArmed] = useState(-1)
-  const eraseSlot = (i: number) => {
-    if (armed !== i) { setArmed(i); return }
-    setArmed(-1)
-    writeSlot(i, null); setDisk(loadDisk())
-    if (slot === i) { setSlot(-1); setSave(null) }
-  }
+
+  // The pause menu, the quest tracker and features the story unlocks.
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    if (screen !== 'play' && screen !== 'path') return
+    const h = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (document.querySelector('.wv-menu-wrap, .ask-open')) return
+      setPaused(p => !p)
+    }
+    window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h)
+  }, [screen])
+  const wardenAwake = WARDENS.some(w => !!store.wardens?.[w.school] || wardenReady(store, w.school).ready)
+  const open = useMemo(() => new Set(save ? UNLOCKS.filter(u => u.when(save, wardenAwake)).map(u => u.id) : []), [save, wardenAwake])
+  const [banner, setBanner] = useState<Unlock | null>(null)
+  useEffect(() => {
+    if (!save || screen !== 'play' || banner) return
+    let seen: string[] = []
+    try { seen = JSON.parse(localStorage.getItem('voltaica.unlocks') ?? '[]') } catch { /* */ }
+    const fresh = UNLOCKS.find(u => open.has(u.id) && !seen.includes(u.id))
+    if (!fresh) return
+    try { localStorage.setItem('voltaica.unlocks', JSON.stringify([...seen, fresh.id])) } catch { /* */ }
+    const t = window.setTimeout(() => setBanner(fresh), 600)
+    return () => window.clearTimeout(t)
+  }, [open, save, screen, banner])
+
+  const lock = (id: string, why: string) => (open.has(id) ? undefined : why)
+  const menuItems: MenuItem[] = save ? [
+    { id: 'journal', label: 'Journal', sub: 'Every chapter of the path, and where you are', go: () => { setPaused(false); setScreen('path') } },
+    { id: 'codex', label: 'The Codex', sub: lesson ? `Reread “${lesson.title}”` : 'Every lesson you have walked', locked: lock('codex', 'Given to you at the end of the first night'),
+      go: () => go(lesson ? `/lesson/${lesson.id}` : '/tree') },
+    { id: 'daily', label: 'The morning question', sub: 'Five questions a day; keeps your streak', locked: lock('daily', 'Pass your first breakthrough'), go: () => go('/daily') },
+    { id: 'arena', label: 'The wardens', sub: 'Boss battles, one per school', locked: lock('arena', 'Master half of a school to wake its warden'), go: () => go('/arena') },
+    { id: 'trophies', label: 'Achievements', sub: 'What you have done so far', go: () => go('/trophies') },
+    { id: 'academy', label: 'The Academy', sub: 'All schools, the knowledge tree and your record', locked: lock('academy', 'Opens after the first night'), go: () => go('/dashboard') },
+    { id: 'quit', label: 'Save and quit to title', sub: 'Progress is already saved', go: () => { setPaused(false); setScreen('title') } },
+  ] : []
+  const rankTitle = `${rankFor(store.xp).rank.title} · ${store.xp.toLocaleString()} XP`
+  const gameChrome = (inHall: boolean, passed: boolean) => save && (
+    <>
+      <div className="gm-bar">
+        <button className="gm-menu-btn" onClick={() => setPaused(true)} aria-label="Menu (Esc)" title="Menu (Esc)">☰</button>
+        <Tracker o={objective(save, inHall, passed)} onOpen={() => setPaused(true)} />
+      </div>
+      <PauseMenu open={paused} onClose={() => setPaused(false)} items={menuItems} name={save.name} rank={rankTitle} />
+      <UnlockBanner u={banner} onClose={() => setBanner(null)} />
+    </>
+  )
 
   // Keyboard: space/enter to continue, 1–9 to choose.
   useEffect(() => {
@@ -328,39 +380,16 @@ export function Journey() {
   /* ── title screen ── */
   if (screen === 'title' || !save) {
     return (
-      <div key="title" className="journey jr-title jr-screen">
-        <div className="jr-title-inner">
-          <span className="jr-scene-act">A journey in eleven schools</span>
-          <h1 className="jr-logo">Voltaica</h1>
-          <p className="muted">From a stone that picks up straw to diagnosing faults in a grid of machines. Narrated by someone who claims to have been there for all of it.</p>
-          <div className="jr-slots">
-            {disk.slots.map((s, i) => (
-              <div key={i} className={`jr-slot ${disk.last === i ? 'is-last' : ''}`}>
-                {s ? (
-                  <>
-                    <div className="grow">
-                      <strong>{s.name}</strong>
-                      <span className="tiny dim" style={{ display: 'block' }}>
-                        {CHAPTER_BY_ID[s.chapter]?.title ?? s.chapter} · {s.done.length} chapter{s.done.length === 1 ? '' : 's'} complete · {new Date(s.updatedAt).toLocaleDateString()}
-                      </span>
-                    </div>
-                    <button className="btn btn-primary btn-sm" onClick={() => loadSlot(i)}>{disk.last === i ? 'Continue' : 'Load'}</button>
-                    <button className="btn btn-ghost btn-sm" onClick={() => eraseSlot(i)} aria-label={`Erase slot ${i + 1}`}>{armed === i ? 'Click again to erase' : 'Erase'}</button>
-                  </>
-                ) : (
-                  <>
-                    <span className="grow muted small">Empty slot {i + 1}</span>
-                    <button className="btn btn-sm" onClick={() => newJourney(i)}>Begin a new journey</button>
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-          <p className="tiny dim">Progress saves itself after every step. {SLOTS} journeys can be kept at once; mastery and XP are shared with the <Link to="/dashboard">dashboard</Link>.</p>
-        </div>
-      </div>
+      <TitleScreen slots={disk.slots} last={disk.last}
+        onContinue={() => loadSlot(disk.last)}
+        onNew={newJourney}
+        onLoad={loadSlot}
+        onErase={i => { writeSlot(i, null); setDisk(loadDisk()); if (slot === i) { setSlot(-1); setSave(null) } }} />
     )
   }
+
+  /* ── the opening ── */
+  if (screen === 'intro') return <Intro onDone={() => setScreen('play')} />
 
   /* ── the path: every chapter, in order ── */
   if (screen === 'path') {
@@ -370,7 +399,7 @@ export function Journey() {
         <div className="row gap-2 wrap" style={{ marginBottom: '1rem' }}>
           <h1 className="grow" style={{ margin: 0 }}>The path</h1>
           <button className="btn btn-primary btn-sm" onClick={() => setScreen('play')}>Return to the story</button>
-          <button className="btn btn-ghost btn-sm" onClick={() => setScreen('title')}>Journeys</button>
+          <button className="btn btn-ghost btn-sm" onClick={() => setPaused(true)}>Menu</button>
         </div>
         <ol className="jr-chapters">
           {CHAPTERS.map((c, i) => {
@@ -390,7 +419,8 @@ export function Journey() {
             )
           })}
         </ol>
-        <p className="tiny dim">More chapters open as the Codex is written. Every chapter follows the same ten stages as its lesson.</p>
+        <p className="tiny dim">Every chapter follows the same ten stages as its lesson. Chapters open in order as you break through.</p>
+        <PauseMenu open={paused} onClose={() => setPaused(false)} items={menuItems} name={save.name} rank={rankTitle} />
       </div>
     )
   }
@@ -422,13 +452,11 @@ export function Journey() {
   if (save.mode !== 'system') {
     return (
       <div key="world" className="journey jr-world jr-screen">
+        {gameChrome(false, false)}
         <WorldView world={save.world} name={save.name} chapter={save.chapter} known={[...new Set([...save.done, ...save.passed])]}
           onChange={w => persist({ ...save, world: w })}
           onCross={() => persist({ ...save, mode: 'system' })}
-          nav={<>
-            <button className="btn btn-ghost btn-sm" onClick={() => setScreen('path')}>Path</button>
-            <button className="btn btn-ghost btn-sm" onClick={() => setScreen('title')}>Journeys</button>
-          </>} />
+          nav={null} />
         {waking && createPortal(
           <div className="wv-wake" aria-hidden="true">
             <span className="wv-wake-sun" />
@@ -445,6 +473,7 @@ export function Journey() {
   const passedHere = lesson ? save.passed.includes(lesson.id) : true
   return (
     <div key={`hall-${save.chapter}`} className="journey jr-play jr-screen">
+      {gameChrome(true, passedHere && !!lesson)}
       <header className="jr-hud">
         <div className="grow">
           <span className="jr-hud-act">{ref?.act}</span>
@@ -459,9 +488,7 @@ export function Journey() {
           </div>
         )}
         <span className="jr-regard" title="The instructor’s regard">{'●'.repeat(Math.max(0, Math.min(5, save.trust)))}{'○'.repeat(Math.max(0, 5 - Math.max(0, Math.min(5, save.trust))))}</span>
-        {lesson && <Link className="btn btn-ghost btn-sm" to={`/lesson/${lesson.id}`}>Codex</Link>}
-        <button className="btn btn-ghost btn-sm" onClick={() => setScreen('path')}>Path</button>
-        <button className="btn btn-sm" onClick={() => persist({ ...save, mode: 'world', world: wake(save.world) })} title="Return to the valley; your place in the lesson is kept">Wake</button>
+        {save.chapter !== 'prologue' && <button className="btn btn-sm" onClick={() => persist({ ...save, mode: 'world', world: wake(save.world) })} title="Return to the valley; your place in the lesson is kept">Wake</button>}
       </header>
 
       <div className="jr-stream">

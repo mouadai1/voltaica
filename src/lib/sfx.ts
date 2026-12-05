@@ -51,5 +51,19 @@ export const sfx = {
   win: () => play([[523, 0, 0.15], [659, 0.12, 0.15], [784, 0.24, 0.15], [1047, 0.36, 0.4]]),
   lose: () => play([[392, 0, 0.2], [330, 0.18, 0.2], [262, 0.36, 0.45]]),
   badge: () => play([[784, 0, 0.1, 'sine'], [988, 0.08, 0.1, 'sine'], [1319, 0.16, 0.3, 'sine']]),
+  quest: () => play([[392, 0, 0.25, 'sine', 0.06], [587, 0.18, 0.25, 'sine', 0.06], [784, 0.36, 0.6, 'sine', 0.06]]),
+  unlock: () => play([[659, 0, 0.12, 'sine'], [880, 0.1, 0.12, 'sine'], [1319, 0.2, 0.4, 'sine', 0.05]]),
   rank: () => play([[392, 0, 0.18], [523, 0.15, 0.18], [659, 0.3, 0.18], [784, 0.45, 0.5], [1047, 0.6, 0.6, 'sine', 0.05]]),
+}
+
+/** A low rumble and a rising tone: the stone door. */
+export function doorSound() {
+  const a = ac(); if (!a) return
+  const t0 = a.currentTime + 0.01
+  const o = a.createOscillator(), v = a.createGain(), f = a.createBiquadFilter()
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(42, t0); o.frequency.linearRampToValueAtTime(55, t0 + 2.4)
+  f.type = 'lowpass'; f.frequency.value = 220
+  v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(0.12, t0 + 0.4); v.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.8)
+  o.connect(f).connect(v).connect(a.destination); o.start(t0); o.stop(t0 + 2.9)
+  play([[220, 1.6, 1.8, 'sine', 0.04], [330, 1.9, 1.6, 'sine', 0.03], [440, 2.2, 1.6, 'sine', 0.025]])
 }

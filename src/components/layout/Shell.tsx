@@ -36,6 +36,17 @@ export function Shell() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  // The game owns the whole screen: no sidebar, no top bar.
+  if (loc.pathname === '/') return (
+    <div className="game-root">
+      <Outlet />
+      <Celebrate />
+      <UpdatePrompt />
+      <AskPanel />
+      {palette && <Palette onClose={() => setPalette(false)} />}
+    </div>
+  )
+
   return (
     <div className="shell">
       <aside className={`rail ${open ? 'rail-open' : ''}`}>
@@ -109,6 +120,7 @@ export function Shell() {
             <span className="grow">Search the curriculum…</span>
             <kbd className="mono tiny">⌘K</kbd>
           </button>
+          <Link to="/" className="btn btn-sm btn-primary back-game" title="Back to the game">◂ Game</Link>
           <div className="row gap-2 topbar-right">
             <Link to="/daily" className={`chip ${sparkDue ? 'chip-due' : ''}`} title={sparkDue ? 'Today’s Daily Spark is waiting' : 'Consecutive days with work recorded'}>
               <Glyph name="flame" /> {store.streak.days}d

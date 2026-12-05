@@ -17,6 +17,9 @@ const MathsTrack = page(() => import('./pages/MathsTrack'), 'MathsTrack')
 const Missions = page(() => import('./pages/Missions'), 'Missions')
 const Trials = page(() => import('./pages/Trials'), 'Trials')
 const About = page(() => import('./pages/About'), 'About')
+const Daily = page(() => import('./pages/Daily'), 'Daily')
+const Arena = page(() => import('./pages/Arena'), 'Arena')
+const Trophies = page(() => import('./pages/Trophies'), 'Trophies')
 
 const Loading = () => <div className="page-loading" aria-busy="true"><div className="skel" style={{ width: '40%' }} /></div>
 
@@ -31,6 +34,10 @@ export default function App() {
         <Route path="/mathematics" element={<Suspense fallback={<Loading />}><MathsTrack /></Suspense>} />
         <Route path="/trials" element={<Suspense fallback={<Loading />}><Trials /></Suspense>} />
         <Route path="/missions" element={<Suspense fallback={<Loading />}><Missions /></Suspense>} />
+        <Route path="/daily" element={<Suspense fallback={<Loading />}><Daily /></Suspense>} />
+        <Route path="/arena" element={<Suspense fallback={<Loading />}><Arena /></Suspense>} />
+        <Route path="/arena/:school" element={<Suspense fallback={<Loading />}><Arena /></Suspense>} />
+        <Route path="/trophies" element={<Suspense fallback={<Loading />}><Trophies /></Suspense>} />
         <Route path="/about" element={<Suspense fallback={<Loading />}><About /></Suspense>} />
         <Route path="/school/:id" element={<Suspense fallback={<Loading />}><SchoolPage /></Suspense>} />
         <Route path="/lesson/:id" element={<Suspense fallback={<Loading />}><LessonPage /></Suspense>} />

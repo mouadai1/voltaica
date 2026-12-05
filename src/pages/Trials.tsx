@@ -47,10 +47,9 @@ export function Trials() {
       </div>
 
       <p className="small muted" style={{ marginTop: '2rem', maxWidth: '68ch' }}>
-        More trials arrive with the schools they belong to: a converter bench for School VI, a load-flow
-        and protection-grading exercise for School VII, and a classifier trial for School X, where you
-        are given labelled events and asked to build a detector that does not simply memorise them.
-        See <Link to="/missions">the engineering missions</Link> for the longer-form work.
+        Trials cover the first schools, where acting on a bench teaches most. For every school, the{' '}
+        <Link to="/arena">wardens of the Arena</Link> test the whole school at once, and{' '}
+        <Link to="/missions">the engineering missions</Link> hold the longer-form work.
       </p>
     </div>
   )

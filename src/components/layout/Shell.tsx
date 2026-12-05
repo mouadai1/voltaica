@@ -7,6 +7,10 @@ import { Palette } from './Palette'
 import { Bolt, Glyph } from '../ui/Glyph'
 import { Celebrate, useReveal } from '../ui/Celebrate'
 import { UpdatePrompt } from '../ui/UpdatePrompt'
+import { AskPanel } from '../ui/AskPanel'
+import { onSound, setSound, soundOn } from '../../lib/sfx'
+import { today } from '../../engine/progress'
+import { WARDENS, wardenReady } from '../../engine/review'
 
 export function Shell() {
   const { store } = useProgress()
@@ -15,6 +19,10 @@ export function Shell() {
   const [open, setOpen] = useState(false)
   const [palette, setPalette] = useState(false)
   const loc = useLocation()
+  const [sound, setS] = useState(soundOn())
+  useEffect(() => onSound(setS), [])
+  const sparkDue = store.daily?.day !== today()
+  const wardenAwake = WARDENS.some(w => !store.wardens?.[w.school] && wardenReady(store, w.school).ready)
 
   useEffect(() => { setOpen(false) }, [loc.pathname])
   useReveal(loc.pathname)
@@ -58,6 +66,9 @@ export function Shell() {
           <NavLink to="/tree" className="nav-item"><Glyph name="tree" /> Knowledge tree</NavLink>
           <NavLink to="/history" className="nav-item"><Glyph name="clock" /> Historical journey</NavLink>
           <NavLink to="/mathematics" className="nav-item"><Glyph name="sigma" /> Mathematics track</NavLink>
+          <NavLink to="/daily" className="nav-item"><Glyph name="flame" /> Daily Spark {sparkDue && <span className="nav-dot" title="Not played today" />}</NavLink>
+          <NavLink to="/arena" className="nav-item"><Glyph name="atom" /> The Arena {wardenAwake && <span className="nav-dot" title="A warden is awake" />}</NavLink>
+          <NavLink to="/trophies" className="nav-item"><Glyph name="check" /> Achievements</NavLink>
           <NavLink to="/trials" className="nav-item"><Glyph name="sword" /> Trials</NavLink>
           <NavLink to="/missions" className="nav-item"><Glyph name="flag" /> Engineering missions</NavLink>
         </nav>
@@ -99,12 +110,16 @@ export function Shell() {
             <kbd className="mono tiny">⌘K</kbd>
           </button>
           <div className="row gap-2 topbar-right">
-            {store.streak.days > 0 && (
-              <span className="chip" title="Consecutive days with work recorded">
-                <Glyph name="flame" /> {store.streak.days}d
-              </span>
-            )}
-            <span className="chip mono">{rank.title}</span>
+            <Link to="/daily" className={`chip ${sparkDue ? 'chip-due' : ''}`} title={sparkDue ? 'Today’s Daily Spark is waiting' : 'Consecutive days with work recorded'}>
+              <Glyph name="flame" /> {store.streak.days}d
+            </Link>
+            <Link to="/trophies" className="chip mono hud-rank" title={`${store.xp.toLocaleString()} XP`}>
+              <span>Lv {rank.level}<span className="hud-title"> · {rank.title}</span></span>
+              <span className="hud-bar"><i style={{ width: `${progress * 100}%` }} /></span>
+            </Link>
+            <button className="chip" onClick={() => setSound(!sound)} aria-label={sound ? 'Mute sounds' : 'Turn sounds on'} title={sound ? 'Sounds on' : 'Sounds off'}>
+              {sound ? '♪' : '♪̸'}
+            </button>
           </div>
         </header>
 
@@ -115,6 +130,7 @@ export function Shell() {
 
       <Celebrate />
       <UpdatePrompt />
+      <AskPanel />
       {open && <div className="scrim" onClick={() => setOpen(false)} />}
       {palette && <Palette onClose={() => setPalette(false)} />}
     </div>

@@ -11,6 +11,7 @@ import { CampaignNext } from '../components/lesson/CampaignNext'
 import { useProgress } from '../engine/store'
 import { blockedBy, isMastered, lessonState, markStage, stageCoverage } from '../engine/progress'
 import { Glyph } from '../components/ui/Glyph'
+import { setAskContext } from '../lib/ask'
 
 export function LessonPage() {
   const { id = '' } = useParams()
@@ -51,6 +52,7 @@ export function LessonPage() {
   }, [full]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { window.scrollTo(0, 0) }, [id])
+  useEffect(() => { setAskContext(meta ? id : undefined); return () => setAskContext(undefined) }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!meta) return (
     <div className="panel" style={{ padding: '2rem' }}>

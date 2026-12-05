@@ -1,3 +1,4 @@
+import { Inline } from '../../lib/Markup'
 import { Suspense, lazy, useEffect } from 'react'
 import type { SimId } from '../../curriculum/types'
 import { useProgress } from '../../engine/store'
@@ -36,7 +37,7 @@ export function SimFrame({
       <header className="simframe-head">
         <span className="eyebrow" style={{ color: 'var(--cyan)' }}>Instrument</span>
         <h4>{title}</h4>
-        {caption && <p className="small muted">{caption}</p>}
+        {caption && <p className="small muted"><Inline text={caption} /></p>}
       </header>
       <div className="simframe-body">
         <Suspense fallback={<div className="sim-loading muted small">loading instrument…</div>}>
@@ -46,7 +47,7 @@ export function SimFrame({
       {task && (
         <footer className="simframe-task">
           <span className="eyebrow" style={{ color: 'var(--ember)' }}>Try this</span>
-          <p className="small">{task}</p>
+          <p className="small"><Inline text={task} /></p>
         </footer>
       )}
     </section>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { Lesson, Question } from '../../curriculum/types'
-import { Markup } from '../../lib/Markup'
+import { Inline, Markup } from '../../lib/Markup'
+import { sfx } from '../../lib/sfx'
 import { useProgress } from '../../engine/store'
 import { PASS_MARK, lessonState, recordQuiz } from '../../engine/progress'
 
@@ -26,6 +27,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
   const submit = () => {
     setGraded(true)
     apply(recordQuiz(lesson, result.score, result.correct, result.wrong))
+    result.score >= PASS_MARK ? sfx.win() : sfx.lose()
   }
 
   const retry = () => { setAnswers({}); setGraded(false); setHints([]) }
@@ -67,7 +69,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
                         <span className="q-key mono">{String.fromCharCode(65 + ci)}</span>
                         <span className="grow"><Markup text={c.text} /></span>
                         {graded && (picked || c.correct) && (
-                          <span className="q-why small">{c.why}</span>
+                          <span className="q-why small"><Inline text={c.why} /></span>
                         )}
                       </button>
                     )
@@ -133,7 +135,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
   )
 }
 
-function isRight(q: Question, given: number | string | undefined): boolean {
+export function isRight(q: Question, given: number | string | undefined): boolean {
   if (given === undefined || given === '') return false
   if (q.type === 'mcq') return !!q.choices?.[given as number]?.correct
   const v = parseFloat(String(given).replace(',', '.'))

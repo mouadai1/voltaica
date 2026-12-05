@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { RANKS, rankFor } from '../../curriculum'
 import { useProgress } from '../../engine/store'
+import { BADGES, earnedIds } from '../../engine/achievements'
+import { markBadges } from '../../engine/progress'
+import { sfx } from '../../lib/sfx'
 
 /** Transient feedback for earned progress: a short XP toast for each award,
  *  and a held moment when a rank is crossed. Both are purely visual and
  *  carry no state of their own, so nothing is lost if they are missed. */
 export function Celebrate() {
-  const { store } = useProgress()
-  const [toasts, setToasts] = useState<{ id: number; xp: number; why: string }[]>([])
+  const { store, apply } = useProgress()
+  const [toasts, setToasts] = useState<{ id: number; xp: number; why: string; badge?: string }[]>([])
   const [rankUp, setRankUp] = useState<number | null>(null)
   const seen = useRef<number | null>(null)
   const level = useRef<number | null>(null)
@@ -25,12 +28,30 @@ export function Celebrate() {
       setToasts(t => [...t, { id, xp: f.xp, why: f.why }])
       setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 5200)
     }
+    if (fresh.length) sfx.xp()
   }, [store.log])
+
+  // Achievements: the first time we look, everything already earned is
+  // recorded silently; after that, each new one gets its own moment.
+  useEffect(() => {
+    const now = earnedIds(store)
+    if (!store.badges) { apply(markBadges(now)); return }
+    const fresh = now.filter(id => !store.badges!.includes(id))
+    if (!fresh.length) return
+    apply(markBadges(fresh))
+    sfx.badge()
+    for (const bid of fresh) {
+      const b = BADGES.find(x => x.id === bid)!
+      const id = ++seq.current
+      setToasts(t => [...t, { id, xp: 0, why: b.title, badge: b.glyph }])
+      setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 6200)
+    }
+  }, [store]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const lv = rankFor(store.xp).rank.level
     if (level.current === null) { level.current = lv; return }
-    if (lv > level.current) setRankUp(lv)
+    if (lv > level.current) { setRankUp(lv); sfx.rank() }
     level.current = lv
   }, [store.xp])
 
@@ -40,10 +61,17 @@ export function Celebrate() {
     <>
       <div className="toasts" aria-live="polite">
         {toasts.map(t => (
-          <div key={t.id} className="toast">
-            <span className="toast-xp mono">+{t.xp}</span>
-            <span className="small">{t.why}</span>
-          </div>
+          t.badge ? (
+            <div key={t.id} className="toast toast-badge">
+              <span className="toast-glyph">{t.badge}</span>
+              <span className="small"><span className="eyebrow">Achievement</span><br /><strong>{t.why}</strong></span>
+            </div>
+          ) : (
+            <div key={t.id} className="toast">
+              <span className="toast-xp mono">+{t.xp}</span>
+              <span className="small">{t.why}</span>
+            </div>
+          )
         ))}
       </div>
 

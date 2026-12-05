@@ -14,6 +14,8 @@ import { SLOTS, type Save, fresh, loadDisk, test, writeSlot } from '../story/sav
 import { WorldView } from '../components/world/WorldView'
 import { wake } from '../world/engine'
 import { ERAS, advanceEra } from '../story/eras'
+import { setAskContext } from '../lib/ask'
+import { sfx } from '../lib/sfx'
 import type { SchoolId } from '../curriculum/types'
 
 type Screen = 'title' | 'path' | 'play'
@@ -158,6 +160,7 @@ export function Journey() {
   const [screen, setScreen] = useState<Screen>(() => (sessionStorage.getItem(SESSION) as Screen) || 'title')
   const [beats, setBeats] = useState<Beat[] | null>(null)
   const [lesson, setLesson] = useState<Lesson | undefined>()
+  useEffect(() => { setAskContext(lesson?.id); return () => setAskContext(undefined) }, [lesson?.id])
   const [nameDraft, setNameDraft] = useState('')
   const bottom = useRef<HTMLDivElement>(null)
 
@@ -232,6 +235,7 @@ export function Journey() {
 
   const answer = (ok: boolean, value: string) => {
     if (!save || !current || current.kind !== 'question') return
+    ok ? sfx.right() : sfx.wrong()
     persist({ ...save, answers: { ...save.answers, [save.beat]: { ok, value } } })
   }
 
@@ -254,6 +258,7 @@ export function Journey() {
     recorded.current = key
     const ids = (ok: boolean) => score.qs.filter(x => save.answers[x.i].ok === ok).map(x => (x.b as Extract<Beat, { kind: 'question' }>).q.id)
     apply(recordQuiz(lesson, score.frac, ids(true), ids(false)))
+    setTimeout(() => (score.frac >= PASS_MARK ? sfx.win() : sfx.lose()), 350)
     if (score.frac >= PASS_MARK && !save.passed.includes(lesson.id)) persist({ ...save, passed: [...save.passed, lesson.id] })
   }, [score, lesson, save, apply, persist])
 

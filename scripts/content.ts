@@ -8,7 +8,7 @@
         index the app uses so lesson bodies can load on demand;
      3. writes docs/CURRICULUM.md from the same data.
    ─────────────────────────────────────────────────────────────── */
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import katex from 'katex'
 import { CATALOG } from '../src/curriculum/catalog'
 import { SCHOOLS } from '../src/curriculum/schools'
@@ -216,17 +216,50 @@ function writeDocs(written: Set<string>) {
   writeFileSync('docs/CURRICULUM.md', L.join('\n'))
 }
 
+/* The Codex index: every section of every written lesson as plain-ish text
+   (math kept as $…$), for the offline "Ask the Instructor" search and as
+   grounding for model answers. Served as a static file, fetched on demand. */
+interface CodexEntry { id: string; title: string; school: string; stage: string; head: string; text: string }
+function blockText(b: Block): string {
+  switch (b.kind) {
+    case 'prose': case 'story': return b.text
+    case 'callout': return `${b.title ?? ''} ${b.text}`
+    case 'equation': return `${b.name ?? ''}: $${b.tex}$. ${b.meaning} ${(b.symbols ?? []).map(s => `$${s.sym}$ ${s.desc}${s.unit ? ` [${s.unit}]` : ''}`).join('; ')}`
+    case 'derivation': return `${b.title ?? ''} ${b.steps.map(s => `$${s.tex}$ ${s.why}`).join(' ')} ${b.result ?? ''}`
+    case 'example': return `Worked example: ${b.title}. Given ${b.given}. Find ${b.find}. ${b.steps.map(s => s.text + (s.tex ? ` $${s.tex}$` : '')).join(' ')} Answer: ${b.answer}`
+    case 'table': return `${b.caption ?? ''} ${b.head.join(' | ')} ${b.rows.map(r => r.join(' | ')).join('; ')}`
+    case 'sim': return `Simulation: ${b.title}. ${b.caption ?? ''} ${b.task ?? ''}`
+    case 'figure': return b.caption
+    default: return ''
+  }
+}
+function writeCodex(lessons: WrittenLesson[]) {
+  const out: CodexEntry[] = []
+  for (const w of lessons) {
+    const cat = CATALOG.find(c => c.id === w.id)
+    for (const sec of w.sections ?? []) {
+      const text = sec.blocks.map(blockText).filter(Boolean).join('\n').replace(/[ \t]+/g, ' ').trim()
+      if (text) out.push({ id: w.id, title: w.title ?? cat?.title ?? w.id, school: cat?.school ?? '', stage: sec.stage, head: (sec as { title?: string }).title ?? '', text })
+    }
+  }
+  mkdirSync('public', { recursive: true })
+  writeFileSync('public/codex.json', JSON.stringify(out))
+}
+
 export async function run(loaded: Loaded[]) {
   checkCatalog()
   const manifest: Record<string, ManifestEntry> = {}
+  const all: WrittenLesson[] = []
   for (const { file, mod } of loaded) {
     const w = Object.values(mod).find(
       (v): v is WrittenLesson => !!v && typeof v === 'object' && typeof (v as { id?: unknown }).id === 'string')
     if (!w) { err(file, 'file exports no lesson object'); continue }
+    all.push(w)
     const entry = checkLesson(file, w)
     if (entry) manifest[w.id] = entry
   }
   writeManifest(manifest)
+  writeCodex(all)
   writeDocs(new Set(Object.keys(manifest)))
 
   const n = Object.keys(manifest).length

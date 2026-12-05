@@ -1,3 +1,4 @@
+import { Inline } from '../../lib/Markup'
 import type { ReactNode } from 'react'
 import type { FigureId } from '../../registry'
 
@@ -336,7 +337,7 @@ export function Figure({ name, caption }: { name: FigureId; caption: string }) {
       <div className="fig-body">
         {draw ? draw() : <div className="muted small">Figure “{name}” is not registered.</div>}
       </div>
-      <figcaption className="small muted">{caption}</figcaption>
+      <figcaption className="small muted"><Inline text={caption} /></figcaption>
     </figure>
   )
 }

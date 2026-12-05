@@ -31,6 +31,11 @@ function inline(text: string, keyBase: string): ReactNode[] {
   })
 }
 
+/** Inline only: for titles, labels and table cells. */
+export function Inline({ text }: { text: string }) {
+  return <>{inline(text, 'i')}</>
+}
+
 /** Block-level: paragraphs, and `- ` bullet runs. */
 export function Markup({ text, className }: { text: string; className?: string }) {
   const blocks = text.trim().split(/\n{2,}/)

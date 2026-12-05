@@ -3,6 +3,7 @@ import type { Lesson } from '../../curriculum/types'
 import { Markup } from '../../lib/Markup'
 import { useProgress } from '../../engine/store'
 import { lessonState, solveProblem } from '../../engine/progress'
+import { sfx } from '../../lib/sfx'
 
 const LEVEL = {
   1: { label: 'Drill', colour: 'var(--cyan)' },
@@ -49,7 +50,7 @@ export function Problems({ lesson }: { lesson: Lesson }) {
                   {shown ? 'Hide solution' : 'Show full solution'}
                 </button>
                 {!done && (
-                  <button className="btn btn-sm btn-primary" onClick={() => apply(solveProblem(lesson, p.id, p.level))}>
+                  <button className="btn btn-sm btn-primary" onClick={() => { apply(solveProblem(lesson, p.id, p.level)); sfx.right() }}>
                     I solved this
                   </button>
                 )}

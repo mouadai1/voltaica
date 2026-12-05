@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Block, Tone } from '../../curriculum/types'
-import { Markup } from '../../lib/Markup'
+import { Inline, Markup } from '../../lib/Markup'
 import { Tex } from '../../lib/Tex'
 import { SimFrame } from '../sims/SimFrame'
 import { Figure } from './Figures'
@@ -27,7 +27,7 @@ export function BlockView({ block }: { block: Block }) {
             <Tex tex={block.tex} block />
           </div>
           <figcaption className="eq-meta">
-            {block.name && <div className="eq-name">{block.name}</div>}
+            {block.name && <div className="eq-name"><Inline text={block.name} /></div>}
             <Markup text={block.meaning} className="eq-meaning" />
             {!!block.symbols?.length && (
               <dl className="eq-symbols">
@@ -35,7 +35,7 @@ export function BlockView({ block }: { block: Block }) {
                   <div key={s.sym} className="eq-symbol">
                     <dt><Tex tex={s.sym} /></dt>
                     <dd>
-                      {s.desc}
+                      <Inline text={s.desc} />
                       {s.unit && <span className="eq-unit mono"> [{s.unit}]</span>}
                     </dd>
                   </div>
@@ -69,16 +69,16 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <figure className="tbl-wrap">
           <table className="tbl">
-            <thead><tr>{block.head.map(h => <th key={h}>{h}</th>)}</tr></thead>
+            <thead><tr>{block.head.map(h => <th key={h}><Inline text={h} /></th>)}</tr></thead>
             <tbody>
               {block.rows.map((r, i) => (
                 <tr key={i}>{r.map((c, j) => (
-                  <td key={j}>{/\$/.test(c) ? <Markup text={c} /> : c}</td>
+                  <td key={j}><Inline text={c} /></td>
                 ))}</tr>
               ))}
             </tbody>
           </table>
-          {block.caption && <figcaption className="small muted">{block.caption}</figcaption>}
+          {block.caption && <figcaption className="small muted"><Inline text={block.caption} /></figcaption>}
         </figure>
       )
 
@@ -108,7 +108,7 @@ function Derivation({ block }: { block: Extract<Block, { kind: 'derivation' }> }
       <header className="deriv-head" onClick={() => setOpen(o => !o)} role="button" tabIndex={0}
         onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(o => !o) } }}>
         <span className="eyebrow">Derivation</span>
-        <span className="grow">{block.title}</span>
+        <span className="grow"><Inline text={block.title ?? ""} /></span>
         <span className="deriv-toggle">{open ? '−' : '+'}</span>
       </header>
       {open && (
@@ -116,7 +116,7 @@ function Derivation({ block }: { block: Extract<Block, { kind: 'derivation' }> }
           {block.steps.map((s, i) => (
             <li key={i}>
               <div className="deriv-tex"><Tex tex={s.tex} block /></div>
-              <div className="deriv-why small">{s.why}</div>
+              <Markup text={s.why} className="deriv-why small" />
             </li>
           ))}
         </ol>
@@ -137,7 +137,7 @@ function WorkedExample({ block }: { block: Extract<Block, { kind: 'example' }> }
     <section className="wex">
       <header className="wex-head">
         <span className="eyebrow" style={{ color: 'var(--flux)' }}>Worked example</span>
-        <h4>{block.title}</h4>
+        <h4><Inline text={block.title} /></h4>
       </header>
       <div className="wex-grid">
         <div><span className="eyebrow">Given</span><Markup text={block.given} /></div>

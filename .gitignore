@@ -8,3 +8,4 @@ dist-ssr
 .env
 .env.local
 .docs-gen.mjs
+public/codex.json

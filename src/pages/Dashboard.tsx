@@ -3,10 +3,11 @@ import {
   LESSONS, PROJECTS, SCHOOLS, SCHOOL_BY_ID, TOTAL_XP, WRITTEN_COUNT, rankFor,
 } from '../curriculum'
 import { useProgress } from '../engine/store'
-import { dailyChallenge, gaps, nextUp, schoolStats, weakTags } from '../engine/analytics'
-import { isMastered, lessonState } from '../engine/progress'
+import { gaps, nextUp, schoolStats, weakTags } from '../engine/analytics'
+import { WARDENS, wardenReady } from '../engine/review'
+import { BADGES, earnedIds } from '../engine/achievements'
+import { isMastered, lessonState, today } from '../engine/progress'
 import { Glyph } from '../components/ui/Glyph'
-import { Markup } from '../lib/Markup'
 
 export function Dashboard() {
   const { store } = useProgress()
@@ -15,7 +16,9 @@ export function Dashboard() {
   const up = nextUp(store)
   const weak = gaps(store)
   const tags = weakTags(store)
-  const daily = dailyChallenge(store)
+  const sparkDone = store.daily?.day === today()
+  const awake = WARDENS.find(w => !store.wardens?.[w.school] && wardenReady(store, w.school).ready)
+  const nextBadge = BADGES.map(b => ({ b, p: b.progress(store) })).filter(x => x.p[0] < x.p[1]).sort((x, y) => y.p[0] / y.p[1] - x.p[0] / x.p[1])[0]?.b
   const masteredTotal = LESSONS.filter(l => isMastered(store, l.id)).length
   const fresh = store.xp === 0 && masteredTotal === 0
 
@@ -82,23 +85,26 @@ export function Dashboard() {
         )}
       </section>
 
-      {!!daily.length && (
-        <section>
-          <h2 className="sec-h">Daily challenge</h2>
-          <div className="panel daily">
-            <p className="small muted" style={{ marginBottom: '.7rem' }}>
-              Three questions drawn from what you have unlocked. The set changes each day.
-            </p>
-            {daily.map(({ lesson, prompt }, i) => (
-              <Link key={i} to={`/lesson/${lesson.id}#check`} className="daily-row">
-                <span className="mono tiny dim">{i + 1}</span>
-                <Markup className="grow daily-q" text={prompt} />
-                <span className="tiny" style={{ color: SCHOOL_BY_ID[lesson.school].colour }}>{lesson.title}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      <section>
+        <h2 className="sec-h">Today</h2>
+        <div className="today-grid">
+          <Link to="/daily" className="today-card">
+            <span className="eyebrow" style={{ color: sparkDone ? 'var(--flux)' : 'var(--ember)' }}>Daily Spark</span>
+            <strong>{sparkDone ? `Played today: ${store.daily!.ok} of ${store.daily!.of}` : 'Five questions are waiting'}</strong>
+            <span className="small muted">{sparkDone ? 'Come back tomorrow to keep the streak.' : 'Missed questions return until you get them. Keeps your streak alive.'}</span>
+          </Link>
+          <Link to={awake ? `/arena/${awake.school}` : '/arena'} className="today-card">
+            <span className="eyebrow" style={{ color: awake ? 'var(--fault)' : 'var(--ink-3)' }}>The Arena</span>
+            <strong>{awake ? `${awake.name} is awake` : `${Object.keys(store.wardens ?? {}).length} of ${WARDENS.length} wardens defeated`}</strong>
+            <span className="small muted">{awake ? 'A boss battle fought with its school’s questions.' : 'A warden wakes when half its school is mastered.'}</span>
+          </Link>
+          <Link to="/trophies" className="today-card">
+            <span className="eyebrow">Achievements</span>
+            <strong>{earnedIds(store).length} of {BADGES.length} earned</strong>
+            <span className="small muted">{nextBadge ? `Next: ${nextBadge.title} — ${nextBadge.desc}` : 'Every achievement earned.'}</span>
+          </Link>
+        </div>
+      </section>
 
       <section>
         <h2 className="sec-h">Mastery by school</h2>

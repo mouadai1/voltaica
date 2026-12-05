@@ -47,6 +47,12 @@ export interface Store {
   log: { t: number; xp: number; why: string }[]
   /** Story rewards already paid, so replaying a scene cannot farm XP. */
   story?: string[]
+  /** Daily Spark: the last day played, and how many days in all. */
+  daily?: { day: string; ok: number; of: number; count: number; best?: number }
+  /** School wardens defeated, with the time of the first victory. */
+  wardens?: Record<string, number>
+  /** Achievements already announced, so each is celebrated once. */
+  badges?: string[]
 }
 
 export const EMPTY: Store = {
@@ -241,6 +247,45 @@ function settle(s: Store, l: Lesson): Store {
 export function storyReward(key: string, xp: number, why: string): Patch {
   return s => (s.story ?? []).includes(key) ? s
     : award(xp, why)({ ...s, story: [...(s.story ?? []), key] })
+}
+
+export const today = () => new Date().toISOString().slice(0, 10)
+
+/** Fold a review answer back into the lesson record: a question once missed
+ *  and now answered correctly stops counting as a weakness. */
+function reviewed(results: { lesson: string; q: string; ok: boolean }[]): Patch {
+  return s => results.reduce((acc, r) => withLesson(r.lesson, st => ({
+    ...st,
+    correct: r.ok ? [...new Set([...st.correct, r.q])] : st.correct,
+    wrong: r.ok ? st.wrong.filter(w => w !== r.q) : [...new Set([...st.wrong, r.q])],
+  }))(acc), s)
+}
+
+/** Daily Spark pays once per calendar day: a base for turning up, more per right answer. */
+export function finishDaily(results: { lesson: string; q: string; ok: boolean }[]): Patch {
+  return s => {
+    const day = today()
+    const ok = results.filter(r => r.ok).length
+    const of = results.length
+    const prev = s.daily
+    if (prev?.day === day) return reviewed(results)(s)
+    const next: Store = { ...s, daily: { day, ok, of, count: (prev?.count ?? 0) + 1, best: Math.max(prev?.best ?? 0, ok) } }
+    return pipe(reviewed(results), award(30 + 15 * ok, `Daily Spark: ${ok} of ${of}`), touchStreak)(next)
+  }
+}
+
+export function defeatWarden(school: string, name: string, xp: number, results: { lesson: string; q: string; ok: boolean }[]): Patch {
+  return s => {
+    const first = !(s.wardens ?? {})[school]
+    const next = pipe(reviewed(results), touchStreak)(s)
+    return first ? award(xp, `Defeated ${name}`)({ ...next, wardens: { ...(next.wardens ?? {}), [school]: Date.now() } }) : next
+  }
+}
+
+export function recordReview(results: { lesson: string; q: string; ok: boolean }[]): Patch { return reviewed(results) }
+
+export function markBadges(ids: string[]): Patch {
+  return s => ({ ...s, badges: [...new Set([...(s.badges ?? []), ...ids])] })
 }
 
 export function resetAll(): Patch { return () => EMPTY }

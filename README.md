@@ -16,6 +16,14 @@ A single-page web application that functions as a personal university for electr
 
 The journey starts where the subject started — an observation about rubbed amber, then Volta's pile, Ørsted's deflected needle, Faraday's ring — and ends at smart grids, digital twins and diagnosis of compound faults in converter-dominated microgrids.
 
+## Play
+
+- **Daily Spark**: five questions a day from lessons you have met, missed ones first, until you get them right. Pays once a day and keeps your streak.
+- **The Arena**: eleven wardens, one per school. Boss battles fought with that school's questions: combos strike harder, wrong answers cost hearts, and a defeat lists exactly which lessons to revisit. A warden wakes once half its school is mastered.
+- **Achievements**: 35 trophies, each tied to something you actually did.
+- **Ask the Instructor** (`?` button or `/`): searches every section of every lesson offline. With your own Anthropic API key (kept only in your browser) the Instructor answers in words and links the lessons it used.
+- Sound effects (toggle in the top bar), a level bar, and progress import/export that carries Journey saves between devices.
+
 ## The Journey
 
 The front door is a game in two worlds. You are a villager in **Kaelmar**, a stone-age valley in a world that never discovered electricity: explore, gather, hunt, fish, talk, survive. Sleeping beside a humming black stone takes you to the **Hall of Currents**, where the lessons are taught. What you learn there must still be built by hand in the valley. The Hall gives you **keys**: what a thing needs, what to look for, where. The valley is where you make it.

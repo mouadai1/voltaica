@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **88 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **90 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -195,14 +195,14 @@ Generation to consumer. Per-unit modelling, transmission lines, substations and 
 
 ### School VIII — Renewable Energy
 
-*Generation without fuel* · 10 lessons, 0 written · ~13 h
+*Generation without fuel* · 10 lessons, 2 written · ~13 h
 
 PV cell physics, I–V and P–V characteristics and MPPT, wind conversion, batteries and storage, hydrogen, hybrid systems, microgrids and energy management.
 
 | # | | Lesson | Prerequisites | Min |
 |---:|:-:|---|---|---:|
-| 1 | · | **PV cell physics** — Photon absorption, carrier generation and separation, and the physical origin of the single-diode model. | elec-02 | 70 |
-| 2 | · | **I–V and P–V characteristics** — Short-circuit current, open-circuit voltage, fill factor, and the effect of irradiance and temperature. | ren-01 | 65 |
+| 1 | ✅ | **PV cell physics** — Photon absorption, carrier generation and separation, and the physical origin of the single-diode model. | elec-02 | 70 |
+| 2 | ✅ | **I–V and P–V characteristics** — Short-circuit current, open-circuit voltage, fill factor, and the effect of irradiance and temperature. | ren-01 | 65 |
 | 3 | · | **PV array design and sizing** — String sizing against inverter windows, tilt and shading, cabling, protection and yield estimation. | ren-02, ps-04 | 85 |
 | 4 | · | **MPPT algorithms** — Perturb and observe, incremental conductance and model-based methods, compared on tracking error and stability. | ren-02, pe-04 | 80 |
 | 5 | · | **Wind energy conversion** — The Betz limit, the power coefficient, turbine regions of operation, and DFIG versus full-converter topologies. | mach-06, pe-12 | 80 |

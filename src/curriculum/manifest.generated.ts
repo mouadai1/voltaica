@@ -2066,5 +2066,51 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Why is measurement redundancy needed in state estimation?",
    "Who built the first phasor measurement unit, in 1988?"
   ]
+ },
+ "ren-01": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What is the longest wavelength, in nm, that a semiconductor with a 1.42 eV bandgap (GaAs) can absorb?",
+   "A cell has $V_{oc} = 0.65$ V. If its saturation current is reduced tenfold by better passivation (ideality 1, 25 °C), what is the new $V_{oc}$ in volts?",
+   "Why does the open-circuit voltage of a silicon cell fall as it heats up?",
+   "What is the largest single loss mechanism setting the Shockley–Queisser limit?",
+   "Who made the first practical silicon solar cell, in 1954?"
+  ]
+ },
+ "ren-02": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A module has $V_{oc} = 41.0$ V, $I_{sc} = 11.0$ A, $V_{mp} = 34.0$ V, $I_{mp} = 10.3$ A. What is its fill factor, in per cent?",
+   "With NOCT = 44 °C, estimate the cell temperature, in °C, at 800 W/m² and 30 °C ambient.",
+   "When irradiance halves at constant temperature, what happens?",
+   "A 400 W module has $\\gamma = -0.35$ %/K. What is its power, in W, at STC irradiance with cells at 60 °C?",
+   "Why do modules contain bypass diodes?"
+  ]
  }
 }

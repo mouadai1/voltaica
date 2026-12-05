@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 74 fully written · 11 schools · 12 instruments · 5 playable trials · works offline · progression that is earned, not clicked
+120 mapped lessons · 88 fully written · 11 schools · 13 instruments · 5 playable trials · works offline · progression that is earned, not clicked
 
 </div>
 
@@ -38,6 +38,10 @@ Inside the Hall, the course is a story. An unnamed instructor finds you in a con
 - **School I · Physics of electricity** — all ten lessons: the electron, charge, bands and dielectrics, Coulomb, the field, Gauss and shielding, potential, capacitance, drift and resistance, Joule heating.
 - **School II · Circuits** — all sixteen lessons: Ohm, Kirchhoff, series–parallel, nodal and mesh analysis, superposition, Thévenin–Norton, maximum power transfer, RC/RL transients, RLC resonance, the sinusoid, phasors, impedance, P–Q–S, power-factor compensation and three-phase systems.
 - **School III · Electromagnetism** — all nine lessons: the Lorentz force, Ampère's law, magnetic circuits, Faraday's law, Lenz's law and load, self and mutual inductance, Maxwell's equations, electromagnetic waves and surges, magnetic materials and core loss.
+- **School IV · Machines** — all eight lessons: the transformer and its equivalent circuit and tests, the rotating field and induction motor, torque–speed, DC machines, synchronous machines, losses and thermal limits, control and protection.
+- **School V · Electronics** — all nine lessons: semiconductor physics, the pn junction, bipolar transistors, MOSFETs and IGBTs, op-amps, signal conditioning, digital logic, sensors and instrumentation, microcontrollers.
+- **School VI · Power electronics** — all twelve lessons: switching as a principle, rectifiers, buck, boost and isolated converters, inverters, PWM, three-phase and multilevel converters, harmonics, losses and thermal design, control loops, grid-connected converters.
+- **School VII · Power systems** — all fourteen lessons: generation and grid structure, lines, per unit, substations, network modelling, load flow, short circuits, protection, earthing, stability and reliability, power quality, distributed generation, macro- to nanogrids, and SCADA, PMUs and observability.
 
 The other lessons are mapped, with their prerequisites, and appear as planned nodes on the knowledge tree.
 
@@ -95,6 +99,7 @@ Simulations are computed from first principles, not animated illustrations. Wher
 | **Torque–speed bench** | A 4-pole induction motor from its per-phase equivalent circuit (Thevenin-reduced stator): torque, current and efficiency at every speed against a fan or constant-torque load, with rotor resistance, voltage and V/f frequency control — stalls when the load passes breakdown |
 | **Diode bench** | A silicon junction from the Shockley equation with the SPICE temperature law for Iₛ, against a resistor load line: operating point, 59 mV per decade on a log axis, the −1.7 mV/K drift, and the ideality factor |
 | **Converter bench** | Ideal buck and boost converters in steady state, CCM or DCM from the conduction parameter K = 2L/RT: exact inductor-current triangle and output ripple integrated from the capacitor current |
+| **Swing lab** | A generator on an infinite bus through a fault and its clearing: the swing equation integrated with RK4 against the equal-area criterion — critical clearing angle and time, first-swing peak, and pole slip when protection is too slow |
 | **Inside a copper wire** | Electrons scattering at the Fermi speed with a field-driven drift; mean free time, mobility and resistivity from the Drude model as temperature changes |
 
 ## Trials

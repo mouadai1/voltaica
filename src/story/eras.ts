@@ -84,6 +84,18 @@ export const ERAS: Partial<Record<SchoolId, Era>> = {
     ],
     next: 'The Hall will now teach the art of conversion: rectifiers, converters, inverters, and how to join a grid without breaking it.',
   },
+  'power-systems': {
+    numeral: 'VII', title: 'The Age of the Grid', skip: 90,
+    world: [
+      'One generator lit one street. Then the streets were joined, and the towns, and the countries, until machines a thousand kilometres apart spun in lockstep, fifty times a second, as one.',
+      'It worked so well that people forgot it was there — until the night it stopped, and a whole continent learned in an afternoon how much it had been holding up.',
+    ],
+    village: w => [
+      did(w, 'era:VI') ? 'Three seasons have passed since the Hall first spoke of switches. In Kaelmar the nights are as dark as ever — but you can now say, to the watt, what it would take to light them.' : 'Seasons pass in Kaelmar.',
+      'Brann asks why one fire cannot warm every house in the valley. You start to answer, and find yourself drawing lines between the huts in the dirt: who feeds whom, how far, and what happens when one line breaks.',
+    ],
+    next: 'The Hall will now teach the grid itself: lines and per-unit, load flow, faults and protection, earthing, stability, and how operators see it all.',
+  },
 }
 
 export function advanceEra(w0: World, era: Era): World {

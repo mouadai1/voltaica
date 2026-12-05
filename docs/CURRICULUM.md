@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **84 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **88 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -170,7 +170,7 @@ Processing kilowatts with devices that are only ever fully on or fully off. Rect
 
 ### School VII — Electrical Power Systems
 
-*The grid* · 14 lessons, 10 written · ~17 h
+*The grid* · 14 lessons, 14 written · ~17 h
 
 Generation to consumer. Per-unit modelling, transmission lines, substations and switchgear, load flow, short-circuit calculation, protection coordination, earthing, stability, power quality and grid integration.
 
@@ -186,10 +186,10 @@ Generation to consumer. Per-unit modelling, transmission lines, substations and 
 | 8 | ✅ | **Protection principles and coordination** — Overcurrent, differential, distance and earth-fault protection, and grading a selective scheme. | ps-07 | 90 |
 | 9 | ✅ | **Earthing and grounding systems** — TT, TN and IT systems, touch and step voltage, earth electrode design and equipotential bonding. | ps-07 | 70 |
 | 10 | ✅ | **Stability and reliability** — The swing equation, the equal-area criterion, voltage collapse, inertia and N−1 security. | ps-06, mach-06 | 85 |
-| 11 | · | **Power quality** — Sags, swells, flicker, unbalance and harmonics: measurement, limits and mitigation. | pe-09, ps-02 | 65 |
-| 12 | · | **Grid integration of distributed generation** — Hosting capacity, reverse flow, anti-islanding, protection blinding and the connection study itself. | ps-11, pe-12 | 75 |
-| 13 | · | **Grid architectures: macro, micro, nano and hybrid** — The spectrum from a continental synchronous area down to a single building, what changes at each scale, and what hybrid AC/DC architectures buy you. | ps-12 | 75 |
-| 14 | · | **Monitoring, SCADA, PMUs and observability** — What a grid operator actually measures: RTUs and SCADA, synchrophasors and WAMS, smart meters, time synchronisation, latency, and whether the network state is observable at all. | ps-06, elec-08 | 80 |
+| 11 | ✅ | **Power quality** — Sags, swells, flicker, unbalance and harmonics: measurement, limits and mitigation. | pe-09, ps-02 | 65 |
+| 12 | ✅ | **Grid integration of distributed generation** — Hosting capacity, reverse flow, anti-islanding, protection blinding and the connection study itself. | ps-11, pe-12 | 75 |
+| 13 | ✅ | **Grid architectures: macro, micro, nano and hybrid** — The spectrum from a continental synchronous area down to a single building, what changes at each scale, and what hybrid AC/DC architectures buy you. | ps-12 | 75 |
+| 14 | ✅ | **Monitoring, SCADA, PMUs and observability** — What a grid operator actually measures: RTUs and SCADA, synchrophasors and WAMS, smart meters, time synchronisation, latency, and whether the network state is observable at all. | ps-06, elec-08 | 80 |
 
 **Mission — Protection scheme for a distribution feeder** (1500 XP). Model a feeder, run load flow and fault calculations, then grade a selective overcurrent and earth-fault protection scheme.
 

@@ -1974,5 +1974,97 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "Which of these improves transient stability?",
    "What is the typical frequency range of inter-area oscillations in large interconnections?"
   ]
+ },
+ "ps-11": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A bus has a fault level of 400 MVA. At what harmonic order does a 16 Mvar capacitor bank resonate with it?",
+   "A 20 MVA single-phase traction load is connected to a 132 kV bus of fault level 1500 MVA. Estimate the voltage unbalance factor, in per cent.",
+   "What usually causes voltage dips?",
+   "What does $P_{st} = 1$ mean?",
+   "Why can a small voltage unbalance cause much larger current unbalance in induction motors?"
+  ]
+ },
+ "ps-12": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A 1 MW PV plant exports at unity power factor through an 11 kV feeder with $R = 2\\ \\Omega$. Estimate the voltage rise, in per cent.",
+   "Why is real power, not only reactive power, important for voltage rise in distribution networks?",
+   "What is \"protection blinding\"?",
+   "What was the German \"50.2 Hz problem\"?",
+   "Which situation makes passive anti-islanding protection most likely to fail?"
+  ]
+ },
+ "ps-13": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What distinguishes a microgrid from a distribution feeder with distributed generation?",
+   "Two grid-forming sources of 60 kW and 40 kW, each with the same per-unit frequency droop, supply a 75 kW island load. How much does the 60 kW source supply, in kW?",
+   "In a DC microgrid, which quantity plays the role that frequency plays in an AC system?",
+   "Why might overcurrent protection that works in grid-connected mode fail when a microgrid islands?",
+   "What is the main efficiency argument for putting PV, a battery and DC loads on a common DC bus?"
+  ]
+ },
+ "ps-14": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A PMU's time stamp is off by 10 µs. What phase error, in degrees, does this cause at 50 Hz?",
+   "A 30-bus network has 120 measurements. What is the measurement redundancy?",
+   "What can a PMU measure that conventional SCADA cannot?",
+   "Why is measurement redundancy needed in state estimation?",
+   "Who built the first phasor measurement unit, in 1988?"
+  ]
  }
 }

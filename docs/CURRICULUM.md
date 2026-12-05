@@ -2,7 +2,7 @@
 
 > Generated from `src/curriculum/` by `npm run content`. Do not edit by hand.
 
-**120 lessons** across **11 schools** — **116 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
+**120 lessons** across **11 schools** — **120 written in full**, **9 engineering missions**, **10 mathematics topics**, **22 historical milestones**.
 
 ## Progression ranks
 
@@ -239,7 +239,7 @@ Automatic control and state-space modelling, numerical methods and optimisation,
 
 ### School X — Power Quality and Diagnosis
 
-*From observation to action* · 10 lessons, 6 written · ~15 h
+*From observation to action* · 10 lessons, 10 written · ~15 h
 
 The complete diagnostic chain for a converter-dominated grid, in six blocks: observe and estimate, detect, classify, locate, decide, act. Events and variations, the magnitude–duration map, the measurement standards, and — the part that matters most — where the chain breaks at the interfaces between blocks.
 
@@ -251,10 +251,10 @@ The complete diagnostic chain for a converter-dominated grid, in six blocks: obs
 | 4 | ✅ | **B2 · Detectors** — Deciding that something is wrong: threshold triggers, residual-based statistical tests, learned detectors, and the evaluation measures that expose a detector that only looks good. | pq-03 | 85 |
 | 5 | ✅ | **B3 · Classifiers** — Deciding what it is: feature engineering, shallow learners, deep sequence models, the data problem, overfitting, and physics-informed and explainable classifiers. | pq-04, adv-08 | 100 |
 | 6 | ✅ | **B4 · Locators** — Deciding where it is: impedance-based location, travelling-wave methods, synchronised measurement and state estimation, and data-driven locators. | pq-05, ps-07 | 90 |
-| 7 | · | **B5 · Decision and supervision** — Deciding what to do: compliance assessment, rule-based expert systems, optimisation and model predictive control, multi-agent schemes, reinforcement learning, and acting under uncertainty. | pq-06 | 90 |
-| 8 | · | **B6 · Actuators and control** — Doing it: passive filters, active power filters, custom power devices, inverters used as power-quality actuators, fault-tolerant control and protection. | pq-07, pe-12 | 95 |
-| 9 | · | **Where the chain breaks** — The interfaces, not the blocks, are where performance is lost: mismatched assumptions, latency budgets, information discarded between stages, and metrics that do not compose. | pq-08 | 85 |
-| 10 | · | **Compound events in converter-dominated grids** — When several disturbances overlap and the sources are themselves power-electronic: why single-label diagnosis fails and what replaces it. | pq-09, ren-09 | 90 |
+| 7 | ✅ | **B5 · Decision and supervision** — Deciding what to do: compliance assessment, rule-based expert systems, optimisation and model predictive control, multi-agent schemes, reinforcement learning, and acting under uncertainty. | pq-06 | 90 |
+| 8 | ✅ | **B6 · Actuators and control** — Doing it: passive filters, active power filters, custom power devices, inverters used as power-quality actuators, fault-tolerant control and protection. | pq-07, pe-12 | 95 |
+| 9 | ✅ | **Where the chain breaks** — The interfaces, not the blocks, are where performance is lost: mismatched assumptions, latency budgets, information discarded between stages, and metrics that do not compose. | pq-08 | 85 |
+| 10 | ✅ | **Compound events in converter-dominated grids** — When several disturbances overlap and the sources are themselves power-electronic: why single-label diagnosis fails and what replaces it. | pq-09, ren-09 | 90 |
 
 ## Mathematics track
 

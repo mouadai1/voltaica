@@ -120,6 +120,18 @@ export const ERAS: Partial<Record<SchoolId, Era>> = {
     ],
     next: 'The Hall will now teach the craft of models: feedback and state, numbers and optimisation, simulation, fault diagnosis, learning machines, and twins that keep faith with the things they copy.',
   },
+  'power-quality': {
+    numeral: 'X', title: 'The Age of Diagnosis', skip: 90,
+    world: [
+      'The grid had become a crowd of converters, each listening to the voltage and answering it. Disturbances no longer had one cause and one shape; they arrived as chords, and every instrument in the room played back.',
+      'The last craft was to hear them truly: to observe, to notice, to name, to find, to decide, and to act — and to know that most mistakes happen not in any one of these, but in passing from one to the next.',
+    ],
+    village: w => [
+      did(w, 'era:IX') ? 'Kaelmar is a different valley now. Lights burn in the Hall\'s windows at night, and people come to you with questions you would once have brought to the Instructor.' : 'Seasons pass in Kaelmar.',
+      'Maro tells you the river sounded wrong last night, and asks if it means anything. You do not answer at once. You ask her where she was standing, and when, and what else she heard.',
+    ],
+    next: 'The Hall will now teach the whole chain of diagnosis: what to measure and how, how to detect, classify and locate, how to decide and act — and where the chain breaks.',
+  },
 }
 
 export function advanceEra(w0: World, era: Era): World {

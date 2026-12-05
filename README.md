@@ -4,7 +4,7 @@
 
 **An interactive electrical engineering academy — from rubbed amber to fault diagnosis in inverter-dominated grids.**
 
-120 mapped lessons · 110 fully written · 11 schools · 16 instruments · 5 playable trials · works offline · progression that is earned, not clicked
+120 mapped lessons · 120 fully written · 11 schools · 17 instruments · 5 playable trials · works offline · progression that is earned, not clicked
 
 </div>
 
@@ -44,8 +44,9 @@ Inside the Hall, the course is a story. An unnamed instructor finds you in a con
 - **School VII · Power systems** — all fourteen lessons: generation and grid structure, lines, per unit, substations, network modelling, load flow, short circuits, protection, earthing, stability and reliability, power quality, distributed generation, macro- to nanogrids, and SCADA, PMUs and observability.
 - **School VIII · Renewables** — all ten lessons: PV cell physics, I–V and P–V characteristics, array design and sizing, MPPT, wind energy conversion, batteries, hydrogen, hybrid systems, microgrid control, and energy management.
 - **School IX · Advanced engineering** — all twelve lessons: automatic control, state space and the Kalman filter, numerical methods, optimisation, the MATLAB/Simulink workflow, simulation of electrical systems, fault detection and diagnosis, machine learning, smart grids, predictive maintenance, digital twins, and network-aware model predictive energy management.
+- **School X · Power quality and diagnosis** — all ten lessons: events and variations, measurement and standards, then the six-block diagnostic chain — estimators, detectors, classifiers, locators, decision and supervision, actuators — where the chain breaks at its interfaces, and compound events in converter-dominated grids.
 
-The other lessons are mapped, with their prerequisites, and appear as planned nodes on the knowledge tree.
+Every lesson in all eleven schools is now written; each sits on the knowledge tree with its prerequisites.
 
 ## The teaching method
 
@@ -105,6 +106,7 @@ Simulations are computed from first principles, not animated illustrations. Wher
 | **PV module bench** | A 72-cell module from the single-diode model with three bypassed substrings: irradiance, temperature and partial shading reshape the I–V and P–V curves, and a perturb-and-observe tracker shows when it climbs the wrong peak |
 | **Control loop bench** | A PID loop on a plant with two lags and a dead time: step response and open-loop Bode plot side by side, with overshoot, settling, gain and phase margins — add delay until the loop goes unstable |
 | **Residual lab** | Observer-based fault detection: a sensor bias or actuator loss at 12 s, a fixed threshold or a CUSUM test, false alarms against detection delay — and the observer quietly absorbing the fault it should reveal |
+| **Dip measurement bench** | A voltage dip with chosen depth, duration, point-on-wave, phase jump and harmonic content, measured with the IEC 61000-4-30 half-cycle RMS method and placed on the magnitude–duration map against ITIC and SEMI F47 — see how short dips are reported shallower and longer |
 | **Inside a copper wire** | Electrons scattering at the Fermi speed with a field-driven drift; mean free time, mobility and resistivity from the Drude model as temperature changes |
 
 ## Trials

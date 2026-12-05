@@ -2159,6 +2159,98 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "A double-ended TW locator's clocks disagree by 3 µs. What location error does that cause, in metres (v = 3 × 10⁵ km/s)?"
   ]
  },
+ "pq-07": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "An unnecessary trip costs 4 k€ and a missed fault 60 k€. Above what fault probability, in per cent, should the system trip (two actions, zero cost for correct choices)?",
+   "Why must classifier probabilities be calibrated for decision-making?",
+   "What is the main advantage of rule-based supervision?",
+   "In the worked example, what is the expected cost, in k€, of tripping when p = 0.2?",
+   "What is a key requirement before deploying reinforcement learning to make grid decisions?"
+  ]
+ },
+ "pq-08": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "A single-tuned filter has C = 50 µF and is to be tuned to 240 Hz. What inductance, in mH, is needed?",
+   "A 100 kVA inverter delivers 80 kW. How much reactive power, in kvar, can it still provide?",
+   "A DVR protects a 300 kW load against dips to 70 % for 0.2 s (in-phase injection). How much energy, in kJ, must it deliver?",
+   "Why are single-tuned 5th-harmonic filters usually tuned slightly below the 5th (e.g. 4.7)?",
+   "Who formulated the instantaneous reactive power (p–q) theory used to control active filters?"
+  ]
+ },
+ "pq-09": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "Three blocks succeed with conditional probabilities 0.97, 0.93 and 0.95. What is the chain's success probability, in per cent?",
+   "A chain's latencies are 20, 10, 25, 15 and 60 ms. How much margin remains, in ms, against a 150 ms requirement?",
+   "A classifier was trained on windows aligned exactly to event onset. In deployment, the detector's delay varies from 2 to 18 ms. What is the risk and a remedy?",
+   "A detector raises 12 false events per day; the classifier labels 25 % of them as actionable faults. How many false actions per day result?",
+   "Which interface choice preserves the most information for the decision block?"
+  ]
+ },
+ "pq-10": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "With 6 independent base disturbance labels, how many non-empty label combinations are possible?",
+   "For 10 events and 4 labels, a classifier makes 6 wrong label decisions. What is its Hamming loss?",
+   "An islanded microgrid is supplied only by inverters limited to 1.2 pu current. A fault of impedance 0.4 pu occurs. Approximately what residual voltage, in per unit, appears?",
+   "Why can a single-label classifier fail systematically on compound events?",
+   "What context information most helps separate a primary fault from converter reactions in a disturbance record?"
+  ]
+ },
  "ps-01": {
   "stages": [
    "history",

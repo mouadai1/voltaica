@@ -14,6 +14,8 @@ export type ItemId =
   | 'cord' | 'knife' | 'spear' | 'line' | 'basket' | 'rawpot' | 'pot'
   | 'versorium' | 'globe' | 'compass' | 'leyden'
   | 'calamine' | 'zinc' | 'pile'
+  | 'galena' | 'pyrite' | 'iron' | 'wire' | 'ironwire' | 'galvanometer' | 'lamp' | 'detector' | 'rectifier'
+  | 'vitriol' | 'lead' | 'leadcell' | 'dynamo'
 
 export interface ItemDef { id: ItemId; name: string; kind: 'food' | 'material' | 'curio' | 'tool' | 'apparatus'; food?: number; note: string }
 

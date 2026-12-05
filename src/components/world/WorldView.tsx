@@ -9,6 +9,7 @@ import {
   type JarPlan, type Recipe,
 } from '../../world/crafting'
 import { PILE, buildPile, pileNeeds, pilePhysics, type PilePlan } from '../../world/crafting'
+import { BENCHES, benchReady, buildBench, initPlan, type BenchDef, type Plan } from '../../world/benches'
 import { PEOPLE, QUESTS, accept, complete, questsOf, questState, type PersonId } from '../../world/quests'
 import { VILLAGERS } from '../../world/data'
 import { useProgress } from '../../engine/store'
@@ -340,6 +341,11 @@ export function WorldView({ world, name, chapter, known, onChange, onCross, nav 
                   if (good) reward('pile-plan', 60, 'Predicted the pile’s current before building it')
                   if (outcome === 'sound') reward('pile-built', 70, 'Split water with a Voltaic pile')
                   onChange(w)
+                }}
+                onBench={(b, w, predicted, built) => {
+                  if (predicted) reward(`${b.id}-plan`, 60, `Predicted it before building: ${b.title.toLowerCase()}`)
+                  if (built) reward(`${b.id}-built`, 80, `Built: ${b.title.toLowerCase()}`)
+                  onChange(w)
                 }} />}
               {menu === 'journal' && <Journal world={world} />}
             </div>
@@ -544,23 +550,97 @@ function JarSketch({ plan, hot }: { plan: JarPlan; hot: boolean }) {
 
 /* ── benches ─────────────────────────────────────────────────────── */
 
-function Benches({ world, known, onJar, onPile }: {
+function Benches({ world, known, onJar, onPile, onBench }: {
   world: World; known: string[]
   onJar: (w: World, good: boolean, outcome: string) => void
   onPile: (w: World, good: boolean, outcome: string) => void
+  onBench: (b: BenchDef, w: World, predictedWell: boolean, good: boolean) => void
 }) {
-  const [which, setWhich] = useState<'jar' | 'pile'>(known.includes('org-05') ? 'pile' : 'jar')
+  const open = BENCHES.filter(b => known.includes(b.know))
+  const latest = open.length ? open[open.length - 1].id : known.includes('org-05') ? 'pile' : 'jar'
+  const [which, setWhich] = useState<string>(latest)
+  const sealedNext = BENCHES.find(b => !known.includes(b.know))
+  const bench = BENCHES.find(b => b.id === which)
   return (
     <div>
-      <div className="row gap-2" style={{ marginBottom: '.8rem' }}>
+      <div className="row gap-2 wrap" style={{ marginBottom: '.8rem' }}>
         <button className={`btn btn-sm ${which === 'jar' ? 'btn-primary' : ''}`} onClick={() => setWhich('jar')}>Leyden jar</button>
         <button className={`btn btn-sm ${which === 'pile' ? 'btn-primary' : ''}`} onClick={() => setWhich('pile')} disabled={!known.includes('org-05')}>Voltaic pile{!known.includes('org-05') && ' · sealed'}</button>
+        {open.map(b => <button key={b.id} className={`btn btn-sm ${which === b.id ? 'btn-primary' : ''}`} onClick={() => setWhich(b.id)}>{b.title}</button>)}
+        {sealedNext && <button className="btn btn-sm" disabled title={`Opens with “${CHAPTER_BY_ID[sealedNext.know]?.title ?? sealedNext.know}”`}>{sealedNext.title} · sealed</button>}
       </div>
       <div key={which} className="wv-pane">
         {which === 'jar'
           ? <DesignBench world={world} known={known} onBuilt={(w, _o, good, outcome) => onJar(w, good, outcome)} />
-          : <PileBench world={world} known={known} onBuilt={onPile} />}
+          : which === 'pile'
+            ? <PileBench world={world} known={known} onBuilt={onPile} />
+            : bench && <GenericBench bench={bench} world={world} known={known} onBuilt={(w, pw, good) => onBench(bench, w, pw, good)} />}
       </div>
+    </div>
+  )
+}
+
+function GenericBench({ bench, world, known, onBuilt }: { bench: BenchDef; world: World; known: string[]; onBuilt: (w: World, predictedWell: boolean, good: boolean) => void }) {
+  const [plan, setPlan] = useState<Plan>(() => initPlan(bench))
+  const [guess, setGuess] = useState('')
+  const [last, setLast] = useState<Out[] | null>(null)
+  const ph = useMemo(() => bench.physics(plan), [bench, plan])
+  const theory = known.includes(bench.theory)
+  const needs = bench.needs(plan)
+  const ready = benchReady(world, bench, plan, known)
+  const g = parseFloat(guess)
+  const planned = Number.isFinite(g)
+  const build = () => {
+    const res = buildBench(world, bench, plan, planned ? g : null, known)
+    setLast(res.out)
+    onBuilt(res.w, res.predictedWell, res.good)
+  }
+  return (
+    <div className="wv-bench">
+      <div className="wv-bench-head">
+        <div className="grow">
+          <h3 style={{ margin: 0 }}>{bench.title}</h3>
+          <p className="tiny dim" style={{ margin: '.3rem 0' }}>{bench.note}</p>
+          {theory
+            ? <div className="wv-formula"><Markup text={bench.formula} /></div>
+            : <p className="tiny" style={{ color: '#fcd34d' }}>You have not yet learned the theory (“{CHAPTER_BY_ID[bench.theory]?.title ?? bench.theory}”). You can still build — blind.</p>}
+        </div>
+      </div>
+      <div className="wv-sliders">
+        {bench.params.map(pr => pr.options
+          ? <label key={pr.key}>{pr.label}
+              <span className="row gap-1">{pr.options.map((o, i) => <button key={o} className={`btn btn-sm ${plan[pr.key] === i ? 'btn-primary' : ''}`} onClick={() => setPlan({ ...plan, [pr.key]: i })}>{o}</button>)}</span>
+            </label>
+          : <label key={pr.key}>{pr.label} <span className="mono">{plan[pr.key]}{pr.unit ? ` ${pr.unit}` : ''}</span>
+              <input type="range" min={pr.min} max={pr.max} step={pr.step} value={plan[pr.key]} onChange={e => setPlan({ ...plan, [pr.key]: +e.target.value })} />
+            </label>)}
+      </div>
+      <div className="wv-calc">
+        <div>
+          <span className="eyebrow">Your plan</span>
+          <p className="tiny dim" style={{ margin: '.2rem 0 .5rem' }}>Predict it before you build. Within {Math.round(bench.predict.tol * 100)} % strengthens Mind.</p>
+          <label className="wv-in">{bench.predict.label} <input inputMode="decimal" value={guess} onChange={e => setGuess(e.target.value)} placeholder="?" /> {bench.predict.unit}</label>
+        </div>
+        <div>
+          <span className="eyebrow">{theory ? 'The bench’s numbers' : 'What you can see'}</span>
+          <table className="tbl wv-calc-tbl"><tbody>
+            {bench.rows(plan, ph).map(r => (
+              <tr key={r.label}><td>{r.label}</td><td className="mono">{theory && planned ? r.value : '?'}</td><td>{theory && planned && r.warn && <span className="wv-chip no">{r.warn}</span>}</td></tr>
+            ))}
+          </tbody></table>
+          {theory && !planned && <p className="tiny dim">Write your prediction first; then the bench shows its working.</p>}
+        </div>
+      </div>
+      <div className="row gap-2 wrap" style={{ alignItems: 'center' }}>
+        <span className="wv-needs">
+          {(Object.entries(needs) as [ItemId, number][]).map(([k, n]) => <span key={k} className={`wv-chip ${(world.inv[k] ?? 0) >= n ? 'ok' : 'no'}`} title={SOURCE[k] ? `Found: ${SOURCE[k]}` : ''}>{ITEMS[k].name} {Math.min(world.inv[k] ?? 0, n)}/{n}</span>)}
+          {(bench.tools ?? []).map(t => <span key={t} className={`wv-chip tool ${(world.inv[t] ?? 0) ? 'ok' : 'no'}`}>{ITEMS[t].name.toLowerCase()}</span>)}
+          {(bench.requires ?? []).map(r => <span key={r.flag} className={`wv-chip tool ${world.flags.includes(r.flag) ? 'ok' : 'no'}`}>{r.label}</span>)}
+        </span>
+        <span className="grow" />
+        <button className="btn btn-primary" disabled={!ready.ok} title={ready.ok ? '' : ready.missing.join(', ')} onClick={build}>{planned ? 'Build and test' : 'Build without a plan'}</button>
+      </div>
+      {last && <div className="wv-turn is-new" style={{ marginTop: '.6rem' }}>{last.map((x, j) => <div key={j} className={`wv-out wv-${x.kind}`}>{x.text}</div>)}</div>}
     </div>
   )
 }

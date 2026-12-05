@@ -6,6 +6,7 @@ import { RECIPES, craft, canCraft, EXPERIMENTS, tryExperiment, buildJars, jarPhy
 import type { World } from '../src/world/types'
 import { buildPile, pilePhysics } from '../src/world/crafting'
 import { QUESTS, accept, complete, questState } from '../src/world/quests'
+import { BENCHES, BENCH_BY_ID, buildBench, initPlan } from '../src/world/benches'
 
 let fails = 0
 const bad = (m: string) => { fails++; if (fails < 20) console.error('✗ ' + m) }
@@ -17,7 +18,7 @@ function check(w: World, ctx: string) {
   JSON.parse(JSON.stringify(w))
 }
 
-const known = ['prologue', 'org-01', 'org-02', 'org-03', 'org-04', 'org-05', 'em-01', 'phys-08']
+const known = ['prologue', 'org-01', 'org-02', 'org-03', 'org-04', 'org-05', 'em-01', 'phys-08', 'phys-03', 'phys-04', 'circ-01', 'em-02', 'em-04', 'elec-02', 'pe-02', 'ps-01', 'ps-02', 'ren-05', 'ren-06', 'adv-01', 'pq-04']
 let rnd = 12345
 const r = () => ((rnd = (rnd * 1103515245 + 12345) % 2147483648) / 2147483648)
 
@@ -37,6 +38,10 @@ for (let run = 0; run < 300; run++) {
       next = st === 'offered' ? accept(w, q.id) : st === 'ready' ? complete(w, q.id).w : w
     } else if (roll < 0.2) {
       next = tryExperiment(w, EXPERIMENTS[Math.floor(r() * EXPERIMENTS.length)].id, known).w
+    } else if (roll < 0.22) {
+      const b = BENCHES[Math.floor(r() * BENCHES.length)]
+      const plan = Object.fromEntries(b.params.map(pr => [pr.key, pr.options ? Math.floor(r() * pr.options.length) : pr.min + Math.round((r() * (pr.max - pr.min)) / pr.step) * pr.step]))
+      next = buildBench(w, b, plan, r() < 0.5 ? r() * 100 : null, known).w
     } else if (roll < 0.3 && w.found.length > 1) {
       next = act(w, 'travel', w.found[Math.floor(r() * w.found.length)]).w
     } else {
@@ -79,5 +84,34 @@ const qw = accept(newWorld(5), 'lira-kiln')
 if (complete(qw, 'lira-kiln').w !== qw) bad('kiln quest without a kiln')
 qw.flags.push('built:kiln')
 if (!complete(qw, 'lira-kiln').w.flags.includes('done:lira-kiln')) bad('kiln quest should complete')
-console.log(fails ? `${fails} problem(s)` : `✓ world: 300 random lives × 400 actions, jar physics, sealing — all sane (limit ${JAR.breakdown / 1e6} MV/m)`)
+// Bench physics against hand-worked numbers, and every bench in every corner.
+{
+  const near = (a: number, b: number, tol = 0.01) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b))
+  const g = BENCH_BY_ID.glow.physics({ mat: 1, len: 80, dia: 0.3 })
+  // iron near red heat: 7e-7 × 0.8 / (π·0.3²/4 mm²) = 7.92 Ω; I = 32/15.92
+  if (!near(g.Rw, 7.92, 0.01) || !near(g.I, 32 / 15.92, 0.01)) bad(`glow ${g.Rw} ${g.I}`)
+  const l = BENCH_BY_ID.line.physics({ V: 120, dia: 1, n: 6 })
+  if (!near(l.Rl, 8.66, 0.01) || !near(l.ratio, 80 / 88.66, 0.01)) bad(`line ${l.Rl} ${l.ratio}`)
+  const d = BENCH_BY_ID.dynamo.physics({ N: 300, s: 25, g: 40 })
+  if (!near(d.E, (300 * 0.1 * 0.0625 * (2 * Math.PI * 480 / 60)) / Math.SQRT2, 1e-6)) bad(`dynamo ${d.E}`)
+  const gv = BENCH_BY_ID.governor.physics({ K: 4, D: 0 })
+  if (!near(gv.drop, 4, 1e-9) || gv.amp > 0.5 || Math.abs(gv.simDrop - 4) > 0.2) bad(`governor ${JSON.stringify(gv)}`)
+  if (BENCH_BY_ID.governor.physics({ K: 15, D: 0 }).amp <= 0.5) bad('K=15 without damping should hunt')
+  for (const b of BENCHES) {
+    for (let i = 0; i < 200; i++) {
+      const plan = Object.fromEntries(b.params.map(pr => [pr.key, pr.options ? i % pr.options.length : pr.min + ((i * 37) % 101) / 100 * (pr.max - pr.min)]))
+      const ph = b.physics(plan)
+      for (const [k, v] of Object.entries(ph)) if (!Number.isFinite(v)) bad(`${b.id} ${k} not finite for ${JSON.stringify(plan)}`)
+      b.judge(plan, ph); b.rows(plan, ph); b.numbers(plan, ph)
+    }
+    const rich = newWorld(3); rich.region = 'village'
+    rich.inv = { pile: 1, dynamo: 1, wire: 99, ironwire: 99, iron: 99, wood: 99, cord: 99, copper: 99, lamp: 99, resin: 99, reeds: 99, hide: 99, lead: 99 }
+    rich.flags.push('dynamo:running')
+    const res = buildBench(rich, b, initPlan(b), null, known)
+    if (res.outcome === 'none') bad(`${b.id}: rich world could not build`)
+    check(res.w, `bench ${b.id}`)
+  }
+}
+
+console.log(fails ? `${fails} problem(s)` : `✓ world: 300 random lives × 400 actions, jar physics, five benches, sealing — all sane (limit ${JAR.breakdown / 1e6} MV/m)`)
 process.exit(fails ? 1 : 0)

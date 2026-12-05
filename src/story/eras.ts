@@ -108,6 +108,18 @@ export const ERAS: Partial<Record<SchoolId, Era>> = {
     ],
     next: 'The Hall will now teach the harvest: solar cells and arrays, tracking the maximum, wind, batteries and hydrogen, and how a small grid decides what to do with what it catches.',
   },
+  'advanced': {
+    numeral: 'IX', title: 'The Age of Models', skip: 90,
+    world: [
+      'The machines were built and the grid was joined. What remained was to understand them well enough to steer them, to see inside them, and to know when they were about to fail.',
+      'Engineers began to build a second world beside the first — equations and code that mirrored every machine — and learned, painfully, that the copy is only as honest as the data that keep it true.',
+    ],
+    village: w => [
+      did(w, 'era:VIII') ? 'In Kaelmar the harvests are counted now, season against season, on bark tablets in Wen\'s hut. Patterns appear that no one saw before.' : 'Seasons pass in Kaelmar.',
+      'Ossa asks how you knew the kiln would crack before it did. You tell her about the small sound it made, three firings earlier — and realise you have been listening for faults all along.',
+    ],
+    next: 'The Hall will now teach the craft of models: feedback and state, numbers and optimisation, simulation, fault diagnosis, learning machines, and twins that keep faith with the things they copy.',
+  },
 }
 
 export function advanceEra(w0: World, era: Era): World {

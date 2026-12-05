@@ -233,6 +233,52 @@ export const MANIFEST: Record<string, ManifestEntry> = {
    "How should inspection intervals relate to the P–F interval?"
   ]
  },
+ "adv-11": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "What distinguishes a digital twin from an ordinary simulation model?",
+   "A model predicts 80 °C with standard deviation 3 °C; a sensor reads 84 °C with standard deviation 1 °C. What is the fused estimate, in °C?",
+   "Why might a thermal time constant be unidentifiable from a month of data?",
+   "A first-order thermal system with τ = 40 min and final rise 60 K starts from zero rise. What is the rise after 40 minutes, in kelvin?",
+   "What risk arises if a twin assimilates measurements from a sensor that has developed a bias?"
+  ]
+ },
+ "adv-12": {
+  "stages": [
+   "history",
+   "need",
+   "discovery",
+   "intuition",
+   "physics",
+   "principles",
+   "mathematics",
+   "applications",
+   "engineering",
+   "limitations"
+  ],
+  "quizCount": 5,
+  "problemCount": 3,
+  "prompts": [
+   "An 11 kV feeder has R = 2 Ω to the PV connection point and the voltage-rise limit is 2.5 %. What is the maximum export, in MW, at unity power factor?",
+   "Why do network-aware EMS often use linearised power flow rather than the full AC equations?",
+   "What does reserve deliverability require of a battery offering upward reserve?",
+   "A 1 MW battery can earn 10 €/MW per hour by offering frequency reserve all day, or perform one arbitrage cycle of 1 MWh with a 120 €/MWh price spread at 90 % round-trip efficiency (ignore degradation). How much more, in €/day, does the reserve option earn?",
+   "Who presented dynamic matrix control (DMC), an early industrial MPC, around 1979–80?"
+  ]
+ },
  "circ-01": {
   "stages": [
    "history",

@@ -61,12 +61,12 @@ export function PauseMenu({ open, onClose, items, name, rank }: {
 }
 
 /** A feature that the story has just opened. */
-export function UnlockBanner({ u, onClose }: { u: Unlock | null; onClose: () => void }) {
+export function UnlockBanner({ u, onClose }: { u: (Unlock & { kicker?: string }) | null; onClose: () => void }) {
   useEffect(() => { if (u) sfx.unlock() }, [u])
   if (!u) return null
   return (
     <div className="unl" role="status" onClick={onClose}>
-      <span className="unl-kicker">New in your menu</span>
+      <span className="unl-kicker">{u.kicker ?? 'New in your menu'}</span>
       <strong>{u.title}</strong>
       <p className="small">{u.line}</p>
       <span className="tiny dim">Esc opens the menu · click to dismiss</span>

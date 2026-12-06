@@ -37,6 +37,8 @@ The front door is a game in two worlds. You are a villager in **Kaelmar**, a sto
 - **Five more benches** for the later schools: a glowing wire (circ-01), a water-wheel dynamo (em-04), a line to the houses (ps-02), a windmill on the pass (ren-05) and a speed governor (adv-01). Each asks you to predict the key number before you build.
 - **Memory scenes**: at the discovery stage of fifteen chapters the Instructor offers to take you into the room — Gilbert, Guericke, Musschenbroek, Volta, Ørsted, Faraday, Coulomb, Ohm, Stanley, Bardeen and Brattain, Edison, the Bell Labs solar-cell team, Black, Fourier. Only documented events; no invented quotes.
 - **Bridges**: the Instructor opens and closes every school, and remembers what you built in the valley.
+- **The second story**: a cold open shows the last night of the lightning-callers; between every school the stone sends a dream of Senna, their last Keeper, walking towards that night (eleven dreams in all).
+- **Mysteries of Kaelmar**: six open questions — the stone, the callers, the Long Dark, the figure in the coat, the singing poles, the wardens — answered clue by clue by the dreams, the valley and the Hall.
 - **Epilogue**: after the last chapter of School X, one more night by the stone answers the question from the first night — who built it — and asks what should happen to the Hall.
 - **Eras**: when a school ends, an interlude plays, time in the valley skips ahead, and Kaelmar changes with what you built.
 - Injury only, never death. `npm run world` plays 300 random lives of 400 actions and checks the jar physics against hand-worked values.

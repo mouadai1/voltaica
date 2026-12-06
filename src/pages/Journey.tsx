@@ -20,6 +20,10 @@ import { TitleScreen } from '../components/game/TitleScreen'
 import { Intro } from '../components/game/Intro'
 import { PauseMenu, Tracker, UnlockBanner, type MenuItem } from '../components/game/GameUI'
 import { UNLOCKS, objective, type Unlock } from '../story/objective'
+import { COLD_OPEN, DREAM_BEFORE } from '../story/dreams'
+import { ALL_CLUES, MYSTERIES, solved } from '../story/mysteries'
+import { DreamView } from '../components/game/Dream'
+import { Mysteries } from '../components/game/Mysteries'
 import { WARDENS, wardenReady } from '../engine/review'
 import { rankFor } from '../curriculum/ranks'
 import type { SchoolId } from '../curriculum/types'
@@ -27,6 +31,7 @@ import type { SchoolId } from '../curriculum/types'
 type Screen = 'title' | 'intro' | 'path' | 'play'
 const SESSION = 'voltaica.journey.screen'
 
+const DREAM_NUM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
 const fill = (t: string, s: Save) => t.replaceAll('{name}', s.name)
 
 /* ── the speaker sigil: the instructor has no face, only a mark ── */
@@ -306,7 +311,7 @@ export function Journey() {
   }
 
   const newJourney = (i: number) => {
-    const s = fresh('Apprentice', 'prologue')
+    const s = { ...fresh('Apprentice', 'prologue'), flags: ['dream:0'] }
     writeSlot(i, s); setDisk(loadDisk()); setSlot(i); setSave(s); setScreen('intro')
   }
   const loadSlot = (i: number) => {
@@ -327,20 +332,34 @@ export function Journey() {
   }, [screen])
   const wardenAwake = WARDENS.some(w => !!store.wardens?.[w.school] || wardenReady(store, w.school).ready)
   const open = useMemo(() => new Set(save ? UNLOCKS.filter(u => u.when(save, wardenAwake)).map(u => u.id) : []), [save, wardenAwake])
-  const [banner, setBanner] = useState<Unlock | null>(null)
+  const [banner, setBanner] = useState<(Unlock & { kicker?: string }) | null>(null)
+  const [mysteries, setMysteries] = useState(false)
   useEffect(() => {
-    if (!save || screen !== 'play' || banner) return
+    if (!save || screen !== 'play' || banner || paused || mysteries) return
+    if (save.flags.some(f => f.startsWith('pending-era:'))) return
     let seen: string[] = []
     try { seen = JSON.parse(localStorage.getItem('voltaica.unlocks') ?? '[]') } catch { /* */ }
     const fresh = UNLOCKS.find(u => open.has(u.id) && !seen.includes(u.id))
-    if (!fresh) return
-    try { localStorage.setItem('voltaica.unlocks', JSON.stringify([...seen, fresh.id])) } catch { /* */ }
-    const t = window.setTimeout(() => setBanner(fresh), 600)
+    if (fresh) {
+      try { localStorage.setItem('voltaica.unlocks', JSON.stringify([...seen, fresh.id])) } catch { /* */ }
+      const t = window.setTimeout(() => setBanner(fresh), 600)
+      return () => window.clearTimeout(t)
+    }
+    // A new clue: announced once per save, in the mystery's own words.
+    const clue = ALL_CLUES.find(c => c.got(save, store) && !save.flags.includes(`clue:${c.id}`))
+    if (!clue) return
+    const t = window.setTimeout(() => {
+      persist({ ...save, flags: [...save.flags, `clue:${clue.id}`] })
+      const all = clue.mystery.clues.every(c => c.got(save, store))
+      setBanner({ id: clue.id, kicker: all ? 'Mystery solved' : 'A new clue', title: clue.mystery.title, line: all ? clue.mystery.answer : clue.text })
+    }, 900)
     return () => window.clearTimeout(t)
-  }, [open, save, screen, banner])
+  }, [open, save, screen, banner, paused, mysteries, store, persist])
+  const openMysteries = save ? MYSTERIES.filter(m => m.clues.some(c => c.got(save, store)) && !solved(m, save, store)).length : 0
 
   const lock = (id: string, why: string) => (open.has(id) ? undefined : why)
   const menuItems: MenuItem[] = save ? [
+    { id: 'mysteries', label: 'Mysteries', sub: `${openMysteries} open — the questions you carry, and every clue`, go: () => { setPaused(false); setMysteries(true) } },
     { id: 'journal', label: 'Journal', sub: 'Every chapter of the path, and where you are', go: () => { setPaused(false); setScreen('path') } },
     { id: 'codex', label: 'The Codex', sub: lesson ? `Reread “${lesson.title}”` : 'Every lesson you have walked', locked: lock('codex', 'Given to you at the end of the first night'),
       go: () => go(lesson ? `/lesson/${lesson.id}` : '/tree') },
@@ -356,7 +375,11 @@ export function Journey() {
       <div className="gm-bar">
         <button className="gm-menu-btn" onClick={() => setPaused(true)} aria-label="Menu (Esc)" title="Menu (Esc)">☰</button>
         <Tracker o={objective(save, inHall, passed)} onOpen={() => setPaused(true)} />
+        <button className="gm-myst-btn" onClick={() => setMysteries(true)} title="Mysteries">
+          <span aria-hidden="true">◈</span><span className="tiny">{openMysteries}</span>
+        </button>
       </div>
+      {mysteries && <Mysteries save={save} store={store} onClose={() => setMysteries(false)} />}
       <PauseMenu open={paused} onClose={() => setPaused(false)} items={menuItems} name={save.name} rank={rankTitle} />
       <UnlockBanner u={banner} onClose={() => setBanner(null)} />
     </>
@@ -425,10 +448,21 @@ export function Journey() {
     )
   }
 
+  /* ── a save that never saw the vision sees it now ── */
+  if (!save.flags.includes('dream:0')) return (
+    <DreamView kicker="A vision · long ago" title="The last night of the lightning-callers" lines={COLD_OPEN} cta="Wake ▸"
+      onDone={() => persist({ ...save, flags: [...save.flags, 'dream:0'] })} />
+  )
+
   /* ── an era ends ── */
   const pending = save.flags.find(f => f.startsWith('pending-era:'))
   if (pending) {
     const school = pending.slice('pending-era:'.length) as SchoolId
+    const dr = DREAM_BEFORE[school]
+    if (dr && !save.flags.includes(`dream:${dr.n}`)) return (
+      <DreamView kicker={`A dream from the stone · ${DREAM_NUM[dr.n - 1]}`} title={dr.title} lines={dr.lines}
+        onDone={() => persist({ ...save, flags: [...save.flags, `dream:${dr.n}`] })} />
+    )
     const era = ERAS[school]!
     const lines = [...era.world, ...era.village(save.world)]
     return (
@@ -446,6 +480,13 @@ export function Journey() {
         </div>
       </div>
     )
+  }
+
+  /* ── the last dream, before the end ── */
+  if (save.chapter === 'epilogue' && save.mode === 'system' && save.beat === 0 && !save.flags.includes('dream:11')) {
+    const dr = DREAM_BEFORE.epilogue
+    return <DreamView kicker={`A dream from the stone · ${DREAM_NUM[dr.n - 1]}`} title={dr.title} lines={dr.lines} cta="Open your eyes ▸"
+      onDone={() => persist({ ...save, flags: [...save.flags, 'dream:11'] })} />
   }
 
   /* ── the valley ── */

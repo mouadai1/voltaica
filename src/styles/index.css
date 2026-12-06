@@ -1540,3 +1540,29 @@ button.chip, a.chip { cursor: pointer; }
 .unl p { margin: .3rem 0; color: var(--ink-2); }
 .unl-kicker { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
 @keyframes unl-in { from { opacity: 0; transform: translate(-50%, -20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ───────── dreams and mysteries ───────── */
+.dream { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; cursor: pointer; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #0d1b2e 0%, #050a14 55%, #020306 100%); }
+.dream::before { content: ''; position: absolute; inset: 0; background: radial-gradient(800px 500px at 50% 45%, #38bdf814, transparent 70%); animation: dream-breathe 7s ease-in-out infinite; }
+@keyframes dream-breathe { 50% { opacity: .4; transform: scale(1.06); } }
+.dream-grain { position: absolute; inset: -50%; opacity: .06; pointer-events: none;
+  background-image: repeating-radial-gradient(circle at 17% 32%, #fff 0 1px, transparent 1px 3px); animation: grain 1.2s steps(4) infinite; }
+@keyframes grain { 25% { transform: translate(-2%, 1%); } 50% { transform: translate(1%, -2%); } 75% { transform: translate(2%, 2%); } }
+.dream-title { text-align: center; animation: intro-in 1.4s ease both; padding: 0 1rem; }
+.dream-title h1 { font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: clamp(2rem, 6vw, 3.4rem); color: #dbeafe; margin: 0; text-shadow: 0 0 30px #38bdf844; }
+.dream-kicker { color: #7dd3fc !important; }
+.dream-text { color: #cfe0f5 !important; }
+.dream .intro-dots i.on { background: #7dd3fc; }
+.gm-myst-btn { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 2.7rem; height: 2.7rem; border-radius: 10px;
+  border: 1px solid #3b4f7a; background: #0b1424; color: #a5b4fc; cursor: pointer; line-height: 1; gap: 2px; }
+.gm-myst-btn:hover { border-color: #818cf8; color: #c7d2fe; }
+.myst-box { width: min(620px, 100%); }
+.myst { border: 1px solid var(--line); border-radius: 12px; padding: .8rem .9rem; background: #0b1624; margin-top: .6rem; }
+.myst.is-solved { border-color: #6b5a1f; background: linear-gradient(180deg, #17130a, #0b1624); }
+.myst-hidden { display: flex; flex-direction: column; opacity: .55; }
+.myst-q { margin: .3rem 0 .5rem; font-family: var(--font-serif); font-style: italic; color: var(--ink-2); }
+.myst-clues { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .35rem; font-size: .88rem; color: var(--ink); }
+.myst-clues li.is-missing { list-style: none; margin-left: -1.1rem; color: var(--ink-3); font-size: .8rem; }
+.myst-a { margin: .7rem 0 0; font-size: .9rem; color: #fde68a; }
+[data-dream] .ask-fab, [data-dream] .toasts { display: none; }
